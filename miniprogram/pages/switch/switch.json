@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Switch",
+  "usingComponents": {
+    "lh-switch": "@lh-ui/wxapp/dist/components/lh-switch/lh-switch"
+  }
+}

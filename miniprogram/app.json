@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/button/button",
+    "pages/icon/icon",
+    "pages/input/input",
+    "pages/tag/tag",
+    "pages/checkbox/checkbox",
+    "pages/radio/radio",
+    "pages/switch/switch",
+    "pages/dialog/dialog",
+    "pages/message/message"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "lh-ui-wxapp demos",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Tag",
+  "usingComponents": {
+    "lh-tag": "@lh-ui/wxapp/dist/components/lh-tag/lh-tag"
+  }
+}

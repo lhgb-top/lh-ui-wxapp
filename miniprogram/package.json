@@ -1,0 +1,7 @@
+{
+  "name": "lh-ui-wxapp-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "lh-ui-wxapp demo 工程 npm 描述（产物由 scripts/build-components.mjs 镜像到 miniprogram_npm，开发者工具无需再「构建 npm」）",
+  "dependencies": {}
+}

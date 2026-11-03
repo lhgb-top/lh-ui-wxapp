@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Checkbox",
+  "usingComponents": {
+    "lh-checkbox": "@lh-ui/wxapp/dist/components/lh-checkbox/lh-checkbox"
+  }
+}

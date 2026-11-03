@@ -1,0 +1,17 @@
+<!--
+  lh-button 模板：内置 <button> 标签保留原生表单提交与微信开放能力
+  类名由 logic 的 getButtonClasses 计算（share BEM 规范 lh-button / lh-button--<mod>）
+-->
+<button
+  class="lh-button {{classes.join(' ')}}"
+  open-type="{{openType}}"
+  loading="{{loading}}"
+  disabled="{{disabled}}"
+  bindtap="onTap"
+  bindgetuserinfo="onOpenTypeEvent"
+  bindgetphonenumber="onOpenTypeEvent"
+  binderror="onOpenTypeEvent"
+  bindopensetting="onOpenTypeEvent"
+>
+  <slot></slot>
+</button>

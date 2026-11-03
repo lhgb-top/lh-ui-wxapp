@@ -1,0 +1,12 @@
+/**
+ * lh-ui-wxapp demo 工程全局样式：引入组件库主题令牌与 iconfont
+ *
+ * 「构建 npm」后路径解析为 miniprogram_npm/@lh-ui/wxapp/...，
+ * 这是使用方引入主题的标准形态（见 AGENTS.md §使用方引入）。
+ */
+@import '@lh-ui/wxapp/dist/theme/index.wxss';
+@import '@lh-ui/wxapp/dist/icon/iconfont.wxss';
+
+page {
+  background-color: #f5f6f8;
+}

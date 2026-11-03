@@ -1,0 +1,11 @@
+<!--
+  lh-checkbox 模板：自绘 view（内置 checkbox-group 样式不可控，与 vue3 视觉一致）
+  勾选标记用 lh-icon（name=check）
+-->
+<view class="{{classes.join(' ')}}" bindtap="onTap">
+  <view class="lh-checkbox__box">
+    <text wx:if="{{checked}}" class="lh-checkbox__mark lh-iconfont lh-iconfont--check"></text>
+  </view>
+  <text wx:if="{{label}}" class="lh-checkbox__label">{{label}}</text>
+  <slot></slot>
+</view>

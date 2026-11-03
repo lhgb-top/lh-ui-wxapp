@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Icon",
+  "usingComponents": {
+    "lh-icon": "@lh-ui/wxapp/dist/components/lh-icon/lh-icon"
+  }
+}
