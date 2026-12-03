@@ -1,0 +1,143 @@
+/**
+ * lh-tree-select 组件逻辑胶水（无 core 的登记胶水组合）
+ *
+ * 【契约】share core 没有 tree-select 模块，与 uniapp 端同构：select 触发器
+ * （回显 / 占位 / 箭头）+ 内嵌 lh-tree 面板（展开 / 选中 / 勾选），树的全部
+ * 纯逻辑都在 lh-tree 里消费 core/tree 纯函数，本组件零拷贝（对齐 plus 形态）。
+ * props：data / model-value / multiple / disabled / placeholder。事件
+ * update:model-value / change。share 的 findTreeNode 是回显的唯一真源。
+ *
+ * 【端内机制】root-portal 承载 + 两帧度量 + 页内透明遮罩（同 cascader /
+ * select 口径）。面板 wx:if 控制：每次打开内嵌 lh-tree 重新挂载，以当前值
+ * 作为 default-*-keys 初值（端内树为非受控态，open 重建即回显口径）。
+ * 单选点节点即选中并关闭；多选勾选走 checkbox（父子级联）。
+ *
+ * 【端内降级登记】
+ * - 占位文案默认固定中文（同 select / pagination 口径）
+ * - 多选时 modelValue 含级联产生的父级键，label 一并回显（同 uniapp）
+ * - aria：share core 无 tree-select 模块，端侧按 uniapp 端同构口径，
+ *   触发器落 role=combobox + aria-expanded + aria-haspopup=tree +
+ *   aria-controls + aria-label（share locales treeSelect.triggerLabel）
+ */
+import { findTreeNode } from '@lh-ui/share/lib/core/tree/logic'
+import type { LhTreeNode } from '@lh-ui/share/lib/core/tree/types'
+
+/** share 类型同名再导出：供组件层与使用方引用（真源仍在 share core） */
+export type { LhTreeNode }
+import { styleToString } from '../../utils/props'
+import { getLhText } from '../../utils/locale'
+
+/** tree-select 组件的属性 */
+export interface LhTreeSelectProps {
+  /** 树数据 */
+  data: LhTreeNode[]
+  /** 当前值（单选 string / 多选 string[]） */
+  modelValue: string | string[] | null
+  /** 多选（显示勾选框，值为勾选键数组，父子级联） */
+  multiple: boolean
+  /** 禁用 */
+  disabled: boolean
+  /** 占位文本 */
+  placeholder: string
+}
+
+/** 默认值与 plus / uniapp 的 withDefaults 一致 */
+export const LH_TREE_SELECT_DEFAULTS: LhTreeSelectProps = {
+  data: [],
+  modelValue: null,
+  multiple: false,
+  disabled: false,
+  placeholder: '',
+}
+
+/** 当前值统一起成键数组：单选长度 ≤ 1，多选即勾选键数组 */
+export function getSelectedKeys(modelValue: string | string[] | null): string[] {
+  if (modelValue == null) return []
+  return Array.isArray(modelValue) ? modelValue : [modelValue]
+}
+
+/** 触发器回显文本：已选键的 label 以「、」拼接（share findTreeNode 真源） */
+export function getTreeSelectDisplayText(
+  data: LhTreeNode[],
+  modelValue: string | string[] | null,
+): string {
+  return getSelectedKeys(modelValue)
+    .map((key) => findTreeNode(data, key)?.label)
+    .filter((label): label is string => !!label)
+    .join('、')
+}
+
+/** 占位文案 */
+export function getTreeSelectPlaceholder(props: LhTreeSelectProps): string {
+  return props.placeholder || '请选择'
+}
+
+/** 弹层初始 style */
+export function getInitialPopperStyle(): string {
+  return styleToString({
+    position: 'fixed',
+    top: '0',
+    left: '0',
+    visibility: 'hidden',
+    'pointer-events': 'auto',
+  })
+}
+
+/** 弹层最终 style（宽度跟随触发器） */
+export function buildPopperStyle(
+  top: number,
+  left: number,
+  width: number,
+  zIndex: number,
+): string {
+  return styleToString({
+    position: 'fixed',
+    top: `${Math.round(top)}px`,
+    left: `${Math.round(left)}px`,
+    width: `${Math.round(width)}px`,
+    visibility: 'visible',
+    'pointer-events': 'auto',
+    'z-index': String(zIndex),
+  })
+}
+
+/** 遮罩 style */
+export function buildMaskStyle(zIndex: number): string {
+  return styleToString({
+    position: 'fixed',
+    top: '0',
+    left: '0',
+    width: '100%',
+    height: '100%',
+    'z-index': String(zIndex),
+  })
+}
+
+/** 触发器可达名称（share locales treeSelect.triggerLabel 真源，兜底「树选择」） */
+export function getTreeSelectTriggerLabel(): string {
+  return getLhText('treeSelect.triggerLabel', '树选择')
+}
+
+/**
+ * 触发器的 aria 属性包（端侧口径，对齐 uniapp：
+ * role="combobox" + aria-expanded + aria-haspopup="tree" + aria-controls，
+ * 指向面板 id，未渲染时空串不引用）
+ */
+export interface LhTreeSelectTriggerAria {
+  role: string
+  expanded: boolean
+  haspopup: string
+  controls: string
+}
+
+export function getTreeSelectTriggerAriaAttrs(
+  visible: boolean,
+  panelId?: string,
+): LhTreeSelectTriggerAria {
+  return {
+    role: 'combobox',
+    expanded: visible,
+    haspopup: 'tree',
+    controls: visible && panelId ? String(panelId) : '',
+  }
+}

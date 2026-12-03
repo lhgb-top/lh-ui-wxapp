@@ -1,0 +1,5 @@
+/* List 演示页：条目样式（组件样式真源在 share styles/list 净化产物） */
+.list-demo-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed #e5e0d5;
+}

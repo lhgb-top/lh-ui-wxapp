@@ -20,8 +20,8 @@
  *   "usingComponents": {
  *     "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
  *   }
- * 使用方 app.wxss 注入主题：
- *   @import '@lh-ui/wxapp/dist/theme/index.wxss';
+ * 使用方 app.wxss 注入主题（WXSS @import 不解析 npm 包名，须相对 miniprogram_npm）：
+ *   @import './miniprogram_npm/@lh-ui/wxapp/dist/theme/index.wxss';
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -79,10 +79,19 @@ function syncDemo() {
   const npmDir = resolvePath('miniprogram/miniprogram_npm')
   fs.rmSync(path.join(npmDir, '@lh-ui'), { recursive: true, force: true })
 
-  // 1. 镜像本仓 dist
+  // 1. 镜像本仓 dist（复刻「构建 npm」对整个包的拷贝形态：
+  //    包根保留 package.json（开发者工具按包识别 + main 入口），dist/ 原样嵌套，
+  //    demo 页以发包标准形态 @lh-ui/wxapp/dist/... 引用，与使用方工程一致）
   const dest = path.join(npmDir, '@lh-ui/wxapp')
   fs.mkdirSync(dest, { recursive: true })
-  const mirrored = copyFilesByExt(resolvePath('dist'), dest, ['.js', '.d.ts', '.wxml', '.wxss', '.json'])
+  fs.copyFileSync(resolvePath('package.json'), path.join(dest, 'package.json'))
+  const mirrored = copyFilesByExt(resolvePath('dist'), path.join(dest, 'dist'), [
+    '.js',
+    '.d.ts',
+    '.wxml',
+    '.wxss',
+    '.json',
+  ])
 
   // 2. 镜像 share 运行时产物（组件 require '@lh-ui/share/lib/...'）
   //    本地联动三级守卫：兄弟仓 → vendor → node_modules

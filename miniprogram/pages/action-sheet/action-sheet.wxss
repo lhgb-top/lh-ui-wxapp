@@ -1,0 +1,20 @@
+/* ActionSheet 演示页：布局样式（组件样式真源在 share styles/action-sheet 净化产物 + 遮罩补丁） */
+.demo-page {
+  padding: 12px 16px 24px;
+}
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-note {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin-top: 4px;
+}
+.demo-btn-gap {
+  margin-left: 8px;
+}

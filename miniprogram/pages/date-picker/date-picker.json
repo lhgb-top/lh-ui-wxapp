@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "DatePicker 日期选择器",
+  "usingComponents": {
+    "lh-date-picker": "@lh-ui/wxapp/dist/components/lh-date-picker/lh-date-picker"
+  }
+}

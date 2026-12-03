@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Result 结果页",
+  "usingComponents": {
+    "lh-result": "@lh-ui/wxapp/dist/components/lh-result/lh-result",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
+  }
+}

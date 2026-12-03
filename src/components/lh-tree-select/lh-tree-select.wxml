@@ -1,0 +1,57 @@
+<!--
+  lh-tree-select 模板：触发器（回显 / 占位 + 箭头）+ 遮罩 + 面板
+  （内嵌 lh-tree，root-portal 承载）。类名对齐 share styles/tree-select。
+  面板 wx:if 控制：每次打开树重新挂载，以当前值作为 default-*-keys 初值。
+  aria 落图（端侧口径，对齐 uniapp）：触发器 role=combobox +
+  aria-expanded + aria-haspopup=tree + aria-controls + aria-label；
+  树节点 aria 由内嵌 lh-tree 承载
+-->
+<view
+  id="{{triggerId}}"
+  class="lh-tree-select"
+  aria-role="{{ariaRole}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  aria-label="{{ariaLabel}}"
+  catchtap="onTriggerTap"
+>
+  <view class="lh-tree-select__trigger">
+    <view
+      wx:if="{{displayText}}"
+      class="lh-tree-select__value"
+    >{{displayText}}</view>
+    <view
+      wx:else
+      class="lh-tree-select__placeholder"
+    >{{displayPlaceholder}}</view>
+    <text class="lh-iconfont lh-iconfont--arrow-down lh-tree-select__arrow"></text>
+  </view>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-tree-select__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="lh-tree-select__panel"
+    style="{{popperStyle}}"
+    catchtouchmove="noop"
+  >
+    <scroll-view scroll-y="{{true}}" class="lh-tree-select__tree">
+      <lh-tree
+        data="{{data}}"
+        show-checkbox="{{multiple}}"
+        expand-on-click-node="{{multiple}}"
+        default-selected-keys="{{multiple ? [] : selectedKeys}}"
+        default-checked-keys="{{multiple ? selectedKeys : []}}"
+        bind:select="onTreeSelect"
+        bind:check="onTreeCheck"
+      ></lh-tree>
+    </scroll-view>
+  </view>
+</lh-root-portal>

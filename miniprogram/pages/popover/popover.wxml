@@ -1,0 +1,20 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（点击触发，content 具名插槽）</view>
+  <lh-popover title="标题" placement="top">
+    <lh-button size="small">hover/点击弹出</lh-button>
+    <view slot="content" style="padding: 4px 0;">这是一段气泡内容。</view>
+  </lh-popover>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">方位与宽度</view>
+  <lh-space size="medium">
+    <lh-popover placement="bottom" width="200">
+      <lh-button size="small">底部（宽 200px）</lh-button>
+      <view slot="content">底部内容，限制宽度 200px。</view>
+    </lh-popover>
+    <lh-popover placement="right" arrow="{{false}}">
+      <lh-button size="small">右侧（无箭头）</lh-button>
+      <view slot="content">无箭头内容。</view>
+    </lh-popover>
+  </lh-space>
+</view>

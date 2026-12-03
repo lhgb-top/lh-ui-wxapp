@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Timeline 时间线",
+  "usingComponents": {
+    "lh-timeline": "@lh-ui/wxapp/dist/components/lh-timeline/lh-timeline",
+    "lh-timeline-item": "@lh-ui/wxapp/dist/components/lh-timeline-item/lh-timeline-item"
+  }
+}

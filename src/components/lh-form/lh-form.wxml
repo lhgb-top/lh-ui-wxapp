@@ -1,0 +1,6 @@
+<!--
+  lh-form 模板：容器（标签位置 / 行内修饰），子节点为 lh-form-item
+-->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+</view>

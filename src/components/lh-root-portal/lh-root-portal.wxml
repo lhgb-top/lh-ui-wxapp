@@ -1,0 +1,12 @@
+<!--
+  lh-root-portal 模板：基础库 ≥ 2.25.2 走原生 root-portal，
+  低版本兜底页内 fixed view；容器一律指针穿透，弹层自节点恢复 auto
+-->
+<root-portal wx:if="{{useRootPortal}}">
+  <view class="lh-root-portal" style="{{portalStyle}}">
+    <slot></slot>
+  </view>
+</root-portal>
+<view wx:else class="lh-root-portal" style="{{portalStyle}}">
+  <slot></slot>
+</view>

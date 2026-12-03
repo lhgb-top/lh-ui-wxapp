@@ -1,0 +1,20 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（受控，失焦 / 回车提交）</view>
+  <lh-input-number model-value="{{count}}" min="{{1}}" max="{{10}}" step="{{1}}" bind:change="onChange"></lh-input-number>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">步进 2 + 精度 1</view>
+  <lh-input-number
+    model-value="{{stepCount}}"
+    min="{{0}}"
+    max="{{10}}"
+    step="{{2}}"
+    precision="{{1}}"
+    bind:change="onStepChange"
+  ></lh-input-number>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">无控件 + 禁用</view>
+  <lh-input-number model-value="{{3}}" controls="{{false}}"></lh-input-number>
+  <lh-input-number model-value="{{3}}" disabled="{{true}}"></lh-input-number>
+</view>

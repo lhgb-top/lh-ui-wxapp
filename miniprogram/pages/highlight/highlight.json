@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Highlight",
+  "usingComponents": {
+    "lh-highlight": "@lh-ui/wxapp/dist/components/lh-highlight/lh-highlight"
+  }
+}

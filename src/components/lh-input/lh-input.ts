@@ -5,11 +5,16 @@
  * 内置 <input> 标签的 value 受控：bindinput 回调里 setData 回显，
  * 并 triggerEvent('input') 供使用方同步（与 vue3 v-model 语义一致，
  * 使用方需在事件回调里回写 value 才能完全受控）。
+ *
+ * 【aria】无可见 label 时以 placeholder 提供可达名称，展示字数统计时
+ * 关联统计元素（share getInputAria 真源，logic 展平）；有可见 label 时
+ * 由原生 `<label>` 元素承载可达名称。
  */
 import type { WxComponentOptions, WxComponentInstance } from '../../types/wx'
 import {
   LH_INPUT_DEFAULTS,
   clampInputValue,
+  getInputControlAriaAttrs,
   getLabelClasses,
   getInputStyleText,
   getWrapperClasses,
@@ -17,11 +22,16 @@ import {
   shouldShowLimit,
 } from './logic'
 import type { LhInputProps } from './logic'
+import { normalizePropsKeys } from '../../utils/props'
 
 /** 组件实例（追加本组件自定义方法） */
 interface LhInputInstance extends WxComponentInstance {
+  countId: string
   buildViewState(props: LhInputProps): Record<string, unknown>
 }
+
+/** 实例唯一 id 序号（字数统计元素 id 用） */
+let inputSeq = 0
 
 export function createLhInputOptions(): WxComponentOptions {
   return {
@@ -48,29 +58,47 @@ export function createLhInputOptions(): WxComponentOptions {
       controlStyle: '',
       wordCount: '',
       showLimit: false,
+      // 字数统计元素 id + 输入控件 aria（share getInputAria 真源展平）
+      countId: '',
+      ariaLabel: '',
+      ariaDescribedby: '',
     },
 
     observers: {
       'value, label, label-position, disabled, size, show-word-limit, maxlength, focused':
         function (this: LhInputInstance) {
-          this.setData(this.buildViewState(this.properties as unknown as LhInputProps))
+          // kebab 键归一 camelCase（'label-position' → labelPosition），见 utils/props
+          this.setData(this.buildViewState(normalizePropsKeys(this.properties) as unknown as LhInputProps))
         },
     },
 
     lifetimes: {
       attached(this: LhInputInstance) {
-        this.setData(this.buildViewState(this.properties as unknown as LhInputProps))
+        inputSeq += 1
+        this.countId = `lh-input-count-${inputSeq}`
+        this.setData(
+          this.buildViewState(normalizePropsKeys(this.properties) as unknown as LhInputProps),
+        )
       },
     },
 
     methods: {
-      buildViewState(this: WxComponentInstance, props: LhInputProps) {
+      buildViewState(this: LhInputInstance, props: LhInputProps) {
+        const showLimit = shouldShowLimit(props)
+        const aria = getInputControlAriaAttrs(
+          { label: props.label, placeholder: props.placeholder },
+          showLimit,
+          this.countId,
+        )
         return {
           wrapperClasses: getWrapperClasses(props),
           labelClasses: getLabelClasses(props),
           controlStyle: getInputStyleText(props),
           wordCount: getWordCountText(props),
-          showLimit: shouldShowLimit(props),
+          showLimit,
+          countId: this.countId,
+          ariaLabel: aria.label,
+          ariaDescribedby: aria.describedby,
         }
       },
       onInput(this: WxComponentInstance, event: { detail?: { value?: string } }) {
@@ -82,13 +110,13 @@ export function createLhInputOptions(): WxComponentOptions {
       },
       onFocus(this: LhInputInstance) {
         this.setData({ focused: true })
-        const props = this.properties as unknown as LhInputProps
+        const props = normalizePropsKeys(this.properties) as unknown as LhInputProps
         this.setData(this.buildViewState({ ...props, focused: true }))
         this.triggerEvent('focus', {})
       },
       onBlur(this: LhInputInstance) {
         this.setData({ focused: false })
-        const props = this.properties as unknown as LhInputProps
+        const props = normalizePropsKeys(this.properties) as unknown as LhInputProps
         this.setData(this.buildViewState({ ...props, focused: false }))
         this.triggerEvent('blur', {})
       },

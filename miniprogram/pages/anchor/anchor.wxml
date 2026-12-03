@@ -1,0 +1,10 @@
+<lh-anchor
+  items="{{items}}"
+  scroll-top="{{scrollTop}}"
+  offset="20"
+  bind:change="onAnchorChange"
+  bind:click="onAnchorClick"
+></lh-anchor>
+<view id="section-1" class="demo-anchor-section">区块一内容</view>
+<view id="section-2" class="demo-anchor-section">区块二内容</view>
+<view id="section-3" class="demo-anchor-section">区块三内容</view>

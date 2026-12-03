@@ -1,0 +1,14 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础时间选择（时 分 秒）</view>
+  <lh-time-picker model-value="{{value}}" bind:change="onChange"></lh-time-picker>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">小时范围 9~18 + 两列（HH:mm）</view>
+  <lh-time-picker
+    model-value="{{hourRange}}"
+    format="HH:mm"
+    start="{{9}}"
+    end="{{18}}"
+    bind:change="onHourRangeChange"
+  ></lh-time-picker>
+</view>

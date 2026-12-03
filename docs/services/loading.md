@@ -2,6 +2,15 @@
 
 命令式服务，全屏遮罩 + 旋转图标，与 message 同为**挂载点组件模式**。
 
+<div class="sim-frame">
+  <!-- .lh-loading 是 absolute/fixed 遮罩，模拟器内降级为局部块 -->
+  <div class="lh-loading lh-loading--fullscreen" style="position: relative; inset: auto; min-height: 120px; border-radius: 8px;">
+    <text class="lh-iconfont lh-iconfont--loading" style="font-size: 28px;"></text>
+    <span class="lh-loading__text">加载中</span>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 引入挂载点
 
 ```xml
@@ -34,7 +43,7 @@ closeLhLoading()
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | text | 提示文案 | string | — |
-| background | 遮罩背景色（CSS color） | string | 主题遮罩色 |
+| background | 遮罩背景色（CSS color）；不传时由 wxss 令牌 `--lh-loading-bg` 兜底 | string | — |
 | spinner | 展示旋转图标 | boolean | `true` |
 
 ## 行为说明

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "RadioGroup",
+  "usingComponents": {
+    "lh-radio": "@lh-ui/wxapp/dist/components/lh-radio/lh-radio",
+    "lh-radio-group": "@lh-ui/wxapp/dist/components/lh-radio-group/lh-radio-group"
+  }
+}

@@ -1,0 +1,12 @@
+<!--
+  lh-dropdown-item 模板：菜单项（disabled / divided 修饰类由 logic 派生）
+  aria 落图（share getDropdownItemAria 真源展平）：role=menuitem + aria-disabled
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-disabled="{{ariaDisabled}}"
+  catchtap="onItemClick"
+>
+  <slot></slot>
+</view>

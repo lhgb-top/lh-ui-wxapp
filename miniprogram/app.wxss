@@ -1,11 +1,13 @@
 /**
  * lh-ui-wxapp demo 工程全局样式：引入组件库主题令牌与 iconfont
  *
- * 「构建 npm」后路径解析为 miniprogram_npm/@lh-ui/wxapp/...，
- * 这是使用方引入主题的标准形态（见 AGENTS.md §使用方引入）。
+ * 【端机制】WXSS @import 不做 npm 包名→miniprogram_npm 的映射（该映射只
+ * 用于 usingComponents 的 js/json 解析），wxss 引用必须走相对路径——
+ * app.wxss 与 miniprogram_npm 同处 miniprogramRoot，故相对 ./miniprogram_npm。
+ * 这也是使用方引入主题的标准形态（见 docs/guide/installation）。
  */
-@import '@lh-ui/wxapp/dist/theme/index.wxss';
-@import '@lh-ui/wxapp/dist/icon/iconfont.wxss';
+@import './miniprogram_npm/@lh-ui/wxapp/dist/theme/index.wxss';
+@import './miniprogram_npm/@lh-ui/wxapp/dist/icon/iconfont.wxss';
 
 page {
   background-color: #f5f6f8;

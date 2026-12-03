@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "BackTop 返回顶部",
+  "usingComponents": {
+    "lh-backtop": "@lh-ui/wxapp/dist/components/lh-backtop/lh-backtop"
+  }
+}

@@ -1,0 +1,46 @@
+<!--
+  lh-sub-menu 模板：标题（__title + __arrow 纯文本 ▾）+ 内联面板
+  （__inline > __inline-content，纵向未折叠）或飞出面板（__popper，
+  root-portal 承载）+ 页内透明遮罩（__mask）
+  aria 落图（share getSubMenuAria 真源展平）：标题 role=menuitem +
+  aria-expanded（内联展开 / 飞出打开取或）+ aria-disabled
+-->
+<view class="{{classes.join(' ')}}">
+  <view
+    id="{{triggerId}}"
+    class="lh-sub-menu__title"
+    aria-role="{{ariaRole}}"
+    aria-expanded="{{ariaExpanded}}"
+    aria-disabled="{{ariaDisabled}}"
+    catchtap="onTitleTap"
+  >
+    <text>{{title}}</text>
+    <text class="lh-sub-menu__arrow">▾</text>
+  </view>
+
+  <!-- 内联面板（纵向未折叠） -->
+  <view wx:if="{{!panelOpen}}" class="lh-sub-menu__inline" hidden="{{!opened}}">
+    <view class="lh-sub-menu__inline-content">
+      <slot></slot>
+    </view>
+  </view>
+
+  <!-- 飞出面板遮罩 + 面板（横向 / 折叠态） -->
+  <view
+    wx:if="{{panelOpen}}"
+    class="lh-sub-menu__mask"
+    style="{{maskStyle}}"
+    catchtap="onMaskTap"
+    catchtouchmove="noop"
+  ></view>
+  <lh-root-portal wx:if="{{panelOpen}}" z-index="{{portalZIndex}}">
+    <view
+      id="{{panelId}}"
+      class="lh-sub-menu__popper lh-sub-menu__popper--{{context.mode === 'horizontal' ? 'bottom' : 'right'}}"
+      style="{{popperStyle}}"
+      catchtouchmove="noop"
+    >
+      <slot></slot>
+    </view>
+  </lh-root-portal>
+</view>

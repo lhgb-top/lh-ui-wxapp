@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "InputNumber 计数器",
+  "usingComponents": {
+    "lh-input-number": "@lh-ui/wxapp/dist/components/lh-input-number/lh-input-number"
+  }
+}

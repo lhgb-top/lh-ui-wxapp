@@ -1,0 +1,14 @@
+<view class="demo-section">
+  <view class="demo-section__title">单选（点节点即选中并关闭）</view>
+  <lh-tree-select data="{{data}}" model-value="{{value}}" bind:change="onChange"></lh-tree-select>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">多选（勾选框，父子级联）</view>
+  <lh-tree-select
+    data="{{data}}"
+    model-value="{{multi}}"
+    multiple="{{true}}"
+    placeholder="请选择节点"
+    bind:change="onMultiChange"
+  ></lh-tree-select>
+</view>

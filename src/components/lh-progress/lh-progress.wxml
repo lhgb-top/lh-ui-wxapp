@@ -1,0 +1,9 @@
+<!--
+  lh-progress 模板（line 形态）：轨道 + 已填充段（宽度/颜色内联）+ 百分比文字
+-->
+<view class="{{classes.join(' ')}}" aria-role="progressbar">
+  <view class="lh-progress__bar" style="height: {{barHeight}}px;">
+    <view class="lh-progress__bar-inner" style="{{barStyle}}"></view>
+  </view>
+  <view wx:if="{{showText}}" class="lh-progress__text">{{text}}</view>
+</view>

@@ -1,0 +1,35 @@
+<!--
+  lh-dropdown 模板：触发器根（默认插槽）+ 遮罩 + 弹层菜单（root-portal
+  承载，方位修饰类随度量翻转）
+  aria 落图（share getDropdownTriggerAria 真源展平）：触发器 aria-expanded +
+  aria-haspopup=menu + aria-controls；菜单容器 aria-role=menu
+-->
+<view
+  id="{{triggerId}}"
+  class="{{classes.join(' ')}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  catchtap="onTriggerTap"
+  bindlongpress="onTriggerLongPress"
+>
+  <slot></slot>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-dropdown__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="{{menuClasses.join(' ')}}"
+    style="{{popperStyle}} {{menuStyle}}"
+    aria-role="menu"
+    catchtouchmove="noop"
+  >
+    <slot name="menu"></slot>
+  </view>
+</lh-root-portal>

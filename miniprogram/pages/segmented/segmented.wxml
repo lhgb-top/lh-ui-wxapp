@@ -1,0 +1,21 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（受控）</view>
+  <lh-segmented
+    model-value="{{seg}}"
+    options="{{options}}"
+    bind:change="onChange"
+  ></lh-segmented>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-segmented model-value="{{'w'}}" options="{{options}}" disabled="{{true}}"></lh-segmented>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">块级（block）</view>
+  <lh-segmented
+    model-value="{{segBlock}}"
+    options="{{options}}"
+    block="{{true}}"
+    bind:change="onBlockChange"
+  ></lh-segmented>
+</view>

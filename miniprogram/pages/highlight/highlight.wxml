@@ -1,0 +1,35 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（多关键词）</view>
+  <lh-highlight content="{{longText}}" keywords="{{['lh-ui', '组件库']}}"></lh-highlight>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">单字符串关键词 + 大小写敏感</view>
+  <lh-highlight content="{{longText}}" keywords="双血脉"></lh-highlight>
+  <lh-highlight
+    content="{{longText}}"
+    keywords="lh-ui"
+    case-sensitive="{{true}}"
+  ></lh-highlight>
+  <view class="demo-note">开启 case-sensitive 后 'lh-ui' 不命中大写原文</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义命中样式（highlight-class / highlight-style）</view>
+  <lh-highlight
+    content="{{longText}}"
+    keywords="{{['文档站']}}"
+    highlight-class="custom-mark"
+    highlight-style="background-color: rgba(184, 134, 11, 0.12);"
+  ></lh-highlight>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">max-length 截断高亮</view>
+  <lh-highlight content="{{longText}}" keywords="{{['组件库']}}" max-length="{{12}}"></lh-highlight>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">无命中（--plain 纯文本）</view>
+  <lh-highlight content="{{longText}}" keywords="不存在的关键词"></lh-highlight>
+</view>

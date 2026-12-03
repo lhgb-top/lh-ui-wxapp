@@ -1,0 +1,81 @@
+<!--
+  lh-calendar 模板：input 模式触发框 + 面板（翻页 + 月份标题 + 星期表头 +
+  6 周 42 格网格，share generateCalendarDays 真源）。
+  类名对齐 share styles/calendar。
+  aria 落图：input 模式触发框 role=combobox + aria-expanded +
+  aria-haspopup=grid；翻页按钮 role=button + aria-label（share locales
+  真源）；日期格 aria-current="date"（选中） / aria-disabled（禁用，
+  share getCalendarCellAria 真源展平）
+-->
+<view class="{{classes.join(' ')}}">
+  <view
+    wx:if="{{isInputMode}}"
+    class="lh-calendar__input"
+    aria-role="combobox"
+    aria-expanded="{{panelOpen}}"
+    aria-haspopup="grid"
+    catchtap="onInputTap"
+  >{{selectionText || displayPlaceholder}}</view>
+
+  <view
+    wx:if="{{!isInputMode || panelOpen}}"
+    class="lh-calendar__panels"
+  >
+    <view class="lh-calendar__nav-row">
+      <view
+        class="lh-calendar__nav"
+        aria-role="button"
+        aria-label="{{prevMonthLabel}}"
+        catchtap="onPrevMonth"
+      >‹</view>
+      <view
+        class="lh-calendar__nav"
+        aria-role="button"
+        aria-label="{{nextMonthLabel}}"
+        catchtap="onNextMonth"
+      >›</view>
+    </view>
+
+    <view
+      wx:for="{{panels}}"
+      wx:key="key"
+      wx:for-item="panel"
+      class="lh-calendar__panel"
+    >
+      <view class="lh-calendar__header">
+        <view class="lh-calendar__title">{{panel.title}}</view>
+      </view>
+      <view class="lh-calendar__grid">
+        <view class="lh-calendar__row">
+          <text
+            wx:for="{{weekdays}}"
+            wx:key="*this"
+            wx:for-item="week"
+            class="lh-calendar__weekday"
+          >{{week}}</text>
+        </view>
+        <view
+          wx:for="{{panel.rows}}"
+          wx:key="index"
+          wx:for-item="row"
+          wx:for-index="rowIndex"
+          class="lh-calendar__row"
+        >
+          <view
+            wx:for="{{row}}"
+            wx:key="index"
+            wx:for-item="cell"
+            class="{{cell.classes}}"
+            aria-current="{{cell.ariaCurrent}}"
+            aria-disabled="{{cell.ariaDisabled}}"
+            data-year="{{cell.year}}"
+            data-month="{{cell.month}}"
+            data-day="{{cell.day}}"
+            data-disabled="{{cell.disabled ? '1' : '0'}}"
+            catchtap="onCellTap"
+          >{{cell.day}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

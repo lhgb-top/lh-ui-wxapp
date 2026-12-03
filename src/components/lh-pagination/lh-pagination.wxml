@@ -1,0 +1,67 @@
+<!--
+  lh-pagination 模板：总条数 + 前后翻页（view 自绘）+ 页码区间（或简洁
+  文本）+ 条数切换（picker selector）+ 跳页输入（草稿 + confirm/blur 提交）
+  aria 落图（share getPaginationItemAria 真源展平）：页码项 aria-current
+  （当前页 page）+ aria-label（语言包 pagination.page「第 N 页」）
+-->
+<view class="{{classes.join(' ')}}" aria-role="navigation" aria-label="pagination">
+  <text wx:if="{{showTotal}}" class="lh-pagination__total">{{totalText}}</text>
+
+  <view
+    class="lh-pagination__btn lh-pagination__btn--prev {{isPrevDisabled ? 'lh-pagination__btn--disabled' : ''}}"
+    catchtap="onPrev"
+  >
+    <text>‹</text>
+  </view>
+
+  <view wx:if="{{!simple}}" class="lh-pagination__pages">
+    <view
+      wx:for="{{range}}"
+      wx:key="index"
+    >
+      <view
+        wx:if="{{item.type === 'page'}}"
+        class="lh-pagination__btn lh-pagination__page {{item.page === innerCurrent ? 'lh-pagination__page--active' : ''}}"
+        aria-current="{{item.ariaCurrent}}"
+        aria-label="{{item.ariaLabel}}"
+        data-page="{{item.page}}"
+        catchtap="onPageClick"
+      >{{item.page}}</view>
+      <text wx:else class="lh-pagination__ellipsis">•••</text>
+    </view>
+  </view>
+  <text wx:else class="lh-pagination__simple-text">{{innerCurrent}} / {{pageCount}}</text>
+
+  <view
+    class="lh-pagination__btn lh-pagination__btn--next {{isNextDisabled ? 'lh-pagination__btn--disabled' : ''}}"
+    catchtap="onNext"
+  >
+    <text>›</text>
+  </view>
+
+  <picker
+    wx:if="{{showSizeChanger}}"
+    class="lh-pagination__size"
+    mode="selector"
+    range="{{pageSizes}}"
+    value="{{sizeIndex}}"
+    disabled="{{disabled}}"
+    bindchange="onSizeChange"
+  >
+    <text class="lh-pagination__size-label">每页条数</text>
+    <text class="lh-pagination__size-select">{{sizeText}}</text>
+  </picker>
+
+  <view wx:if="{{showJumper}}" class="lh-pagination__jumper">
+    <text class="lh-pagination__jumper-label">前往</text>
+    <input
+      class="lh-pagination__jumper-input"
+      type="number"
+      value="{{jumpDisplay}}"
+      disabled="{{disabled}}"
+      bindinput="onJumpInput"
+      bindconfirm="onJump"
+      bindblur="onJump"
+    ></input>
+  </view>
+</view>

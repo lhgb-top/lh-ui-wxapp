@@ -1,6 +1,9 @@
 <!--
   lh-input 模板：内置 <input> 标签受控渲染
   float label 浮起态由 labelClasses 控制（share getInputLabelClassNames 真源）
+  aria 落图（share getInputAria 真源展平）：无可见 label 时控件以
+  placeholder 为 aria-label；展示字数统计时 aria-describedby 关联统计
+  元素（统计元素绑定 countId）
 -->
 <view class="{{wrapperClasses.join(' ')}}">
   <label
@@ -8,7 +11,7 @@
     class="{{labelClasses.join(' ')}}"
   >{{label}}</label>
   <input
-    class="lh-input__control"
+    class="lh-input__inner"
     style="{{controlStyle}}"
     value="{{value}}"
     type="{{type}}"
@@ -16,6 +19,8 @@
     placeholder="{{placeholder}}"
     maxlength="{{maxlength === null || maxlength === undefined ? -1 : maxlength}}"
     disabled="{{disabled}}"
+    aria-label="{{ariaLabel}}"
+    aria-describedby="{{ariaDescribedby}}"
     bindinput="onInput"
     bindfocus="onFocus"
     bindblur="onBlur"
@@ -25,5 +30,5 @@
     class="lh-input__clear lh-iconfont lh-iconfont--close"
     catchtap="onClear"
   ></text>
-  <text wx:if="{{showLimit}}" class="lh-input__count">{{wordCount}}</text>
+  <text wx:if="{{showLimit}}" id="{{countId}}" class="lh-input__count">{{wordCount}}</text>
 </view>

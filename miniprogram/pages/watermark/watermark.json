@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Watermark",
+  "usingComponents": {
+    "lh-watermark": "@lh-ui/wxapp/dist/components/lh-watermark/lh-watermark"
+  }
+}

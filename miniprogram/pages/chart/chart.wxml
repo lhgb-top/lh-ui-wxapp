@@ -1,0 +1,63 @@
+<view class="demo-section">
+  <view class="demo-section__title">折线图（{{smooth ? '平滑' : '直线'}}{{animated ? ' · 入场动画' : ''}}）</view>
+  <lh-chart
+    type="line"
+    data="{{lineData}}"
+    height="280"
+    smooth="{{smooth}}"
+    animated="{{animated}}"
+    bind:select="onSelect"
+  ></lh-chart>
+  <view class="demo-note">最近选中：{{lastSelect}}</view>
+  <view class="demo-actions">
+    <view class="demo-btn" bindtap="toggleSmooth">切换{{smooth ? '直线' : '平滑'}}</view>
+    <view class="demo-btn" bindtap="toggleAnimated">开关动画</view>
+    <view class="demo-btn" bindtap="toggleEmpty">切换空态</view>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">柱状图（分组 / 堆叠）</view>
+  <lh-chart
+    type="bar"
+    data="{{barData}}"
+    height="260"
+    stack="{{stack}}"
+    animated="{{animated}}"
+    bind:select="onSelect"
+  ></lh-chart>
+  <view class="demo-actions">
+    <view class="demo-btn" bindtap="toggleStack">切换{{stack ? '分组' : '堆叠'}}</view>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">面积图</view>
+  <lh-chart
+    type="area"
+    data="{{areaData}}"
+    height="260"
+    animated="{{animated}}"
+    bind:select="onSelect"
+  ></lh-chart>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">饼图（type=pie / inner-radius 变环）</view>
+  <lh-chart
+    type="pie"
+    data="{{pieData}}"
+    height="260"
+    inner-radius="{{donut ? 0.6 : 0}}"
+    animated="{{animated}}"
+    bind:select="onSelect"
+  ></lh-chart>
+  <view class="demo-actions">
+    <view class="demo-btn" bindtap="toggleDonut">切换{{donut ? '实心' : '环图'}}</view>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">空数据态</view>
+  <lh-chart type="line" data="{{emptyData}}" empty-text="暂无统计数据"></lh-chart>
+</view>

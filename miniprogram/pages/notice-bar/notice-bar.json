@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "NoticeBar 公告栏",
+  "usingComponents": {
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button",
+    "lh-notice-bar": "@lh-ui/wxapp/dist/components/lh-notice-bar/lh-notice-bar"
+  }
+}

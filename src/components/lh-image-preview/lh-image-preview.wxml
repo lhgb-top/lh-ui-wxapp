@@ -1,0 +1,12 @@
+<!--
+  lh-image-preview 模板：触发器包裹层（default slot）。
+  本端为 wx.previewImage 原生 API 薄壳——不渲染遮罩 / swiper / 手势层
+  （share styles 的 .lh-image-preview 是 web 三端自绘形态的遮罩样式，
+  作用于触发器包裹层会把触发器 fixed 隐藏，故根视图不消费该类名；开合态
+  类名在 data.classes 产出，供使用方 / 联动调试识别）。点击包裹层即从
+  当前下标打开原生预览（onTriggerTap → open）；下标文案 / 无障碍标签
+  由 logic 层 createLhImagePreviewViewState 预算（wxml 无法调函数）。
+-->
+<view bindtap="onTriggerTap" aria-role="button" aria-label="{{ariaLabel}}">
+  <slot></slot>
+</view>

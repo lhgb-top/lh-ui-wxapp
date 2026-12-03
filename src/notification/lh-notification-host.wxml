@@ -1,0 +1,34 @@
+<!--
+  lh-notification-host 模板：四角容器（页面放一个即可）
+  条目 class / 图标由 share 真源计算；点击卡片只触发 onClick 不关闭
+-->
+<view
+  wx:for="{{groups}}"
+  wx:key="position"
+  class="lh-notification lh-notification--{{item.position}}"
+  style="{{item.containerStyle}}"
+>
+  <view
+    wx:for="{{item.items}}"
+    wx:for-item="entry"
+    wx:key="record.id"
+    class="{{entry.classes.join(' ')}}"
+    data-id="{{entry.record.id}}"
+    catchtap="onItemClick"
+  >
+    <text
+      wx:if="{{entry.iconName}}"
+      class="lh-notification__icon lh-iconfont lh-iconfont--{{entry.iconName}}"
+    ></text>
+    <view class="lh-notification__body">
+      <view wx:if="{{entry.record.title}}" class="lh-notification__title">{{entry.record.title}}</view>
+      <view wx:if="{{entry.record.content}}" class="lh-notification__content">{{entry.record.content}}</view>
+    </view>
+    <text
+      wx:if="{{entry.record.showClose}}"
+      class="lh-notification__close lh-iconfont lh-iconfont--close"
+      data-id="{{entry.record.id}}"
+      catchtap="onCloseItem"
+    ></text>
+  </view>
+</view>

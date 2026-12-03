@@ -2,6 +2,24 @@
 
 自绘视图形态（组件视觉与各端一致），勾选标记用 iconfont。
 
+<div class="sim-frame">
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <label style="display: flex; align-items: center; gap: 8px;">
+      <span class="lh-checkbox lh-checkbox--checked"><span class="lh-checkbox__box"></span></span>
+      <span class="lh-checkbox__label" style="font-size: 14px;">已勾选</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px;">
+      <span class="lh-checkbox"><span class="lh-checkbox__box"></span></span>
+      <span class="lh-checkbox__label" style="font-size: 14px;">未勾选</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px; opacity: 0.5;">
+      <span class="lh-checkbox lh-checkbox--disabled"><span class="lh-checkbox__box"></span></span>
+      <span class="lh-checkbox__label" style="font-size: 14px;">禁用</span>
+    </label>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 基础用法（单项受控）
 
 ```xml
@@ -58,6 +76,13 @@ Page({
 | label | 标签文案 | string | — |
 | disabled | 禁用 | boolean | `false` |
 | checked | 受控选中态 | boolean | `false` |
+| indeterminate | 半选态（`--indeterminate` 修饰类，全选框场景；优先于 checked 渲染） | boolean | `false` |
+
+## Slots
+
+| 插槽 | 说明 |
+| --- | --- |
+| default | 标签文案兜底（label prop 为准，两者同时写时拼在 label 之后） |
 
 ## Events
 

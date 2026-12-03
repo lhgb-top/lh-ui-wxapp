@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "MenuItemGroup",
+  "usingComponents": {
+    "lh-menu": "@lh-ui/wxapp/dist/components/lh-menu/lh-menu",
+    "lh-menu-item": "@lh-ui/wxapp/dist/components/lh-menu-item/lh-menu-item",
+    "lh-menu-item-group": "@lh-ui/wxapp/dist/components/lh-menu-item-group/lh-menu-item-group"
+  }
+}

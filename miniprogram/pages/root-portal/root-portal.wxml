@@ -1,0 +1,22 @@
+<view class="demo-section">
+  <view class="demo-section__title">自定义弹层（root-portal 承载）</view>
+  <lh-button type="primary" bind:click="onToggle">打开 / 关闭弹层</lh-button>
+  <lh-root-portal wx:if="{{visible}}" z-index="{{3000}}">
+    <view class="my-popper" catchtap="noop">
+      <view class="my-popper__title">脱离页面树的弹层</view>
+      <view class="my-popper__desc">容器指针穿透，内容恢复交互；基础库 ≥ 2.25.2 走原生 root-portal</view>
+      <lh-button size="small" bind:click="onToggle">关闭</lh-button>
+    </view>
+  </lh-root-portal>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">层级（z-index 递增分配）</view>
+  <lh-button bind:click="onToggleSecond">第二个弹层（默认层级）</lh-button>
+  <lh-root-portal wx:if="{{secondVisible}}">
+    <view class="my-popper my-popper--second" catchtap="noop">
+      <view class="my-popper__title">未传 z-index</view>
+      <view class="my-popper__desc">由 overlay 模块自 2000 起递增分配</view>
+      <lh-button size="small" bind:click="onToggleSecond">关闭</lh-button>
+    </view>
+  </lh-root-portal>
+</view>

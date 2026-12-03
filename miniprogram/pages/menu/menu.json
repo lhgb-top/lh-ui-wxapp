@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "Menu 导航菜单",
+  "usingComponents": {
+    "lh-menu": "@lh-ui/wxapp/dist/components/lh-menu/lh-menu",
+    "lh-menu-item": "@lh-ui/wxapp/dist/components/lh-menu-item/lh-menu-item",
+    "lh-sub-menu": "@lh-ui/wxapp/dist/components/lh-sub-menu/lh-sub-menu"
+  }
+}

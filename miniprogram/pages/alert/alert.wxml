@@ -1,0 +1,24 @@
+<view class="demo-section">
+  <view class="demo-section__title">语义类型</view>
+  <lh-space size="medium" direction="column">
+    <lh-alert type="info" title="信息提示" description="这是一条 info 类型的警告。"></lh-alert>
+    <lh-alert type="success" title="成功提示" description="操作已成功完成。"></lh-alert>
+    <lh-alert type="warning" title="警告提示" description="该操作有限流风险。"></lh-alert>
+    <lh-alert type="danger" title="错误提示" description="提交失败，请稍后重试。"></lh-alert>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">图标与朴素风格</view>
+  <lh-space size="medium" direction="column">
+    <lh-alert type="info" show-icon title="带图标"></lh-alert>
+    <lh-alert type="success" show-icon plain title="朴素 + 图标"></lh-alert>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">可关闭（点击后内置隐藏并触发 close）</view>
+  <lh-alert type="warning" closable title="可关闭的警告"></lh-alert>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">无标题（纯描述）</view>
+  <lh-alert type="info" description="没有标题的警告只渲染描述插槽。"></lh-alert>
+</view>

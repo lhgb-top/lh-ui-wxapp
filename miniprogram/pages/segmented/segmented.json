@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Segmented 分段控制器",
+  "usingComponents": {
+    "lh-segmented": "@lh-ui/wxapp/dist/components/lh-segmented/lh-segmented"
+  }
+}

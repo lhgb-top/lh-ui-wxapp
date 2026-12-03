@@ -1,0 +1,28 @@
+<view class="demo-section">
+  <view class="demo-section__title">横向（可点击切换）</view>
+  <lh-steps current="{{current}}" clickable bind:change="onStepChange">
+    <lh-step title="填写信息" description="表单必填项"></lh-step>
+    <lh-step title="确认信息" description="核对订单"></lh-step>
+    <lh-step title="支付完成" description="等待发货"></lh-step>
+  </lh-steps>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">纵向</view>
+  <lh-steps current="{{current}}" direction="vertical">
+    <lh-step title="创建项目" description="2026-11-03"></lh-step>
+    <lh-step title="首版交付" description="2026-11-04"></lh-step>
+    <lh-step title="数据展示批" description="2026-11-05"></lh-step>
+    <lh-step title="导航批" description="进行中"></lh-step>
+  </lh-steps>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">状态覆盖（当前项 error）</view>
+  <lh-steps current="1" status="error">
+    <lh-step title="成功步骤"></lh-step>
+    <lh-step title="失败步骤"></lh-step>
+    <lh-step title="待处理"></lh-step>
+  </lh-steps>
+</view>
+<view class="demo-section">
+  <lh-button size="small" bind:click="onNext">下一步</lh-button>
+</view>

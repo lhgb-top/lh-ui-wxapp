@@ -1,0 +1,6 @@
+<!--
+  lh-steps 模板：容器（horizontal / vertical 修饰），子节点为 lh-step
+-->
+<view class="{{classes.join(' ')}}" aria-role="list">
+  <slot></slot>
+</view>

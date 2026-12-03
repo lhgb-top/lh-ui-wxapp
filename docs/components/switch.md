@@ -2,6 +2,14 @@
 
 自绘视图形态（内置 `<switch>` 样式难以跨端统一，故自绘与各端视觉一致）。
 
+<div class="sim-frame">
+  <div style="display: flex; gap: 16px; align-items: center;">
+    <span class="lh-switch lh-switch--checked"><span class="lh-switch__core"></span></span>
+    <span class="lh-switch"><span class="lh-switch__core"></span></span>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 基础用法
 
 ```xml

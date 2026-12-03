@@ -1,0 +1,33 @@
+<!--
+  lh-input-tag 模板：标签行（可删除）+ 内联输入框。类名对齐
+  share styles/input-tag：__tag / __tag-text / __tag-close / __input。
+  aria 落图：输入框 aria-label（share locales inputTag.label 真源）；
+  标签删除按钮 role=button + aria-label（ariaLabels.removeTag 兜底）
+-->
+<view class="{{classes.join(' ')}}">
+  <view
+    wx:for="{{innerTags}}"
+    wx:key="*this"
+    class="lh-input-tag__tag"
+  >
+    <text class="lh-input-tag__tag-text">{{item}}</text>
+    <text
+      wx:if="{{showClose}}"
+      class="lh-input-tag__tag-close"
+      aria-role="button"
+      aria-label="{{removeTagLabel}}"
+      catchtap="onTagRemove"
+      data-index="{{index}}"
+    >✕</text>
+  </view>
+  <input
+    wx:if="{{!readonly}}"
+    class="lh-input-tag__input"
+    value="{{draft}}"
+    placeholder="{{placeholder}}"
+    disabled="{{disabled}}"
+    aria-label="{{ariaLabel}}"
+    bindinput="onInput"
+    bindconfirm="onConfirm"
+  ></input>
+</view>

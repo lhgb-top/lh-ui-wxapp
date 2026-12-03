@@ -1,0 +1,51 @@
+<!--
+  lh-slider 模板：刻度 marks + 轨道（填充段 bar + 拇指 button-wrapper /
+  button，类名对齐 share styles/slider）
+  touch 事件挂 button wrapper，轨道点击跳到最近吸附点
+  aria 落图（share getSliderThumbAria 真源展平）：role/valuenow/min/max/
+  disabled/valuetext
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="{{ariaValueMin}}"
+  aria-valuemax="{{ariaValueMax}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-valuetext="{{ariaValueText}}"
+>
+  <view
+    wx:if="{{markList.length}}"
+    class="lh-slider__marks"
+  >
+    <view
+      wx:for="{{markList}}"
+      wx:key="value"
+      class="lh-slider__mark"
+      style="left: {{item.left}};"
+    >{{item.label}}</view>
+  </view>
+  <view
+    id="{{trackId}}"
+    class="lh-slider__track"
+    catchtap="onTrackTap"
+  >
+    <view
+      class="lh-slider__bar"
+      style="left: {{fill.left}}%; width: {{fill.width}}%;"
+    ></view>
+    <view
+      wx:for="{{localPercents}}"
+      wx:key="index"
+      class="lh-slider__button-wrapper"
+      style="left: {{item}}%;"
+      data-thumb="{{index}}"
+      catchtouchstart="onTouchStart"
+      catchtouchmove="onTouchMove"
+      catchtouchend="onTouchEnd"
+      catchtap="noop"
+    >
+      <view class="lh-slider__button"></view>
+    </view>
+  </view>
+</view>

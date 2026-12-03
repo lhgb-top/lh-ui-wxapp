@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "List",
+  "usingComponents": {
+    "lh-list": "@lh-ui/wxapp/dist/components/lh-list/lh-list"
+  }
+}

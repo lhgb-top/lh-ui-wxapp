@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "IndexBar",
+  "usingComponents": {
+    "lh-index-bar": "@lh-ui/wxapp/dist/components/lh-index-bar/lh-index-bar",
+    "lh-index-bar-group": "@lh-ui/wxapp/dist/components/lh-index-bar-group/lh-index-bar-group",
+    "lh-index-bar-item": "@lh-ui/wxapp/dist/components/lh-index-bar-item/lh-index-bar-item"
+  }
+}

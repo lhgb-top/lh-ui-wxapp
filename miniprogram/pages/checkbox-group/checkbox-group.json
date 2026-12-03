@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "CheckboxGroup",
+  "usingComponents": {
+    "lh-checkbox": "@lh-ui/wxapp/dist/components/lh-checkbox/lh-checkbox",
+    "lh-checkbox-group": "@lh-ui/wxapp/dist/components/lh-checkbox-group/lh-checkbox-group",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
+  }
+}

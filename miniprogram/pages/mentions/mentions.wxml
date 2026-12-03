@@ -1,0 +1,24 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（文本尾部 @ 触发）</view>
+  <lh-mentions
+    model-value="{{text}}"
+    options="{{members}}"
+    placeholder="输入 @ 唤起成员列表"
+    bind:change="onChange"
+    bind:select="onSelect"
+  ></lh-mentions>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">多行（textarea）</view>
+  <lh-mentions
+    model-value="{{multiline}}"
+    options="{{members}}"
+    multiline="{{true}}"
+    placeholder="多行文本，尾部 @ 唤起"
+    bind:change="onMultilineChange"
+  ></lh-mentions>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-mentions model-value="禁用态" options="{{members}}" disabled="{{true}}"></lh-mentions>
+</view>

@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（触摸拖拽实时提交）</view>
+  <lh-color-picker model-value="{{color}}" bind:change="onChange"></lh-color-picker>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">透明度滑杆 + 预设色板</view>
+  <lh-color-picker
+    model-value="{{alphaColor}}"
+    show-alpha="{{true}}"
+    predefine="{{predefine}}"
+    bind:change="onAlphaChange"
+  ></lh-color-picker>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">rgb 格式 + 可清空 + 禁用</view>
+  <lh-color-picker
+    model-value="{{rgbColor}}"
+    format="rgb"
+    clearable="{{true}}"
+    bind:change="onRgbChange"
+  ></lh-color-picker>
+  <lh-color-picker model-value="#2B4C7C" disabled="{{true}}"></lh-color-picker>
+</view>

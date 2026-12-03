@@ -1,0 +1,22 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（line，受控 model-value）</view>
+  <lh-tabs model-value="{{activeName}}" bind:update:model-value="onTabChange">
+    <lh-tab-pane name="a" label="用户">用户管理内容</lh-tab-pane>
+    <lh-tab-pane name="b" label="角色">角色配置内容</lh-tab-pane>
+    <lh-tab-pane name="c" label="权限" disabled>权限内容（禁用）</lh-tab-pane>
+  </lh-tabs>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">卡片风格</view>
+  <lh-tabs model-value="{{activeName}}" type="card" bind:update:model-value="onTabChange">
+    <lh-tab-pane name="a" label="配置">配置项</lh-tab-pane>
+    <lh-tab-pane name="b" label="日志">日志流</lh-tab-pane>
+  </lh-tabs>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">可关闭（tab-remove 事件由使用方删除面板）</view>
+  <lh-tabs model-value="{{closableActive}}" closable bind:tab-remove="onRemove">
+    <lh-tab-pane name="x" label="面板 X">X 内容</lh-tab-pane>
+    <lh-tab-pane name="y" label="面板 Y">Y 内容</lh-tab-pane>
+  </lh-tabs>
+</view>

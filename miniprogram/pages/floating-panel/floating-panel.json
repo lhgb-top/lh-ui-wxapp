@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "FloatingPanel 悬浮面板",
+  "usingComponents": {
+    "lh-floating-panel": "@lh-ui/wxapp/dist/components/lh-floating-panel/lh-floating-panel"
+  }
+}

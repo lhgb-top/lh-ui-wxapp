@@ -1,0 +1,22 @@
+<!--
+  lh-navbar 模板：fixed 时先渲染占位视图（.lh-navbar__placeholder，
+  高度 44px 与 share styles 令牌同值）防塌陷；根视图承载左 / 右操作
+  （文字 + iconfont 图标可同显）与标题（title 文案或缺省插槽）。
+  左 / 右操作 catchtap 抛 left-click / right-click；类名与渲染判定
+  由 logic 层 createLhNavbarViewState 预算直传模板（wxml 无法调函数）。
+-->
+<view wx:if="{{showPlaceholder}}" class="lh-navbar__placeholder"></view>
+<view class="{{classes.join(' ')}}" aria-role="navigation" aria-label="{{ariaLabel}}">
+  <view wx:if="{{showLeft}}" class="lh-navbar__left" catchtap="onLeftTap">
+    <text wx:if="{{leftIcon}}" class="lh-navbar__icon lh-iconfont lh-iconfont--{{leftIcon}}"></text>
+    <text wx:if="{{leftText}}" class="lh-navbar__btn">{{leftText}}</text>
+  </view>
+  <view class="lh-navbar__title">
+    <block wx:if="{{title}}">{{title}}</block>
+    <slot wx:else></slot>
+  </view>
+  <view wx:if="{{showRight}}" class="lh-navbar__right" catchtap="onRightTap">
+    <text wx:if="{{rightText}}" class="lh-navbar__btn">{{rightText}}</text>
+    <text wx:if="{{rightIcon}}" class="lh-navbar__icon lh-iconfont lh-iconfont--{{rightIcon}}"></text>
+  </view>
+</view>

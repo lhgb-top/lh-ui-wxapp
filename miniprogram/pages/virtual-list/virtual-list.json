@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "VirtualList 虚拟列表",
+  "usingComponents": {
+    "lh-virtual-list": "@lh-ui/wxapp/dist/components/lh-virtual-list/lh-virtual-list"
+  }
+}

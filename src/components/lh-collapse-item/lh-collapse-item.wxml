@@ -1,0 +1,23 @@
+<!--
+  lh-collapse-item 模板：头部（标题插槽回退 title prop + 箭头）+ 内容区
+  （wx:if 直接开合，高度过渡端上不接入）。类名对齐 share styles/collapse。
+  aria 落图（share core 无 collapse 专属 aria，头部直绑展开 / 禁用态）：
+  头部 aria-role=button + aria-expanded + aria-disabled
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="lh-collapse__header-wrap">
+    <view
+      class="lh-collapse__header"
+      aria-role="button"
+      aria-expanded="{{expanded}}"
+      aria-disabled="{{disabled}}"
+      bindtap="onToggle"
+    >
+      <slot name="title">{{title}}</slot>
+      <text class="lh-collapse__arrow">▾</text>
+    </view>
+  </view>
+  <view wx:if="{{expanded}}" class="lh-collapse__wrap" aria-role="region">
+    <view class="lh-collapse__content"><slot></slot></view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+/* CheckboxGroup 演示页：demo 工程通用段落样式 + 组内条目间距 */
+.demo-row {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}

@@ -1,0 +1,152 @@
+<!--
+  lh-transfer 模板：左面板（源）+ 双向移动按钮 + 右面板（目标）。
+  面板 = 全选头 + 搜索 + scroll-view 列表（内嵌 lh-checkbox）。
+  类名对齐 share styles/transfer。
+  aria 落图（端侧口径，对齐 uniapp）：列表 role=listbox +
+  aria-multiselectable，列表项 role=option + aria-selected +
+  aria-disabled，移动按钮 role=button + aria-label（share locales
+  transfer.moveRight / moveLeft 真源）+ aria-disabled，搜索框
+  aria-label 复用占位文案
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="{{leftPanelClasses.join(' ')}}">
+    <view class="lh-transfer-panel__header">
+      <view
+        class="lh-transfer-panel__check-all"
+        data-side="left"
+        catchtap="onCheckAllTap"
+      >
+        <lh-checkbox
+          class="lh-transfer-panel__checkbox"
+          checked="{{leftAllChecked}}"
+          indeterminate="{{leftIndeterminate}}"
+          disabled="{{leftAllDisabled}}"
+        ></lh-checkbox>
+        <text class="lh-transfer-panel__title">{{texts.sourceTitle}}</text>
+      </view>
+      <text class="lh-transfer-panel__count">{{leftCount}} / {{data.length}}</text>
+    </view>
+
+    <view class="lh-transfer-panel__body">
+      <input
+        class="lh-transfer-panel__search"
+        value="{{leftQuery}}"
+        placeholder="{{texts.searchPlaceholder}}"
+        aria-label="{{texts.searchPlaceholder}}"
+        data-side="left"
+        bindinput="onQueryInput"
+      ></input>
+      <scroll-view
+        scroll-y="{{true}}"
+        class="lh-transfer-panel__list"
+        aria-role="{{listboxRole}}"
+        aria-multiselectable="{{listboxMultiselectable}}"
+        aria-label="{{texts.sourceTitle}}"
+      >
+        <view
+          wx:for="{{leftCells}}"
+          wx:key="key"
+          class="{{item.classes}}"
+          aria-role="{{item.ariaRole}}"
+          aria-selected="{{item.ariaSelected}}"
+          aria-disabled="{{item.ariaDisabled}}"
+          data-key="{{item.key}}"
+          catchtap="onItemTap"
+        >
+          <lh-checkbox
+            class="lh-transfer-panel__checkbox"
+            checked="{{item.checked}}"
+            disabled="{{disabled || item.disabled}}"
+            data-key="{{item.key}}"
+            bind:change="onItemCheck"
+          ></lh-checkbox>
+          <text class="lh-transfer-panel__item-label">{{item.label}}</text>
+        </view>
+        <view
+          wx:if="{{leftCells.length === 0}}"
+          class="lh-transfer-panel__empty"
+        >无数据</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="lh-transfer__actions">
+    <view
+      class="lh-transfer__button {{leftCheckedCount === 0 || disabled ? 'lh-transfer__button--disabled' : ''}}"
+      aria-role="button"
+      aria-label="{{texts.moveRight}}"
+      aria-disabled="{{leftCheckedCount === 0 || disabled}}"
+      data-direction="left-to-right"
+      catchtap="onMoveTap"
+    >›</view>
+    <view
+      class="lh-transfer__button {{rightCheckedCount === 0 || disabled ? 'lh-transfer__button--disabled' : ''}}"
+      aria-role="button"
+      aria-label="{{texts.moveLeft}}"
+      aria-disabled="{{rightCheckedCount === 0 || disabled}}"
+      data-direction="right-to-left"
+      catchtap="onMoveTap"
+    >‹</view>
+  </view>
+
+  <view class="{{rightPanelClasses.join(' ')}}">
+    <view class="lh-transfer-panel__header">
+      <view
+        class="lh-transfer-panel__check-all"
+        data-side="right"
+        catchtap="onCheckAllTap"
+      >
+        <lh-checkbox
+          class="lh-transfer-panel__checkbox"
+          checked="{{rightAllChecked}}"
+          indeterminate="{{rightIndeterminate}}"
+          disabled="{{rightAllDisabled}}"
+        ></lh-checkbox>
+        <text class="lh-transfer-panel__title">{{texts.targetTitle}}</text>
+      </view>
+      <text class="lh-transfer-panel__count">{{rightCount}} / {{data.length}}</text>
+    </view>
+
+    <view class="lh-transfer-panel__body">
+      <input
+        class="lh-transfer-panel__search"
+        value="{{rightQuery}}"
+        placeholder="{{texts.searchPlaceholder}}"
+        aria-label="{{texts.searchPlaceholder}}"
+        data-side="right"
+        bindinput="onQueryInput"
+      ></input>
+      <scroll-view
+        scroll-y="{{true}}"
+        class="lh-transfer-panel__list"
+        aria-role="{{listboxRole}}"
+        aria-multiselectable="{{listboxMultiselectable}}"
+        aria-label="{{texts.targetTitle}}"
+      >
+        <view
+          wx:for="{{rightCells}}"
+          wx:key="key"
+          class="{{item.classes}}"
+          aria-role="{{item.ariaRole}}"
+          aria-selected="{{item.ariaSelected}}"
+          aria-disabled="{{item.ariaDisabled}}"
+          data-key="{{item.key}}"
+          catchtap="onItemTap"
+        >
+          <lh-checkbox
+            class="lh-transfer-panel__checkbox"
+            checked="{{item.checked}}"
+            disabled="{{disabled || item.disabled}}"
+            data-key="{{item.key}}"
+            bind:change="onItemCheck"
+          ></lh-checkbox>
+          <text class="lh-transfer-panel__item-label">{{item.label}}</text>
+        </view>
+        <view
+          wx:if="{{rightCells.length === 0}}"
+          class="lh-transfer-panel__empty"
+        >无数据</view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

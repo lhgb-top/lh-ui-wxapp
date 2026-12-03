@@ -1,0 +1,7 @@
+<!--
+  lh-collapse 模板：容器仅承载类名 + 默认插槽（折叠项为 lh-collapse-item）。
+  类名对齐 share styles/collapse。
+-->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+</view>

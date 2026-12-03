@@ -1,16 +1,21 @@
 <!--
-  lh-dialog 模板：页面级 mask + 弹层
+  lh-dialog 模板：遮罩层（.lh-dialog__overlay，share BEM）+ 弹层
   catchtouchmove 拦截滚动穿透；slot 分 footer（操作区）与默认（内容区）
+  aria 落图（share getDialogAria 真源展平）：弹层根节点 role=dialog +
+  aria-modal + aria-label（标题兜底）
 -->
 <view
   wx:if="{{visible}}"
-  class="lh-dialog__mask"
+  class="lh-dialog__overlay"
   catchtap="onModalClick"
   catchtouchmove="noop"
 >
   <view
     class="{{classes.join(' ')}}"
     style="{{contentStyle}}"
+    aria-role="{{ariaRole}}"
+    aria-modal="{{ariaModal}}"
+    aria-label="{{ariaLabel}}"
     catchtap="noop"
     catchtouchmove="noop"
   >

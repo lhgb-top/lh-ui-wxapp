@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Upload 上传",
+  "usingComponents": {
+    "lh-upload": "@lh-ui/wxapp/dist/components/lh-upload/lh-upload"
+  }
+}

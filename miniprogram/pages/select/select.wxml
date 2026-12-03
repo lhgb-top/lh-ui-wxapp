@@ -1,0 +1,14 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（单选受控）</view>
+  <lh-select model-value="{{value}}" options="{{options}}" bind:change="onChange"></lh-select>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">可筛选 + 可清空</view>
+  <lh-select
+    model-value="{{filterable}}"
+    options="{{options}}"
+    filterable="{{true}}"
+    clearable="{{true}}"
+    bind:change="onFilterableChange"
+  ></lh-select>
+</view>

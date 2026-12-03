@@ -1,0 +1,25 @@
+<!--
+  lh-virtual-list 模板：scroll-view 承载滚动视口 + phantom 撑总高 +
+  window translateY 开窗。类名对齐 share styles/virtual-list。
+  aria 落图（端侧轻量口径）：滚动视口 role=list，窗口项 role=listitem
+-->
+<scroll-view
+  id="{{rootId}}"
+  scroll-y="{{true}}"
+  class="{{classes.join(' ')}}"
+  style="{{containerStyle}}"
+  aria-role="{{listAriaRole}}"
+  bindscroll="onScroll"
+>
+  <view class="lh-virtual-list__phantom" style="{{phantomStyle}}">
+    <view class="lh-virtual-list__window" style="{{windowStyle}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="key"
+        class="lh-virtual-list__item"
+        aria-role="{{item.ariaRole}}"
+        style="{{item.style}}"
+      >{{item.text}}</view>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "Tooltip 文字提示",
+  "usingComponents": {
+    "lh-tooltip": "@lh-ui/wxapp/dist/components/lh-tooltip/lh-tooltip",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button",
+    "lh-tag": "@lh-ui/wxapp/dist/components/lh-tag/lh-tag",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

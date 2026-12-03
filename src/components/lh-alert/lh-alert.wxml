@@ -1,0 +1,22 @@
+<!--
+  lh-alert 模板：语义图标（iconfont）+ 内容（标题 + 描述插槽）+ 关闭节点
+  （closable 时渲染，点击内置隐藏并触发 close 事件）
+-->
+<view wx:if="{{visible}}" class="{{classes.join(' ')}}" aria-role="{{role}}">
+  <text
+    wx:if="{{showIcon}}"
+    class="lh-alert__icon lh-iconfont lh-iconfont--{{iconName}}"
+  ></text>
+  <view class="lh-alert__content">
+    <view wx:if="{{title}}" class="lh-alert__title">{{title}}</view>
+    <view class="lh-alert__description"><slot></slot></view>
+  </view>
+  <view
+    wx:if="{{closable}}"
+    class="lh-alert__close"
+    aria-label="{{closeLabel}}"
+    catchtap="onClose"
+  >
+    <text class="lh-iconfont lh-iconfont--close"></text>
+  </view>
+</view>

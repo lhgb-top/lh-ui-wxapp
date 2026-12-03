@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "TreeSelect 树选择器",
+  "usingComponents": {
+    "lh-tree-select": "@lh-ui/wxapp/dist/components/lh-tree-select/lh-tree-select"
+  }
+}

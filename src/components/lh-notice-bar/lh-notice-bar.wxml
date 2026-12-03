@@ -1,0 +1,26 @@
+<!--
+  lh-notice-bar 模板：左侧通告图标（iconfont 字形）+ 溢出隐藏视口
+  （.lh-notice-bar__viewport）+ 滚动内容（.lh-notice-bar__content，偏移
+  由 setData 驱动的 contentStyle 承载）+ 右侧关闭按钮（closeable）。
+  单行时内容为循环副本（rolling 时 loopText，share noticeLoopText）；
+  多行逐行静态堆叠（端内登记口径）。closed 后整体不渲染。
+-->
+<view wx:if="{{!closed}}" class="{{classes.join(' ')}}" aria-label="{{ariaLabel}}">
+  <text
+    wx:if="{{leftIcon}}"
+    class="lh-notice-bar__icon lh-iconfont lh-iconfont--{{leftIcon}}"
+  ></text>
+  <view class="lh-notice-bar__viewport">
+    <view wx:if="{{single}}" class="lh-notice-bar__content" style="{{contentStyle}}">
+      {{rolling ? loopText : lines[0]}}
+    </view>
+    <block wx:else>
+      <view wx:for="{{lines}}" wx:key="index" class="lh-notice-bar__content">{{item}}</view>
+    </block>
+  </view>
+  <text
+    wx:if="{{closeable}}"
+    class="lh-notice-bar__close lh-iconfont lh-iconfont--close"
+    catchtap="onClose"
+  ></text>
+</view>

@@ -1,0 +1,31 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（CODE128，自研编码器零第三方依赖）</view>
+  <lh-barcode value="lh-ui-2026"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可读数字（show-text，等宽字体）</view>
+  <lh-barcode value="lh-ui" show-text="{{true}}"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">EAN-13（12 位输入自动补校验位）</view>
+  <lh-barcode value="690123456789" type="EAN13" show-text="{{true}}"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">条高与静区（height / margin）</view>
+  <lh-barcode value="lh-ui" height="{{80}}" margin="{{6}}"></lh-barcode>
+  <lh-barcode value="lh-ui" height="{{48}}" margin="{{16}}"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">前景 / 背景色（canvas 不能消费令牌，传字面量色值）</view>
+  <lh-barcode value="lh-ui" color="#B87800" bg-color="#F5F0E8"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">空态 / 编码失败降级（空 value 或非法内容清空画布不抛错）</view>
+  <lh-barcode value=""></lh-barcode>
+  <view class="demo-note">空 value 与超 ASCII 内容：组件层 try/catch 守卫，清空画布并告警</view>
+</view>

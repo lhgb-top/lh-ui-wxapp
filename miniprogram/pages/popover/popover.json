@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "Popover 气泡弹出框",
+  "usingComponents": {
+    "lh-popover": "@lh-ui/wxapp/dist/components/lh-popover/lh-popover",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

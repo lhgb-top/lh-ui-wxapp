@@ -1,0 +1,25 @@
+<!--
+  lh-tabbar 模板：fixed 时先渲染占位视图（.lh-tabbar__placeholder，
+  高度 50px 与 share styles 令牌同值）防塌陷；项视图序列由 logic 层
+  createLhTabbarViewState 预算（类名 / 图标 / 角标 / 圆点），wxml 无法
+  调函数。项 catchtap 抛 update:model-value + select（受控切换）。
+  角标 / 圆点为绝对定位视图（share BEM：__badge / __dot）。
+-->
+<view wx:if="{{showPlaceholder}}" class="lh-tabbar__placeholder"></view>
+<view class="{{classes.join(' ')}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="index"
+    class="{{item.classes.join(' ')}}"
+    aria-label="{{item.ariaLabel}}"
+    data-index="{{index}}"
+    catchtap="onItemClick"
+  >
+    <view class="lh-tabbar__icon">
+      <text wx:if="{{item.icon}}" class="lh-iconfont lh-iconfont--{{item.icon}}"></text>
+      <view wx:if="{{item.showBadge}}" class="lh-tabbar__badge">{{item.badge}}</view>
+      <view wx:if="{{item.showDot}}" class="lh-tabbar__dot"></view>
+    </view>
+    <view class="lh-tabbar__text">{{item.text}}</view>
+  </view>
+</view>

@@ -1,0 +1,25 @@
+<view class="demo-section">
+  <view class="demo-section__title">尺寸（mini / small / medium / large / x-large）</view>
+  <lh-space size="large">
+    <lh-spinner size="mini"></lh-spinner>
+    <lh-spinner size="small"></lh-spinner>
+    <lh-spinner size="medium"></lh-spinner>
+    <lh-spinner size="large"></lh-spinner>
+    <lh-spinner size="x-large"></lh-spinner>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">自定义颜色</view>
+  <lh-space size="large">
+    <lh-spinner color="#6a8eff"></lh-spinner>
+    <lh-spinner color="#67c23a"></lh-spinner>
+    <lh-spinner color="#e6a23c"></lh-spinner>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">与文本混排（跟随文本色）</view>
+  <view style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+    <lh-spinner size="small"></lh-spinner>
+    <text>加载中…</text>
+  </view>
+</view>

@@ -1,0 +1,37 @@
+/* ImagePreview 演示页：布局样式（组件为原生 API 薄壳，无自绘视图） */
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-note {
+  font-size: 12px;
+  color: #86909c;
+  margin-top: 4px;
+}
+.demo-state {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #4e5969;
+}
+.demo-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.demo-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 4px;
+}
+.demo-trigger {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: #e8e3da;
+  font-size: 13px;
+  color: #1d2129;
+}

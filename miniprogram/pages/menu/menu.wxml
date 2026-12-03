@@ -1,0 +1,22 @@
+<view class="demo-section">
+  <view class="demo-section__title">纵向（内联子菜单）</view>
+  <lh-menu model-value="{{active}}" default-openeds="{{openeds}}" bind:select="onSelect">
+    <lh-menu-item index="1-1">工作台</lh-menu-item>
+    <lh-sub-menu index="1" title="组件库">
+      <lh-menu-item index="1-2">基础组件</lh-menu-item>
+      <lh-menu-item index="1-3">数据展示</lh-menu-item>
+    </lh-sub-menu>
+    <lh-menu-item index="2-1">导航批</lh-menu-item>
+  </lh-menu>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">横向（点击标题弹出飞出面板）</view>
+  <lh-menu mode="horizontal" model-value="{{active}}" bind:select="onSelect">
+    <lh-menu-item index="home">首页</lh-menu-item>
+    <lh-sub-menu index="components" title="组件">
+      <lh-menu-item index="button">Button</lh-menu-item>
+      <lh-menu-item index="dialog">Dialog</lh-menu-item>
+    </lh-sub-menu>
+    <lh-menu-item index="docs">文档</lh-menu-item>
+  </lh-menu>
+</view>

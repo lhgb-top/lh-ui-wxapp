@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "Dropdown 下拉菜单",
+  "usingComponents": {
+    "lh-dropdown": "@lh-ui/wxapp/dist/components/lh-dropdown/lh-dropdown",
+    "lh-dropdown-item": "@lh-ui/wxapp/dist/components/lh-dropdown-item/lh-dropdown-item",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
+  }
+}

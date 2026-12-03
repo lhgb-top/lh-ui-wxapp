@@ -1,0 +1,66 @@
+<view class="demo-page">
+  <view class="demo-section">
+    <view class="demo-section__title">基础用法（默认锚点 [60, '40%']，受控档位 0）</view>
+    <lh-floating-panel
+      model-value="{{basicIndex}}"
+      bind:change="onBasicChange"
+      bind:heightChange="onHeightChange"
+    >
+      <view class="demo-panel-content">
+        <view>档位 {{basicIndex}} / 高度 {{basicHeight}}px</view>
+        <view class="demo-note">点击下方按钮切换受控档位</view>
+        <button size="mini" bindtap="onNextAnchor">下一档</button>
+      </view>
+    </lh-floating-panel>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">自定义锚点（anchors，数值 px 或 '百分比'）</view>
+    <lh-floating-panel
+      anchors="{{customAnchors}}"
+      model-value="{{customIndex}}"
+      bind:change="onCustomChange"
+    >
+      <view class="demo-panel-content">
+        <view>锚点 [100, 200, '60%']，当前档 {{customIndex}}</view>
+      </view>
+    </lh-floating-panel>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">仅头部拖拽（content-draggable=false）</view>
+    <lh-floating-panel content-draggable="{{false}}">
+      <view class="demo-panel-content">
+        <view>内容区可正常滚动，拖拽仅限头部把手</view>
+      </view>
+    </lh-floating-panel>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">禁用拖拽（disabled）</view>
+    <lh-floating-panel disabled>
+      <view class="demo-panel-content">
+        <view>面板固定在默认档位，不响应拖拽</view>
+      </view>
+    </lh-floating-panel>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">自定义头部（header slot 覆盖默认把手）</view>
+    <lh-floating-panel>
+      <view slot="header" class="demo-custom-header">点此拖拽</view>
+      <view class="demo-panel-content">
+        <view>header slot 覆盖默认 __handle 把手</view>
+      </view>
+    </lh-floating-panel>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">无安全区留白（safe-area-inset-bottom=false）</view>
+    <lh-floating-panel safe-area-inset-bottom="{{false}}">
+      <view class="demo-panel-content">
+        <view>底部不加 safe-area 留白</view>
+      </view>
+    </lh-floating-panel>
+  </view>
+</view>

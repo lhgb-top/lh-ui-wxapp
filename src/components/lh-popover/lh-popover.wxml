@@ -1,0 +1,40 @@
+<!--
+  lh-popover 模板：触发器根（默认插槽）+ 遮罩 + 弹层（__title + __content
+  默认插槽 + __arrow，root-portal 承载）
+  aria 落图（share getPopoverTriggerAria / getPopoverPopperAria 真源展平）：
+  触发器 aria-expanded + aria-haspopup + aria-controls；浮层 role=dialog +
+  aria-labelledby（指向标题节点 id，标题未传时不引用）
+-->
+<view
+  id="{{triggerId}}"
+  class="lh-popover"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  catchtap="onTriggerTap"
+>
+  <slot></slot>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-popover__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="{{popperClasses.join(' ')}}"
+    style="{{popperStyle}} {{widthStyle}}"
+    aria-role="{{ariaRole}}"
+    aria-labelledby="{{ariaLabelledby}}"
+    catchtouchmove="noop"
+  >
+    <view wx:if="{{title}}" id="{{panelId}}-title" class="lh-popover__title">{{title}}</view>
+    <view class="lh-popover__content">
+      <slot name="content"></slot>
+    </view>
+    <view wx:if="{{arrow}}" class="lh-popover__arrow"></view>
+  </view>
+</lh-root-portal>

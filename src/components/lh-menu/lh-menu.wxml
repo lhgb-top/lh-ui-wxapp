@@ -1,0 +1,8 @@
+<!--
+  lh-menu 模板：容器（模式 / 折叠修饰），横向滚动靠容器 overflow-x
+  （不套 scroll-view，保 share scss 的 flex 直系子结构）
+  aria 落图（share getMenuAria 真源：role=menu，固定值直绑）
+-->
+<view class="{{classes.join(' ')}}" aria-role="menu">
+  <slot></slot>
+</view>

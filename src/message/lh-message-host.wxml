@@ -1,7 +1,8 @@
 <!--
   lh-message-host 模板：消息队列容器（页面放一个即可）
   消息项 class 由 share getMessageClassNames 计算；
-  loading 类型走 lh-icon（name=loading）旋转，其余用语义色点
+  图标由 share getMessageIconName 决定（info/success/warning/danger 有图标，
+  loading 无图标——与 uniapp 端一致）
 -->
 <view class="lh-message">
   <view
@@ -14,7 +15,6 @@
       wx:if="{{item.iconName}}"
       class="lh-message__icon lh-iconfont lh-iconfont--{{item.iconName}}"
     ></text>
-    <text wx:else class="lh-message__dot"></text>
     <text class="lh-message__content">{{item.record.content}}</text>
     <text
       wx:if="{{item.record.showClose}}"

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Statistic 统计数值",
+  "usingComponents": {
+    "lh-statistic": "@lh-ui/wxapp/dist/components/lh-statistic/lh-statistic",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

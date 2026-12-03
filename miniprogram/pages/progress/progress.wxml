@@ -1,0 +1,31 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（line）</view>
+  <lh-space size="medium" direction="column">
+    <lh-progress percentage="30"></lh-progress>
+    <lh-progress percentage="60"></lh-progress>
+    <lh-progress percentage="100"></lh-progress>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">状态</view>
+  <lh-space size="medium" direction="column">
+    <lh-progress percentage="80" status="success"></lh-progress>
+    <lh-progress percentage="70" status="warning"></lh-progress>
+    <lh-progress percentage="50" status="exception"></lh-progress>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">自定义颜色与线宽</view>
+  <lh-space size="medium" direction="column">
+    <lh-progress percentage="45" color="#6a8eff"></lh-progress>
+    <lh-progress percentage="45" stroke-width="12"></lh-progress>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">隐藏文字</view>
+  <lh-progress percentage="66" show-text="{{false}}"></lh-progress>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">circle 声明（端上降级为 line）</view>
+  <lh-progress percentage="55" type="circle"></lh-progress>
+</view>

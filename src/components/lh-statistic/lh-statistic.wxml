@@ -1,0 +1,11 @@
+<!--
+  lh-statistic 模板：标题（__title）+ 内容（__content = 前缀 + 数值 + 后缀）
+-->
+<view class="{{classes.join(' ')}}">
+  <view wx:if="{{title}}" class="lh-statistic__title">{{title}}</view>
+  <view class="lh-statistic__content">
+    <view wx:if="{{prefix}}" class="lh-statistic__prefix">{{prefix}}</view>
+    <view class="lh-statistic__value">{{displayValue}}</view>
+    <view wx:if="{{suffix}}" class="lh-statistic__suffix">{{suffix}}</view>
+  </view>
+</view>

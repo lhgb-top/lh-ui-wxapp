@@ -6,10 +6,20 @@
  * 事件 close / open。
  * 滚动穿透：遮罩与弹层 catchtouchmove 拦截（小程序无 position:fixed 父级
  * 滚动穿透问题的 DOM 解法）。
+ *
+ * 【aria】弹层根节点落 role="dialog" + aria-modal + aria-label
+ * （share getDialogAria 真源，logic 层展平，见 logic.ts 登记）。
  */
 import type { WxComponentOptions, WxComponentInstance } from '../../types/wx'
-import { LH_DIALOG_DEFAULTS, canDialogClose, getDialogClasses, getDialogContentStyle } from './logic'
+import {
+  canDialogClose,
+  getDialogAriaAttrs,
+  getDialogClasses,
+  getDialogContentStyle,
+  LH_DIALOG_DEFAULTS,
+} from './logic'
 import type { LhDialogProps } from './logic'
+import { normalizePropsKeys } from '../../utils/props'
 
 /** 组件实例（追加本组件自定义方法） */
 interface LhDialogInstance extends WxComponentInstance {
@@ -35,30 +45,50 @@ export function createLhDialogOptions(): WxComponentOptions {
     data: {
       classes: [] as string[],
       contentStyle: '',
+      // 上一次 visible 值：识别 false→true 的出现时机以触发 open 事件
+      prevVisible: false,
+      ariaRole: 'dialog',
+      ariaModal: true,
+      ariaLabel: '',
     },
 
     observers: {
       'visible, title, width, top, lock-scroll, close-on-click-modal, close-on-press-escape, position, z-index':
         function (this: LhDialogInstance) {
-          this.setData(this.buildViewState(this.properties as unknown as LhDialogProps))
+          this.setData(this.buildViewState(normalizePropsKeys(this.properties) as unknown as LhDialogProps))
         },
+      // open 事件单独观察 visible 边沿（与 uniapp 端 emit('open') 时机对齐）
+      visible: function (this: LhDialogInstance, value: boolean) {
+        const prev = Boolean(this.data.prevVisible)
+        if (value && !prev) {
+          this.setData({ prevVisible: true })
+          this.triggerEvent('open', {})
+        } else if (!value && prev) {
+          this.setData({ prevVisible: false })
+        }
+      },
     },
 
     lifetimes: {
       attached(this: LhDialogInstance) {
-        this.setData(this.buildViewState(this.properties as unknown as LhDialogProps))
+        const props = normalizePropsKeys(this.properties) as unknown as LhDialogProps
+        this.setData({ ...this.buildViewState(props), prevVisible: props.visible })
       },
     },
 
     methods: {
       buildViewState(props: LhDialogProps) {
+        const aria = getDialogAriaAttrs(props)
         return {
           classes: getDialogClasses(props),
           contentStyle: getDialogContentStyle(props),
+          ariaRole: aria.role,
+          ariaModal: aria.modal,
+          ariaLabel: aria.label,
         }
       },
       onModalClick(this: LhDialogInstance) {
-        if (canDialogClose(this.properties as unknown as LhDialogProps, 'modalClick')) {
+        if (canDialogClose(normalizePropsKeys(this.properties) as unknown as LhDialogProps, 'modalClick')) {
           this.triggerEvent('close', { reason: 'modalClick' })
         }
       },

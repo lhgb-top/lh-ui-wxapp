@@ -1,0 +1,9 @@
+<!--
+  lh-affix 模板：占位节点（fixed 时撑住原文档流空间）+ 吸附根
+  （--fixed 修饰 + 内联 top/bottom 与宽高）
+-->
+<!-- lh-affix 占位节点：纯内联高度撑住文档流（share scss 无该类，故不挂 lh- 类名） -->
+<view wx:if="{{fixed}}" style="{{placeholderStyle}}"></view>
+<view class="{{classes.join(' ')}}" style="{{affixStyle}}">
+  <slot></slot>
+</view>

@@ -1,0 +1,9 @@
+.demo-anchor-section {
+  height: 800px;
+  margin: 16px 0;
+  padding: 16px;
+  font-size: 14px;
+  color: #606266;
+  background-color: var(--lh-bg-color-page, #f5f7fa);
+  border-radius: 4px;
+}

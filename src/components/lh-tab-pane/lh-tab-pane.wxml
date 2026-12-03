@@ -1,0 +1,9 @@
+<!--
+  lh-tab-pane 模板：面板常驻渲染，hidden 属性显隐（由容器下发 active）
+  aria 落图（share getTabpanelAria 真源）：role=tabpanel（固定值直绑）；
+  aria-labelledby 需页签头元素 id 联动，端内头/面板跨组件无 id 通路，
+  不落图（同 lh-tabs logic.ts 登记）
+-->
+<view class="lh-tab-pane" hidden="{{!active}}" aria-role="tabpanel">
+  <slot></slot>
+</view>

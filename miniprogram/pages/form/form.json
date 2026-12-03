@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "Form 表单",
+  "usingComponents": {
+    "lh-form": "@lh-ui/wxapp/dist/components/lh-form/lh-form",
+    "lh-form-item": "@lh-ui/wxapp/dist/components/lh-form-item/lh-form-item",
+    "lh-input": "@lh-ui/wxapp/dist/components/lh-input/lh-input",
+    "lh-input-number": "@lh-ui/wxapp/dist/components/lh-input-number/lh-input-number",
+    "lh-rate": "@lh-ui/wxapp/dist/components/lh-rate/lh-rate",
+    "lh-slider": "@lh-ui/wxapp/dist/components/lh-slider/lh-slider",
+    "lh-segmented": "@lh-ui/wxapp/dist/components/lh-segmented/lh-segmented",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
+  }
+}

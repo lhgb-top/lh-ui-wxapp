@@ -2,6 +2,20 @@
 
 带浮动 label 的输入框（交互与 Material 3 floating label 一致，各端行为对齐）。
 
+<div class="sim-frame">
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div class="lh-input">
+      <span class="lh-input__label lh-input__label--float">用户名</span>
+      <input class="lh-input__inner" style="width: 100%;" placeholder="请输入用户名">
+    </div>
+    <div class="lh-input lh-input--disabled">
+      <span class="lh-input__label">备注</span>
+      <input class="lh-input__inner" style="width: 100%;" placeholder="禁用状态" disabled>
+    </div>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 基础用法
 
 ```xml

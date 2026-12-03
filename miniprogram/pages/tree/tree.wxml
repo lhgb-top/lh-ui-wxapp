@@ -1,0 +1,12 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础树</view>
+  <lh-tree data="{{data}}" default-expanded-keys="{{expanded}}" bind:select="onSelect"></lh-tree>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">带勾选框（父子级联）</view>
+  <lh-tree data="{{data}}" show-checkbox="{{true}}"></lh-tree>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">虚拟化（大数据量）</view>
+  <lh-tree data="{{data}}" virtual="{{true}}" virtual-height="{{240}}"></lh-tree>
+</view>

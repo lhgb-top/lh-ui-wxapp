@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "CircleProgress 进度环",
+  "usingComponents": {
+    "lh-circle-progress": "@lh-ui/wxapp/dist/components/lh-circle-progress/lh-circle-progress"
+  }
+}

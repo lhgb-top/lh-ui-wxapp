@@ -1,0 +1,42 @@
+<!--
+  lh-action-sheet 模板：遮罩（.lh-action-sheet__overlay，构建期内联补丁，
+  catchtouchmove 滚动锁同 dialog 口径）+ 底部圆角卡片（visible 门控渲染，
+  --visible 修饰类承进出过渡）。动作项按相邻 group 分组（组间分隔线由
+  .lh-action-sheet__group + .lh-action-sheet__group 承载），禁用 / 危险色
+  修饰类与自定义字面色由 logic 层视图预算。catchtap 抛 select / cancel。
+-->
+<view wx:if="{{visible}}" class="lh-action-sheet__overlay" catchtap="onMaskTap" catchtouchmove="noop">
+  <view
+    class="{{classes.join(' ')}}"
+    aria-role="dialog"
+    aria-modal="true"
+    aria-label="{{ariaLabel}}"
+    catchtap="noop"
+    catchtouchmove="noop"
+  >
+    <view wx:if="{{title}}" class="lh-action-sheet__header">{{title}}</view>
+    <view
+      wx:for="{{groups}}"
+      wx:for-item="group"
+      wx:for-index="groupIndex"
+      wx:key="groupIndex"
+      class="lh-action-sheet__group"
+    >
+      <view
+        wx:for="{{group}}"
+        wx:for-item="item"
+        wx:key="index"
+        class="{{item.classes.join(' ')}}"
+        aria-disabled="{{!item.enabled}}"
+        data-index="{{item.index}}"
+        catchtap="onItemClick"
+      >
+        <view class="lh-action-sheet__name" style="{{item.itemStyle}}">{{item.name}}</view>
+        <view wx:if="{{item.showSubname}}" class="lh-action-sheet__subname">{{item.subname}}</view>
+      </view>
+    </view>
+    <view wx:if="{{showCancel}}" class="lh-action-sheet__cancel" catchtap="onCancelTap">
+      {{cancelLabel}}
+    </view>
+  </view>
+</view>

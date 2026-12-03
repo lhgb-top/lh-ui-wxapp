@@ -1,0 +1,26 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（点击事件交业务层）</view>
+  <lh-link bind:click="onClick">查看详情</lh-link>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">语义类型</view>
+  <view class="demo-row">
+    <lh-link type="primary" bind:click="onClick">主要</lh-link>
+    <lh-link type="success" bind:click="onClick">成功</lh-link>
+    <lh-link type="warning" bind:click="onClick">警告</lh-link>
+    <lh-link type="danger" bind:click="onClick">危险</lh-link>
+    <lh-link type="info" bind:click="onClick">信息</lh-link>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">下划线形态</view>
+  <view class="demo-row">
+    <lh-link type="primary" underline="always" bind:click="onClick">常驻下划线</lh-link>
+    <lh-link type="primary" underline="none" bind:click="onClick">无下划线</lh-link>
+    <lh-link type="primary" underline="hover" bind:click="onClick">默认（端上无悬停）</lh-link>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-link type="primary" disabled="{{true}}" bind:click="onClick">禁用链接</lh-link>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Descriptions 描述列表",
+  "usingComponents": {
+    "lh-descriptions": "@lh-ui/wxapp/dist/components/lh-descriptions/lh-descriptions"
+  }
+}

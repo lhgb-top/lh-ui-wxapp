@@ -1,0 +1,36 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（name 标识 + 非受控切换）</view>
+  <lh-collapse bind:change="onChange">
+    <lh-collapse-item title="一致性 Consistency" name="1">
+      <view class="demo-collapse-text">与现实生活一致：与现实生活的流程、逻辑保持一致，遵循用户习惯的语言和概念。</view>
+    </lh-collapse-item>
+    <lh-collapse-item title="反馈 Feedback" name="2">
+      <view class="demo-collapse-text">控制反馈：通过界面样式和交互动效让用户可以清晰的感知自己的操作。</view>
+    </lh-collapse-item>
+    <lh-collapse-item title="效率 Efficiency" name="3">
+      <view class="demo-collapse-text">明确边界：指引用户清晰且高效地完成目标。</view>
+    </lh-collapse-item>
+  </lh-collapse>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">手风琴（同时只开一个）</view>
+  <lh-collapse accordion="{{true}}" default-active-keys="{{['1']}}" bind:change="onChange">
+    <lh-collapse-item title="第一项" name="1"><view class="demo-collapse-text">内容一</view></lh-collapse-item>
+    <lh-collapse-item title="第二项" name="2"><view class="demo-collapse-text">内容二</view></lh-collapse-item>
+    <lh-collapse-item title="第三项" name="3"><view class="demo-collapse-text">内容三</view></lh-collapse-item>
+  </lh-collapse>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">默认展开（default-active-keys）+ 禁用项</view>
+  <lh-collapse default-active-keys="{{['1']}}">
+    <lh-collapse-item title="默认展开项" name="1"><view class="demo-collapse-text">通过 default-active-keys 初始化内部状态</view></lh-collapse-item>
+    <lh-collapse-item title="禁用项" name="2" disabled="{{true}}"><view class="demo-collapse-text">禁用项不可切换</view></lh-collapse-item>
+  </lh-collapse>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">未传 name 时回退序号</view>
+  <lh-collapse>
+    <lh-collapse-item title="序号 0"><view class="demo-collapse-text">未传 name，按 relations 序号作为键</view></lh-collapse-item>
+    <lh-collapse-item title="序号 1"><view class="demo-collapse-text">同上</view></lh-collapse-item>
+  </lh-collapse>
+</view>

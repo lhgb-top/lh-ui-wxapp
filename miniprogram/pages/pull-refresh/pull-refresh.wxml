@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">scroll-view refresher（松手触发）</view>
+  <view class="pull-demo-scroll">
+    <lh-pull-refresh
+      model-value="{{refreshing}}"
+      head-height="{{50}}"
+      bindinput="onInput"
+      bindrefresh="onRefresh"
+    >
+      <view wx:for="{{items}}" wx:key="*this" class="pull-demo-item">
+        <text>条目 {{item}}</text>
+      </view>
+    </lh-pull-refresh>
+  </view>
+  <view class="demo-note">{{items.length}} 条 · 已刷新 {{times}} 次</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-pull-refresh model-value="{{false}}" disabled="{{true}}">
+    <view class="pull-demo-item"><text>内容（禁用下拉）</text></view>
+  </lh-pull-refresh>
+</view>

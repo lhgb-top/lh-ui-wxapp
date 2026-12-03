@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Navbar 顶部导航栏",
+  "usingComponents": {
+    "lh-navbar": "@lh-ui/wxapp/dist/components/lh-navbar/lh-navbar"
+  }
+}

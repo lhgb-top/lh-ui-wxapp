@@ -2,13 +2,27 @@
 
 小程序不支持 `<svg>`，图标走 **iconfont 字体**（base64 内嵌，自足无字体文件依赖）。
 
+<div class="sim-frame">
+  <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+    <text class="lh-iconfont lh-iconfont--check" style="font-size: 24px; color: #00b42a;"></text>
+    <text class="lh-iconfont lh-iconfont--warning" style="font-size: 24px; color: #C4A35A;"></text>
+    <text class="lh-iconfont lh-iconfont--error" style="font-size: 24px; color: #B23A3A;"></text>
+    <text class="lh-iconfont lh-iconfont--info" style="font-size: 24px; color: #7A7A7A;"></text>
+    <text class="lh-iconfont lh-iconfont--star" style="font-size: 24px;"></text>
+    <text class="lh-iconfont lh-iconfont--search" style="font-size: 24px;"></text>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 基础用法
 
 ```xml
 <lh-icon name="check" size="24" color="#3a7afe"></lh-icon>
 ```
 
-> 使用前需在 `app.wxss` 引入 `@lh-ui/wxapp/dist/icon/iconfont.wxss`（见安装文档）。
+> 使用前需在 `app.wxss` 引入 iconfont（WXSS `@import` 不解析 npm 包名，须相对
+> `miniprogram_npm` 引入，见[安装文档](/guide/installation)）：
+> `@import './miniprogram_npm/@lh-ui/wxapp/dist/icon/iconfont.wxss';`
 
 ## 尺寸
 

@@ -1,0 +1,38 @@
+<!--
+  lh-drawer 模板：遮罩（maskClosable 门控）+ 面板（方向修饰，尺寸内联）+
+  头（标题 + 关闭按钮）/ 体（默认插槽）/ 尾（footer 插槽）
+  （rendered 门控在离场过渡结束后卸载）
+  aria 落图（share getDrawerAria 真源展平）：面板根节点 role=dialog +
+  aria-modal + aria-label（标题兜底）
+-->
+<lh-root-portal wx:if="{{rendered}}">
+  <view
+    class="{{classes.join(' ')}}"
+    style="pointer-events: auto;"
+    catchtouchmove="noop"
+  >
+    <view class="lh-drawer__mask" catchtap="onMaskTap"></view>
+    <view
+      class="lh-drawer__panel"
+      style="{{panelStyle}}"
+      aria-role="{{ariaRole}}"
+      aria-modal="{{ariaModal}}"
+      aria-label="{{ariaLabel}}"
+    >
+      <view wx:if="{{title || showClose}}" class="lh-drawer__header">
+        <view class="lh-drawer__title">{{title}}</view>
+        <view
+          wx:if="{{showClose}}"
+          class="lh-drawer__close"
+          catchtap="onCloseTap"
+        >✕</view>
+      </view>
+      <view class="lh-drawer__body">
+        <slot></slot>
+      </view>
+      <view class="lh-drawer__footer">
+        <slot name="footer"></slot>
+      </view>
+    </view>
+  </view>
+</lh-root-portal>

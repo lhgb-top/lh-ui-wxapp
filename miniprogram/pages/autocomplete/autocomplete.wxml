@@ -1,0 +1,21 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（输入即过滤）</view>
+  <lh-autocomplete
+    model-value="{{value}}"
+    options="{{options}}"
+    placeholder="输入关键字（如：水墨）"
+    bind:change="onChange"
+    bind:select="onSelect"
+  ></lh-autocomplete>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">禁用 / 不随聚焦展开</view>
+  <lh-autocomplete model-value="禁用态" options="{{options}}" disabled="{{true}}"></lh-autocomplete>
+  <lh-autocomplete
+    model-value="{{manual}}"
+    options="{{options}}"
+    open-on-focus="{{false}}"
+    placeholder="聚焦不展开，输入后展开"
+    bind:change="onManualChange"
+  ></lh-autocomplete>
+</view>

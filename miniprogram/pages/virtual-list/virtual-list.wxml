@@ -1,0 +1,8 @@
+<view class="demo-section">
+  <view class="demo-section__title">定高虚拟列表（500 项，share computeRange 开窗）</view>
+  <lh-virtual-list
+    data="{{items}}"
+    height="{{height}}"
+    item-size="{{itemSize}}"
+  ></lh-virtual-list>
+</view>

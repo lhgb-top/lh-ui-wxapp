@@ -1,0 +1,35 @@
+<!--
+  lh-input-number 模板：减号按钮 + 输入框（草稿态）+ 加号按钮
+  aria 落图（share getInputNumberAria 真源展平）：根节点 role=spinbutton +
+  valuemin/max/now/valuetext/disabled
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="{{ariaValueMin}}"
+  aria-valuemax="{{ariaValueMax}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-valuetext="{{ariaValueText}}"
+>
+  <view
+    wx:if="{{controls}}"
+    class="lh-input-number__decrease {{minusDisabled ? 'lh-input-number__decrease--disabled' : ''}}"
+    catchtap="onMinus"
+  >-</view>
+  <input
+    class="lh-input-number__input"
+    type="digit"
+    value="{{display}}"
+    placeholder="{{placeholder}}"
+    disabled="{{disabled}}"
+    bindinput="onInput"
+    bindconfirm="onConfirm"
+    bindblur="onBlur"
+  ></input>
+  <view
+    wx:if="{{controls}}"
+    class="lh-input-number__increase {{plusDisabled ? 'lh-input-number__increase--disabled' : ''}}"
+    catchtap="onPlus"
+  >+</view>
+</view>

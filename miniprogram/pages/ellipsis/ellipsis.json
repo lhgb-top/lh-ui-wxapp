@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Ellipsis",
+  "usingComponents": {
+    "lh-ellipsis": "@lh-ui/wxapp/dist/components/lh-ellipsis/lh-ellipsis"
+  }
+}

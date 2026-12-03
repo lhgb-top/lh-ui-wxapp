@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Mentions 提及",
+  "usingComponents": {
+    "lh-mentions": "@lh-ui/wxapp/dist/components/lh-mentions/lh-mentions"
+  }
+}

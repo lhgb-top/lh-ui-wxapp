@@ -1,0 +1,17 @@
+<!--
+  lh-barcode 模板：canvas[type=2d] 画布 + 可读文字（showText）。
+  画布宽 = 模块数 × cell px、高 = 条高 px（canvasWidth / canvasHeight 由
+  logic 层 createLhBarcodeViewState 预算，wxml 无法调函数）；模块位数组
+  由 share core encodeBarcode 产出后经 drawBarcodeToCanvas 在 canvas 2d
+  上下文绘制（小程序模板不支持 SVG）。无障碍属性落到根节点：
+  aria-role=img + 可达名称（value 兜底）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="img" aria-label="{{ariaLabel}}">
+  <canvas
+    type="2d"
+    id="{{canvasId}}"
+    class="lh-barcode__canvas"
+    style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+  ></canvas>
+  <view wx:if="{{showText}}" class="lh-barcode__text">{{barcodeText}}</view>
+</view>

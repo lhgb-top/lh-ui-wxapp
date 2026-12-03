@@ -1,0 +1,26 @@
+<!--
+  lh-signature 模板：canvas[type=2d] 画布 + 空态占位。
+  canvas 宽度 100%（share styles __canvas）、高度 = height px
+  （canvasHeight 由 logic 层 createLhSignatureViewState 预算，
+  wxml 无法调函数）；笔迹由 touch 事件驱动 share core/signature
+  纯函数在 canvas 2d 上下文增量绘制（drawSmoothSegment），
+  undo 走快照 + 整体重绘。无障碍属性落到根节点：aria-role=img +
+  可达名称「签名」。空态占位 __placeholder 在无笔迹时展示。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  style="height: {{canvasHeight}}px;"
+  aria-role="img"
+  aria-label="{{ariaLabel}}"
+>
+  <canvas
+    type="2d"
+    id="{{canvasId}}"
+    class="lh-signature__canvas"
+    catchtouchstart="onTouchStart"
+    catchtouchmove="onTouchMove"
+    catchtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  ></canvas>
+  <view wx:if="{{empty}}" class="lh-signature__placeholder">请签名</view>
+</view>

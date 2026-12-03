@@ -1,0 +1,14 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础级联（emit-path 完整路径）</view>
+  <lh-cascader model-value="{{value}}" options="{{options}}" bind:change="onChange"></lh-cascader>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">可筛选</view>
+  <lh-cascader
+    model-value="{{value}}"
+    options="{{options}}"
+    filterable="{{true}}"
+    placeholder="选择地区"
+    bind:change="onChange"
+  ></lh-cascader>
+</view>

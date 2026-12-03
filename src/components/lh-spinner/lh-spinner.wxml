@@ -1,0 +1,9 @@
+<!--
+  lh-spinner 模板：根节点（尺寸 + 颜色内联）+ ring（border 三边着色圆环）
+-->
+<view class="{{classes.join(' ')}}" style="{{rootStyle}}">
+  <view
+    class="lh-spinner__ring"
+    style="border-width: {{ringBorderWidth}}px;"
+  ></view>
+</view>

@@ -1,0 +1,22 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（点击触发，menu 具名插槽）</view>
+  <lh-dropdown bind:command="onCommand">
+    <lh-button size="small">下拉菜单 ▾</lh-button>
+    <view slot="menu">
+      <lh-dropdown-item command="action-1">操作一</lh-dropdown-item>
+      <lh-dropdown-item command="action-2">操作二</lh-dropdown-item>
+      <lh-dropdown-item command="action-3" divided>操作三（分隔线）</lh-dropdown-item>
+      <lh-dropdown-item command="action-4" disabled>操作四（禁用）</lh-dropdown-item>
+    </view>
+  </lh-dropdown>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">方位（placement bottom-end）与长按触发</view>
+  <lh-dropdown placement="bottom-end" trigger="contextmenu" bind:command="onCommand">
+    <lh-button size="small">长按弹出</lh-button>
+    <view slot="menu">
+      <lh-dropdown-item command="ctx-1">收藏</lh-dropdown-item>
+      <lh-dropdown-item command="ctx-2">分享</lh-dropdown-item>
+    </view>
+  </lh-dropdown>
+</view>

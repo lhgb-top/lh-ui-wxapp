@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Transfer 穿梭框",
+  "usingComponents": {
+    "lh-transfer": "@lh-ui/wxapp/dist/components/lh-transfer/lh-transfer"
+  }
+}

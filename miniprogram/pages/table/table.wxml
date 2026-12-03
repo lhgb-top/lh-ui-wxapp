@@ -1,0 +1,18 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（多级表头 + 排序 + 筛选）</view>
+  <lh-table
+    data="{{data}}"
+    columns="{{columns}}"
+    stripe="{{true}}"
+    border="{{true}}"
+  ></lh-table>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">虚拟滚动（height 开窗 + 横向滚动）</view>
+  <lh-table
+    data="{{data}}"
+    columns="{{plainColumns}}"
+    height="{{240}}"
+    stripe="{{true}}"
+  ></lh-table>
+</view>

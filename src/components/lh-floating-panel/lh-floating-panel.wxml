@@ -1,0 +1,44 @@
+<!--
+  lh-floating-panel 模板：fixed 底部面板（root 类名由 logic 层
+  createLhFloatingPanelViewState 预算，wxml 无法调函数），高度由
+  内联 style 承载（吸附档位 px）。头部把手区 __header 始终可拖
+  （header slot 默认渲染 __handle 把手）；内容区 __content 在
+  content-draggable 时整体可拖（catchtouch 系列拦截滚动跟手），
+  否则纯滚动容器。无障碍属性落到根节点：aria-role=region + 可达标签。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  style="height: {{panelHeight}}px;"
+  aria-role="region"
+  aria-label="{{ariaLabel}}"
+>
+  <view
+    class="lh-floating-panel__header"
+    data-zone="header"
+    catchtouchstart="onTouchStart"
+    catchtouchmove="onTouchMove"
+    catchtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <slot name="header">
+      <view class="lh-floating-panel__handle"></view>
+    </slot>
+  </view>
+  <view
+    wx:if="{{contentDraggable}}"
+    class="lh-floating-panel__content"
+    data-zone="content"
+    catchtouchstart="onTouchStart"
+    catchtouchmove="onTouchMove"
+    catchtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <slot></slot>
+  </view>
+  <view
+    wx:else
+    class="lh-floating-panel__content"
+  >
+    <slot></slot>
+  </view>
+</view>

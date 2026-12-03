@@ -9,6 +9,66 @@
  * 就是死代码且违反 WXSS 白名单，所以**直接删除**。逻辑属性也不需要双发，直接
  * 替换为物理属性（MP 固定 LTR 渲染）。
  *
+ * 【同源登记·M-w6 增（2026-11-05）】wxapp 侧新增两处端专属逻辑，uniapp 不需要、
+ * 未同步代码（登记于此保持同源可追溯）：① SCSS_NAME_ALIASES 增 timeline-item /
+ * skeleton-item → 父级 scss 别名（uniapp 子组件走 SFC `<style src>` 复用父样式，
+ * 无需别名）；② COMPONENT_WXSS_PATCHES 构建期组件内联 wxss 补丁机制，
+ * 目前仅 spinner 一条（小程序端 view+border 圆环，uniapp 写在 SFC 内联样式里，
+ * 不经本脚本）。未来 alipay 仓按端形态各取所需。
+ *
+ * 【同源登记·M-w7 增（2026-11-05）】继续端专属扩展（uniapp 同步登记见其脚本头）：
+ * ① SCSS_NAME_ALIASES 增 breadcrumb-item / step / tab-pane / menu-item /
+ * sub-menu / dropdown-item → 父级 scss 别名（同 M-w6 子组件口径）；
+ * ② COMPONENT_WXSS_PATCHES 增 root-portal 纯补丁条目（弹层承载容器样式，
+ * uniapp 写在 lh-root-portal SFC 内联 `<style>`）；③ 主循环支持「无 share 源 +
+ * 纯补丁」组件产物（仅 root-portal 走该路径）。
+ *
+ * 【同源登记·M-w9 增（2026-11-05）】COMPONENT_WXSS_PATCHES 增 cascader /
+ * date-picker / time-picker / transfer / tree / tree-select / slider /
+ * select 条目：页内透明遮罩 __mask（同 sub-menu / dropdown / popconfirm /
+ * popover / tooltip 口径）+ cascader 箭头 __arrow 与弹层内筛选输入 __filter +
+ * transfer 面板标题 / 勾选框 / 列表项文案三条布局补丁 + tree 虚拟化滚动容器 +
+ * tree-select 树滚动容器 + slider 刻度 marks + select 弹层筛选输入与选项
+ * 滚动容器（uniapp 均写在 SFC 内联 `<style>`，share styles 无此几条）。
+ *
+ * 【同源登记·M-w10 增（2026-11-06）】COMPONENT_WXSS_PATCHES 增 table /
+ * calendar 条目：table 筛选面板遮罩 __mask 与 calendar 面板 __panel /
+ * 网格 __grid 布局补丁（uniapp 均写在 SFC 内联 `<style>`，share styles
+ * 无此几条；calendar 的 nth-child 改写与 table 的 --even 改写均为
+ * 惰性规则，引入这两个组件后全部激活）。
+ *
+ * 【同源登记·M-w11 增（2026-11-07）】① SCSS_NAME_ALIASES 增
+ * collapse-item → collapse 别名（同 M-w6 子组件口径，uniapp 子组件走 SFC
+ * `<style src>` 复用父样式）；② COMPONENT_WXSS_PATCHES 增 link /
+ * text / autocomplete / mentions 条目（uniapp 均写在 SFC 内联
+ * `<style>`）：link 的下划线形态落到 text 节点（MP view 无文本装饰
+ * 渲染能力，share 的 hover 下划线端上不生效，always / none 修饰类落到
+ * .lh-link__text）+ text 的省略 / 下划线修饰落到 .lh-text__content
+ * （同理）+ text 复制按钮 __copy（含 --copied 成功反馈态，搬自 uniapp
+ * SFC 样式去 H5 段）+ autocomplete / mentions 的页内透明遮罩 __mask
+ * 与建议列表滚动容器 __options（同 select 口径）+ input-tag 标签文案
+ * __tag-text（uniapp 模板有类无规则，text 节点继承补丁，同 transfer
+ * __item-label 布局补丁口径）+ color-picker 页内透明遮罩 __mask
+ * （同 select 口径）。
+ *
+ * 【同源登记·M-w12 增（2026-11-08）】COMPONENT_WXSS_PATCHES 增 chart 一条：
+ * 主题探针视图 .lh-chart__probe（隐藏 1px view，SelectorQuery 读 computedStyle
+ * 把 --lh-chart-* 令牌解析为 canvas 可用的具体颜色；uniapp 的 chart 若做
+ * canvas 端需要同款探针，届时写 SFC 内联）。
+ *
+ * 【同源登记·新组件族批次 4 增（2026-11-25）】COMPONENT_WXSS_PATCHES 增
+ * action-sheet 一条：底部动作面板的全屏半透明遮罩 .lh-action-sheet__overlay
+ * （share styles/action-sheet 只画面板本体，遮罩由各端 overlay 体系承载——
+ * 同 dialog 的 .lh-dialog__overlay 口径；uniapp / alipay 引入同名组件时
+ * 按 SFC 内联遮罩写，届时同步登记）。z-index 1149 低于面板令牌 1150。
+ *
+ * 【同步登记】2026-11-05：block 轴逻辑属性映射表（margin/padding/border/inset
+ * 的 block-start/end 系列 + block 轴简写）从残缺版补齐至与 uniapp / alipay 一致；
+ * 同步 alipay 的 `:nth-child(even|odd)` → `--even/--odd` 修饰类改写与 H5-only
+ * 按逗号分片过滤（连体规则不再连坐删干净分片）。现有 23 组件样式不触发前两规则
+ * （惰性），分片过滤对既有规则按需生效，待 wxapp 引入 calendar / table 类组件时
+ * 全部激活。
+ *
  * 管线（确定性机械变换，全部可 diff 抽查）：
  *   1. sass modern API 编译 share 的 styles/<name>/index.scss
  *   2. postcss 净化：
@@ -26,10 +86,18 @@
  *      - 通配符：`PREFIX > * + *` → 父规则 flex + gap；`PREFIX > *` → 丢弃并告警
  *   3. 输出 src/components/lh-<name>/lh-<name>.wxss（自足 WXSS，禁止手改）
  *
+ * 命令式服务宿主样式（2026-11-04 增）：wxapp 的挂载点组件在 src/{message,loading}/，
+ * 不在 src/components/ 扫描范围内——宿主 wxml 用的 .lh-message__item / .lh-loading
+ * 等 share 类没有产物来源（uniapp 无此问题：其宿主就是 src/components/lh-message
+ * 组件本体）。本段把 share styles/{message,loading} 净化后落到宿主目录
+ * lh-*-host.wxss（目录存在性守卫，uniapp 侧同步后自动 no-op）。
+ *
  * 主题变量产物：src/theme/index.wxss —— share 的 theme/index.scss 做上述选择器
  * 替换生成，含 `page { --lh-* }` 明色 + `page.dark, .dark { … }` 暗色。
- * 使用方在 app.wxss 里 `@import '@lh-ui/wxapp/src/theme/index.wxss'`
- * （开发者工具 npm 构建后路径为 miniprogram_npm/@lh-ui/wxapp/src/theme/index.wxss）。
+ * 使用方在 app.wxss 里 `@import './miniprogram_npm/@lh-ui/wxapp/dist/theme/index.wxss'`
+ * （WXSS @import 不解析 npm 包名——包名→miniprogram_npm 的映射只用于
+ * usingComponents 的 js/json，故 wxss 走相对路径；2026-11-04 修正，
+ * 该指引为 wxapp 端专属文案，uniapp 同源脚本无对应段，仅登记）。
  *
  * 组件清单按 src/components/ 扫描（「只有本仓真实存在的组件才出产物」）。
  */
@@ -147,8 +215,27 @@ const INLINE_SHORTHANDS = {
 
 /** block 轴（垂直）逻辑属性：WXSS 不识别，LTR 下映射到固定物理边（top / bottom） */
 const BLOCK_LOGICAL_PROPS = {
+  'margin-block-start': 'margin-top',
+  'margin-block-end': 'margin-bottom',
+  'padding-block-start': 'padding-top',
+  'padding-block-end': 'padding-bottom',
   'border-block-start': 'border-top',
   'border-block-end': 'border-bottom',
+  'border-block-start-width': 'border-top-width',
+  'border-block-start-style': 'border-top-style',
+  'border-block-start-color': 'border-top-color',
+  'border-block-end-width': 'border-bottom-width',
+  'border-block-end-style': 'border-bottom-style',
+  'border-block-end-color': 'border-bottom-color',
+  'inset-block-start': 'top',
+  'inset-block-end': 'bottom',
+}
+
+/** block 轴简写：一份值拆成上下两条物理声明（同 INLINE_SHORTHANDS 对称） */
+const BLOCK_SHORTHANDS = {
+  'margin-block': ['margin-top', 'margin-bottom'],
+  'padding-block': ['padding-top', 'padding-bottom'],
+  'inset-block': ['top', 'bottom'],
 }
 
 /** 角圆角逻辑属性（block 轴 + inline 轴组合），LTR 下映射到固定物理角 */
@@ -188,6 +275,13 @@ function rewriteLogicalDeclarations(ruleNode) {
 
     if (INLINE_SHORTHANDS[prop]) {
       const physical = INLINE_SHORTHANDS[prop].map((p) => physicalDecl(p, value, important))
+      node.replaceWith(physical)
+      continue
+    }
+
+    // block 轴简写（margin-block / padding-block / inset-block）
+    if (BLOCK_SHORTHANDS[prop]) {
+      const physical = BLOCK_SHORTHANDS[prop].map((p) => physicalDecl(p, value, important))
       node.replaceWith(physical)
       continue
     }
@@ -354,10 +448,20 @@ const purifyPlugin = () => ({
     }
 
     // 仅 H5 的规则**直接删除**（wxapp 无 uni 条件编译预处理器，
-    // 包裹 #ifdef H5 只会留下死代码并违反 WXSS 白名单）
-    if (isH5Only(ruleNode.selector)) {
+    // 包裹 #ifdef H5 只会留下死代码并违反 WXSS 白名单）。
+    // 【连体规则按分片过滤（2026-11-05 修，与 alipay 同步）】share 常见形态
+    //   `.lh-pagination__page--active, .lh-pagination__page--active:hover:not(:disabled) { … }`
+    // 早期整串判定把干净分片一并连坐删除（激活态基样式因此丢失）。
+    // 改为按逗号分片：只删命中 :hover/:focus/::placeholder/[dir= 的分片，
+    // 保留其余；全部分片都被删才移除整规则。
+    const selectorList = ruleNode.selector.split(',')
+    const keptSelectors = selectorList.filter((s) => !isH5Only(s))
+    if (keptSelectors.length === 0) {
       ruleNode.remove()
       return
+    }
+    if (keptSelectors.length < selectorList.length) {
+      ruleNode.selector = keptSelectors.join(',')
     }
 
     // 剩余裸标签选择器（svg / img 已改写、page 已放行）整规则删除：
@@ -392,6 +496,22 @@ const purifyPlugin = () => ({
       ruleNode.selector = lastChildStripped
     }
 
+    // `:nth-child(even|odd)` → 修饰类改写（ACSS/WXSS 不支持 :nth-*，verify-wxss 硬卡）。
+    //   `.lh-table__row:nth-child(even)` → `.lh-table__row--even`
+    //   奇偶判定改为端侧预计算补类（行数据本就经 observer 预计算，见各 table 组件）。
+    //   除 even/odd 外的 nth 表达式（2n+1 等）不转换，保留命中 verify-wxss 报错暴露。
+    //   【三仓同步】2026-11-05：与 alipay / uniapp 同步。
+    const nthRewritten = ruleNode.selector.replace(
+      /(\.[A-Za-z_][\w-]*):nth-child\((even|odd)\)/g,
+      (_, base, parity) => `${base}--${parity}`,
+    )
+    if (nthRewritten !== ruleNode.selector) {
+      console.warn(
+        `[build-styles] :nth-child() 修饰类改写：${ruleNode.selector.trim()} -> ${nthRewritten.trim()}`,
+      )
+      ruleNode.selector = nthRewritten
+    }
+
     // 逻辑属性等值替换（WXSS 不识别 inline/start/end，MP 固定 LTR）
     rewriteLogicalDeclarations(ruleNode)
   },
@@ -420,10 +540,437 @@ async function purify(css) {
 /**
  * 组件目录名 → share scss 目录名别名（不一致时在此登记，与 uniapp 同步）
  *
- * `row`：plus 真源把 grid 拆成 row / col 两个组件，share 的样式源仍是
+ * `row` / `col`：plus 真源把 grid 拆成 row / col 两个组件，share 的样式源仍是
  * `styles/grid/index.scss`（lh-row 与 lh-col 规则在同一份 scss 里）。
+ *
+ * `aside` / `header` / `main` / `footer`：布局四件套是独立组件但样式与 layout 同源，
+ * share 只有 `styles/layout/index.scss`（.lh-layout / .lh-layout-{aside,header,main,
+ * footer} 规则），组件类名由 LH_LAYOUT_SECTION_CLASSES 复用同一批 .lh-layout-*。
+ *
+ * `timeline-item` / `skeleton-item`：子组件在 uniapp 端以 SFC `<style src>` 复用
+ * 父组件样式；wxapp 无组件间样式引用机制（wxss 必须自足），别名到父级 scss
+ * 生成完整副本（uniapp 侧无需此别名，同源登记见脚本头）。
+ *
+ * `form-item`：share 的表单样式只有 `styles/form/index.scss`，lh-form 与
+ * lh-form-item 共用同一份（alipay 2026-11-05 拆分起登记；wxapp 惰性，
+ * 待其引入表单组件时生效）。
+ *
+ * `breadcrumb-item` / `step` / `tab-pane` / `menu-item` / `sub-menu` /
+ * `dropdown-item`：M-w7 导航批子组件，同 timeline-item / skeleton-item
+ * 口径（uniapp 走 SFC `<style src>` 复用，wxapp 无组件间样式引用机制）。
  */
-const SCSS_NAME_ALIASES = { row: 'grid' }
+const SCSS_NAME_ALIASES = {
+  row: 'grid',
+  col: 'grid',
+  aside: 'layout',
+  header: 'layout',
+  main: 'layout',
+  footer: 'layout',
+  'timeline-item': 'timeline',
+  'skeleton-item': 'skeleton',
+  'form-item': 'form',
+  'breadcrumb-item': 'breadcrumb',
+  step: 'steps',
+  'tab-pane': 'tabs',
+  'menu-item': 'menu',
+  'sub-menu': 'menu',
+  'menu-item-group': 'menu',
+  'dropdown-item': 'dropdown',
+  'collapse-item': 'collapse',
+  // M-w13：group 语义三组件（checkbox-group / radio-group 的组壳样式在父级 scss
+  // 的 .lh-checkbox-group / .lh-radio-group；menu-item-group 在 styles/menu）
+  'checkbox-group': 'checkbox',
+  'radio-group': 'radio',
+  // 新组件族批次 1：index-bar-group / index-bar-item 的样式在 styles/index-bar
+  //（lh-index-bar__group / __anchor / __item），同 menu-item 口径生成完整副本
+  'index-bar-group': 'index-bar',
+  'index-bar-item': 'index-bar',
+}
+
+/**
+ * 构建期组件内联 wxss 补丁（AGENTS.md 红线 2 例外登记）。
+ *
+ * 规则：share styles 是样式唯一真源，组件 wxss 禁手改；仅当某组件的端必需样式
+ * 在 share 样式源中不存在（且无法由 share 侧补齐）时，才允许在此登记补丁，
+ * 由构建期注入产物并加「构建产物」注释标头。
+ *
+ * `spinner`：share styles/spinner 只覆盖 H5 SVG 环（.lh-spinner__circle +
+ * stroke-dasharray 动画）；小程序模板不支持 SVG，采用 view + border 三边着色
+ * 圆环（.lh-spinner__ring，与 lh-ui-uniapp 小程序端 SFC 内联样式同构）。该
+ * 样式在 uniapp 端写在组件 SFC 内联 `<style>` 里不进本脚本产物，wxapp 无此
+ * 通道，故以补丁注入（uniapp 侧无需此补丁，同源登记见脚本头）。
+ *
+ * `root-portal`：弹层承载基础设施，share 无样式源（uniapp 的容器样式同样
+ * 写在 SFC 内联 `<style>`）；wxapp 纯补丁组件——无 share scss 时仅写补丁
+ * 产物（见主循环的存在性守卫），主流程 2026-11-05 M-w7 起。
+ *
+ * `sub-menu` / `dropdown` / `popconfirm` / `popover` / `tooltip`：页内透明
+ * 遮罩（__mask）在 share scss 中无源（uniapp 写在 SFC 内联）；点击外部
+ * 关闭由该全屏透明遮罩承载，wxapp 以补丁注入（z-index 与定位随 inline
+ * style 由组件注入）。
+ */
+const WXSS_PATCH_HEADER = `/**
+ * 【构建产物·组件内联补丁】由 build-styles.mjs 注入（COMPONENT_WXSS_PATCHES），
+ * 禁止手改——改样式请同步 lh-ui-uniapp 同名组件的内联样式后重跑 pnpm build:styles。
+ */`
+
+const COMPONENT_WXSS_PATCHES = {
+  spinner: `
+.lh-spinner__ring {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border-style: solid;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-bottom-color: currentColor;
+  border-left-color: transparent;
+  animation: lh-spinner-ring-rotate 0.9s linear infinite;
+}
+
+@keyframes lh-spinner-ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+`,
+
+  'root-portal': `
+.lh-root-portal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+`,
+
+  'sub-menu': `
+.lh-sub-menu__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  dropdown: `
+.lh-dropdown__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  popconfirm: `
+.lh-popconfirm__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  popover: `
+.lh-popover__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  tooltip: `
+.lh-tooltip__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  cascader: `
+.lh-cascader__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lh-cascader__arrow {
+  flex: none;
+  color: var(--lh-text-secondary, #8A8A8A);
+  font-size: var(--lh-font-size-small, 13px);
+}
+
+.lh-cascader__filter {
+  box-sizing: border-box;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--lh-border-color-lighter, #EEE9E2);
+  padding: var(--lh-spacing-xs, 4px) var(--lh-spacing-sm, 8px);
+  font-size: var(--lh-font-size-base, 14px);
+  color: var(--lh-text-primary, #2C2C2C);
+  background: transparent;
+}
+`,
+
+  'date-picker': `
+.lh-date-picker__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lh-date-picker__input-inner--placeholder {
+  color: var(--lh-text-placeholder, #B0B0B0);
+}
+`,
+
+  'time-picker': `
+.lh-time-picker__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  transfer: `
+.lh-transfer-panel__title {
+  font-size: var(--lh-font-size-base, 14px);
+  color: var(--lh-text-primary, #2C2C2C);
+}
+
+.lh-transfer-panel__checkbox {
+  flex: none;
+}
+
+.lh-transfer-panel__item-label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--lh-font-size-base, 14px);
+  color: var(--lh-text-primary, #2C2C2C);
+}
+`,
+
+  tree: `
+.lh-tree__scroll {
+  width: 100%;
+  box-sizing: border-box;
+}
+`,
+
+  'tree-select': `
+.lh-tree-select__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lh-tree-select__tree {
+  max-height: 300px;
+}
+`,
+
+  slider: `
+.lh-slider__marks {
+  position: relative;
+  height: 20px;
+  font-size: var(--lh-font-size-extra-small, 12px);
+  color: var(--lh-text-secondary, #8A8A8A);
+}
+
+.lh-slider__mark {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+`,
+
+  select: `
+.lh-select__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lh-select__filter {
+  box-sizing: border-box;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--lh-border-color-lighter, #EEE9E2);
+  padding: var(--lh-spacing-xs, 4px) var(--lh-spacing-sm, 8px);
+  font-size: var(--lh-font-size-base, 14px);
+  color: var(--lh-text-primary, #2C2C2C);
+  background: transparent;
+}
+
+.lh-select__options {
+  max-height: 260px;
+}
+`,
+
+  table: `
+.lh-table__filter-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  calendar: `
+.lh-calendar__panel {
+  min-width: 0;
+}
+
+.lh-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+`,
+
+  link: `
+.lh-link__text {
+  text-decoration: inherit;
+}
+
+.lh-link--underline-always .lh-link__text {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lh-link--underline-none .lh-link__text,
+.lh-link--disabled .lh-link__text {
+  text-decoration: none;
+}
+`,
+
+  text: `
+.lh-text__content {
+  text-decoration: inherit;
+}
+
+.lh-text--underline .lh-text__content {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lh-text--ellipsis .lh-text__content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lh-text__copy {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid var(--lh-border-color-light, #E5E0D8);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--lh-text-secondary, #8A8A8A);
+  font-size: var(--lh-font-size-extra-small, 12px);
+}
+
+.lh-text__copy--copied {
+  color: var(--lh-success-color, #5B8C5A);
+  border-color: var(--lh-success-color, #5B8C5A);
+}
+`,
+
+  autocomplete: `
+.lh-autocomplete__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lh-autocomplete__options {
+  max-height: 260px;
+}
+`,
+
+  'input-tag': `
+.lh-input-tag__tag-text {
+  font-size: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+`,
+
+  'color-picker': `
+.lh-color-picker__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+`,
+
+  mentions: `
+.lh-mentions__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lh-mentions__options {
+  max-height: 260px;
+}
+`,
+
+  chart: `
+.lh-chart__probe {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+`,
+
+  'action-sheet': `
+.lh-action-sheet__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--lh-bg-color-overlay, rgba(26, 26, 26, 0.4));
+  z-index: 1149;
+}
+`,
+}
 
 function getComponentNames() {
   const dir = resolvePath('src/components')
@@ -470,19 +1017,53 @@ async function main() {
   console.log('theme -> src/theme/index.wxss')
 
   // 2. 单组件自足 WXSS（share 有对应 scss 才生成；*-group / form-item 等复用父样式，
-  //    无独立 scss 的组件自然跳过不产生孤儿产物）
+  //    无独立 scss 的组件自然跳过不产生孤儿产物；**例外**：纯端内补丁组件
+  //    （root-portal）无 share 源，仅写补丁产物）
   const names = getComponentNames()
   let built = 0
   for (const name of names) {
     const scssName = SCSS_NAME_ALIASES[name] ?? name
     const input = path.join(shareStyles, `${scssName}/index.scss`)
-    if (!fs.existsSync(input)) continue
+    const patch = COMPONENT_WXSS_PATCHES[name]
+    const patchBlock = patch ? `\n${WXSS_PATCH_HEADER}${patch}` : ''
+    if (!fs.existsSync(input)) {
+      // 无 share 源：仅当登记了纯端内补丁（如 root-portal）时产出补丁文件
+      if (!patch) continue
+      writeFile(
+        resolvePath(`src/components/lh-${name}/lh-${name}.wxss`),
+        `${AUTOGEN_HEADER}${patchBlock}\n`,
+      )
+      built += 1
+      continue
+    }
     const css = await purify(await compileScss(input))
-    writeFile(resolvePath(`src/components/lh-${name}/lh-${name}.wxss`), `${AUTOGEN_HEADER}${css}`)
+    writeFile(
+      resolvePath(`src/components/lh-${name}/lh-${name}.wxss`),
+      `${AUTOGEN_HEADER}${css}${patchBlock}`,
+    )
     built += 1
   }
 
-  console.log(`styles built: theme + ${built} components -> src/theme/, components/*/lh-*.wxss`)
+  // 3. 命令式服务宿主样式：挂载点组件在 src/{message,loading}/（非组件扫描范围），
+  //    单独映射 share styles/{message,loading}。目录或 scss 缺失自然跳过。
+  const HOST_SCSS = [
+    { dir: 'src/message', name: 'lh-message-host', scss: 'message' },
+    { dir: 'src/loading', name: 'lh-loading-host', scss: 'loading' },
+    { dir: 'src/notification', name: 'lh-notification-host', scss: 'notification' },
+  ]
+  let hosts = 0
+  for (const { dir, name, scss } of HOST_SCSS) {
+    if (!fs.existsSync(resolvePath(dir))) continue
+    const input = path.join(shareStyles, `${scss}/index.scss`)
+    if (!fs.existsSync(input)) continue
+    const css = await purify(await compileScss(input))
+    writeFile(resolvePath(`${dir}/${name}.wxss`), `${AUTOGEN_HEADER}${css}`)
+    hosts += 1
+  }
+
+  console.log(
+    `styles built: theme + ${built} components + ${hosts} hosts -> src/theme/, components/*/lh-*.wxss, {message,loading}/*-host.wxss`,
+  )
 }
 
 main().catch((error) => {

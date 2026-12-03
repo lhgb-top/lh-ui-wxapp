@@ -1,0 +1,96 @@
+<!--
+  lh-tree 模板：虚拟化模式（scroll-view + 幽灵容器 + 开窗切片）或普通模式
+  （节点直接渲染）。节点 = 展开箭头 / 占位 + 勾选框（show-checkbox）+ 标签。
+  类名对齐 share styles/tree。
+  aria 落图（share getTreeAria / getTreeNodeAria 真源展平）：容器 role=tree
+  （固定值直绑）；节点 role=treeitem + aria-level / aria-expanded /
+  aria-selected / aria-checked / aria-disabled（item.aria 预计算字段）
+-->
+<view class="{{classes.join(' ')}}" aria-role="tree">
+  <block wx:if="{{hasVirtualWindow}}">
+    <scroll-view
+      scroll-y="{{true}}"
+      class="lh-tree__scroll"
+      style="{{scrollStyle}}"
+      bindscroll="onScroll"
+    >
+      <view style="{{phantomStyle}}">
+        <view style="{{offsetStyle}}">
+          <view
+            wx:for="{{visibleNodes}}"
+            wx:key="key"
+            class="{{item.classes}}"
+            style="{{item.indentStyle}}"
+            aria-role="{{item.aria.role}}"
+            aria-level="{{item.aria.level}}"
+            aria-expanded="{{item.aria.expanded}}"
+            aria-selected="{{item.aria.selected}}"
+            aria-checked="{{item.aria.checked}}"
+            aria-disabled="{{item.aria.disabled}}"
+            data-key="{{item.key}}"
+            data-leaf="{{item.isLeaf ? '1' : '0'}}"
+            catchtap="onNodeTap"
+          >
+            <view
+              wx:if="{{!item.isLeaf}}"
+              class="lh-tree-node__arrow {{item.expanded ? 'lh-tree-node__arrow--expanded' : ''}}"
+              data-key="{{item.key}}"
+              catchtap="onArrowTap"
+            >▸</view>
+            <view
+              wx:else
+              class="lh-tree-node__placeholder"
+            ></view>
+            <view
+              wx:if="{{showCheckbox}}"
+              class="lh-tree-node__checkbox lh-tree-node__checkbox--{{item.checkState}}"
+              data-key="{{item.key}}"
+              catchtap="onCheckboxTap"
+            ></view>
+            <text class="lh-tree-node__label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </block>
+
+  <block wx:else>
+    <view
+      wx:for="{{visibleNodes}}"
+      wx:key="key"
+      class="{{item.classes}}"
+      style="{{item.indentStyle}}"
+      aria-role="{{item.aria.role}}"
+      aria-level="{{item.aria.level}}"
+      aria-expanded="{{item.aria.expanded}}"
+      aria-selected="{{item.aria.selected}}"
+      aria-checked="{{item.aria.checked}}"
+      aria-disabled="{{item.aria.disabled}}"
+      data-key="{{item.key}}"
+      data-leaf="{{item.isLeaf ? '1' : '0'}}"
+      catchtap="onNodeTap"
+    >
+      <view
+        wx:if="{{!item.isLeaf}}"
+        class="lh-tree-node__arrow {{item.expanded ? 'lh-tree-node__arrow--expanded' : ''}}"
+        data-key="{{item.key}}"
+        catchtap="onArrowTap"
+      >▸</view>
+      <view
+        wx:else
+        class="lh-tree-node__placeholder"
+      ></view>
+      <view
+        wx:if="{{showCheckbox}}"
+        class="lh-tree-node__checkbox lh-tree-node__checkbox--{{item.checkState}}"
+        data-key="{{item.key}}"
+        catchtap="onCheckboxTap"
+      ></view>
+      <text class="lh-tree-node__label">{{item.label}}</text>
+    </view>
+    <view
+      wx:if="{{visibleNodes.length === 0}}"
+      class="lh-tree__empty"
+    >暂无数据</view>
+  </block>
+</view>

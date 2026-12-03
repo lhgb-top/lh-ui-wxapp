@@ -23,7 +23,7 @@ src/config-provider/   # JS 模块单例（小程序无 provide/inject）
 src/icon/              # iconfont 产物（icon-map.ts，构建生成禁手改）
 src/theme/             # page 令牌注入产物（构建生成禁手改）
 scripts/               # 构建与校验脚本（与 uniapp 同源、三端同步）
-tests/                 # Vitest：组件逻辑层 + 契约 + registry
+tests/                 # Vitest：组件逻辑层 + 契约 + registry + 运行时模拟（runtime-smoke）
 docs/                  # VitePress 站（5188，HTML 模拟器）
 dist/                  # 构建产物（发包内容，gitignore）
 vendor/                # local-share-sync 同步的 share 产物（gitignore）
@@ -36,6 +36,31 @@ vendor/                # local-share-sync 同步的 share 产物（gitignore）
 2. **样式唯一源是 share**：组件 `lh-<name>.wxss` 由 `build-styles.mjs` 生成（禁手改）。
    改样式请改 share 仓 `styles/<name>/index.scss` 后重跑 `pnpm build:styles`。
    例外情形（构建期组件内联 wxss 补丁）必须在此登记理由并加「构建产物」注释标头。
+   - **已登记例外**：`lh-spinner` 的小程序端圆环 `.lh-spinner__ring` +
+     `@keyframes lh-spinner-ring-rotate`（share `styles/spinner` 只覆盖 H5 SVG 环，
+     小程序模板不支持 SVG；与 uniapp 同名组件 SFC 内联样式同构，由
+     `build-styles.mjs` 的 `COMPONENT_WXSS_PATCHES` 注入，2026-11-05 M-w6 登记）。
+     弹层类例外（同机制注入，uniapp 均写在 SFC 内联 `<style>`，share styles 无此
+     类）：root-portal 承载容器样式（M-w7）；sub-menu / dropdown / popconfirm /
+     popover / tooltip / cascader / date-picker / time-picker 的页内透明遮罩
+     `__mask`（M-w7~M-w9）；cascader 箭头 `__arrow` 与筛选输入 `__filter`、
+     transfer 面板标题 / 勾选框 / 列表项文案三条布局补丁、tree 虚拟化滚动容器、
+     tree-select 树滚动容器（M-w9，逐条在 `build-styles.mjs` 脚本头同源登记）。
+     table 筛选面板遮罩与 calendar 面板 / 网格布局补丁（M-w10，同口径登记；
+     table 的 `--even` 斑马纹与 calendar 的 nth-child 改写在引入这两个组件
+     后由净化管线惰性激活）。
+     link 的下划线形态（always / none / disabled 三态落到 `.lh-link__text`
+     text 节点）与 text 的省略 / 下划线修饰（落到 `.lh-text__content`）+
+     复制按钮 `__copy` / `__copy--copied`、autocomplete / mentions 的
+     页内透明遮罩 `__mask` 与建议列表滚动容器 `__options`、input-tag 的
+     标签文案 `__tag-text`、color-picker 的页内透明遮罩 `__mask`
+     （M-w11，同口径登记；端因：MP view 无文本装饰
+     与省略渲染能力，share 的 hover 下划线端上不生效；遮罩 / 滚动容器 /
+     文案继承类仅 uniapp SFC 内联有）。
+     chart 的主题探针视图 `__probe`（隐藏 1px view，SelectorQuery 读
+     computedStyle 把 `--lh-chart-*` 令牌解析为 canvas 可用的具体颜色；
+     canvas 无法直接消费 CSS 变量，探针 API 支持度为 P0 真机验证项）
+     （M-w12，同口径登记）。
 3. **颜色一律 `var(--lh-*, fallback)`**，组件不得自行声明 `--lh-*` 变量。
 4. **零第三方框架依赖**：dependencies 永远只有 `@lh-ui/share`；禁止引入任何小程序 UI /
   运行时框架。`link:` / `file:` 联调形态禁止写回 package.json 提交（家族最高约束）。
@@ -75,10 +100,25 @@ vendor/                # local-share-sync 同步的 share 产物（gitignore）
   `lh-<name>.json`。
 - `json` 固定形态：`{ "component": true, "styleIsolation": "shared", "multipleSlots": true,
   "addGlobalClass": true }`。
+- **virtualHost 例外（M-w5 登记）**：作为 flex/grid 子项参与外部布局的组件
+  （lh-space / lh-row / lh-col / lh-layout / lh-header / lh-aside / lh-main / lh-footer）
+  追加 `"virtualHost": true`——宿主节点必须虚拟化，让内部 `.lh-*` 视图成为外部布局的
+  直接子节点（CSS Grid 的 grid-column 定位在宿主节点上不生效）；registry 测试反向断言
+  该清单的一致性。
+- **properties 键归一（2026-11-04 登记）**：小程序 properties 的 kebab-case 键
+  （如 `label-position`）不会自动变 camelCase，把 `this.properties` 传给 logic 层前必须过
+  `src/utils/props.ts` 的 `normalizePropsKeys`——否则 kebab 字段在 logic 层读出来恒为
+  undefined（lh-input 的 float label 曾因此失效，单测直传 camelCase 掩盖了该问题）。
 - 逻辑层导出纯函数工厂 `createLh<Name>Options()`：Vitest 可在不唤起 Component 构造器时测
   properties 默认值 / observers 行为（单测与 registry 契约的基础）。
 - 复杂 class 计算用 **WXS** 内联（数据绑定场景）或 `observers`（响应式场景）；
   事件命名与 vue3 对齐（`bind:click` 等，组件内 `triggerEvent`）。
+- **wxml 类名以 share styles 净化产物为唯一真源（2026-11-04 登记）**：模板里书写的
+  静态 `lh-*` 类必须存在于该组件 wxss（或 theme/iconfont 全局产物）；BEM 结构以
+  `lh-ui-uniapp` 同名组件模板与 share `styles/<name>/index.scss` 为参照（如勾选标记
+  是 `__box::after` 伪元素而非 iconfont 子节点、switch 轨道是 `__core`）。曾出现
+  switch `__track`/dialog `__mask`/checkbox `__mark` 等漂移导致组件实际无样式——
+  registry 测试的「wxml 静态类名守卫」反向断言全部静态类命中产物，新增组件必过。
 - 新增组件必须同步：`src/index.ts` 的 `lhComponents` 数组 + demo 页 + 契约测试 +
   docs 页（缺一即不合规，registry 测试反向扫描断言）。
 

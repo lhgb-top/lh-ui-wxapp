@@ -1,0 +1,28 @@
+<view class="demo-section">
+  <view class="demo-section__title">标签 + 必填星号 + 校验错误</view>
+  <lh-form id="item-form" model="{{model}}" rules="{{rules}}" label-width="80px">
+    <lh-form-item label="名称" prop="name">
+      <lh-input value="{{model.name}}" placeholder="请输入名称" bindinput="onNameInput"></lh-input>
+    </lh-form-item>
+    <lh-form-item label="邮箱" prop="email">
+      <lh-input value="{{model.email}}" placeholder="请输入邮箱" bindinput="onEmailInput"></lh-input>
+    </lh-form-item>
+    <lh-form-item label="备注">
+      <lh-input value="{{model.note}}" placeholder="选填" bindinput="onNoteInput"></lh-input>
+    </lh-form-item>
+    <lh-form-item>
+      <lh-button type="primary" bind:click="onSubmit">校验</lh-button>
+    </lh-form-item>
+  </lh-form>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">item 级 rules（与 form 级合并）</view>
+  <lh-form id="item-form-2" model="{{model2}}" label-width="80px">
+    <lh-form-item label="验证码" prop="code" rules="{{[{ required: true, message: '请输入验证码' }]}}">
+      <lh-input value="{{model2.code}}" placeholder="6 位数字" bindinput="onCodeInput"></lh-input>
+    </lh-form-item>
+    <lh-form-item>
+      <lh-button type="primary" bind:click="onSubmit2">校验</lh-button>
+    </lh-form-item>
+  </lh-form>
+</view>

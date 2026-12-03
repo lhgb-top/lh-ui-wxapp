@@ -1,0 +1,20 @@
+<!--
+  lh-step 模板：圆圈/图标（__head > __icon）+ 主体（__title + __description）
+  （status 修饰类与 --line-last 由 logic 层派生；可点击时 tap 转发容器）
+  aria 落图（share getStepAria 真源展平）：进行中的步骤 aria-current="step"，
+  其余状态空串落图
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-current="{{ariaCurrent}}"
+  data-index="{{index}}"
+  catchtap="onStepTap"
+>
+  <view class="lh-steps__head">
+    <view class="lh-steps__icon">{{displayText}}</view>
+  </view>
+  <view class="lh-steps__main">
+    <view class="lh-steps__title">{{title}}</view>
+    <view wx:if="{{description}}" class="lh-steps__description">{{description}}</view>
+  </view>
+</view>

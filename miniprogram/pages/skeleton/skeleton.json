@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "Skeleton 骨架屏",
+  "usingComponents": {
+    "lh-skeleton": "@lh-ui/wxapp/dist/components/lh-skeleton/lh-skeleton",
+    "lh-skeleton-item": "@lh-ui/wxapp/dist/components/lh-skeleton-item/lh-skeleton-item",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

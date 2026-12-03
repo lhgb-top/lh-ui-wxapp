@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Barcode 条形码",
+  "usingComponents": {
+    "lh-barcode": "@lh-ui/wxapp/dist/components/lh-barcode/lh-barcode"
+  }
+}

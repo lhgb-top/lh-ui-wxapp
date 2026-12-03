@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "PullRefresh",
+  "usingComponents": {
+    "lh-pull-refresh": "@lh-ui/wxapp/dist/components/lh-pull-refresh/lh-pull-refresh"
+  }
+}

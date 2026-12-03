@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Spinner 加载旋转图",
+  "usingComponents": {
+    "lh-spinner": "@lh-ui/wxapp/dist/components/lh-spinner/lh-spinner",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

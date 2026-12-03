@@ -1,0 +1,18 @@
+<view class="demo-section">
+  <view class="demo-section__title">菜单分组（分组标题 + 组内菜单项）</view>
+  <lh-menu model-value="{{active}}" bind:select="onSelect">
+    <lh-menu-item-group title="题材">
+      <lh-menu-item index="ink">水墨</lh-menu-item>
+      <lh-menu-item index="danqing">丹青</lh-menu-item>
+    </lh-menu-item-group>
+    <lh-menu-item-group title="技法">
+      <lh-menu-item index="gongbi">工笔</lh-menu-item>
+      <lh-menu-item index="xieyi">写意</lh-menu-item>
+    </lh-menu-item-group>
+    <lh-menu-item-group>
+      <view slot="title">插槽标题</view>
+      <lh-menu-item index="liubai">留白</lh-menu-item>
+    </lh-menu-item-group>
+  </lh-menu>
+  <view class="demo-note">纯展示型分组：标题也可用 title 插槽覆盖；选中由 lh-menu 的 model-value 维护。</view>
+</view>

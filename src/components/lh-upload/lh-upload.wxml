@@ -1,0 +1,80 @@
+<!--
+  lh-upload 模板：触发区（点击拉起原生选择，默认插槽可自定义）+
+  文件列表（文件名 / 大小 / 进度条 / 状态 / 移除）+ 错误文案。
+  类名对齐 share styles/upload。
+  aria 落图：触发区 role=button + aria-label + aria-disabled（share
+  getUploadDropzoneAria 真源展平）；文件项 aria-describedby 关联状态
+  描述元素（share getUploadFileAria 真源，状态元素绑定 statusId）；
+  进度条 role=progressbar + aria-valuenow；移除按钮 role=button +
+  aria-label（share locales upload.remove 真源）
+-->
+<view class="{{classes.join(' ')}}">
+  <view
+    class="lh-upload__trigger"
+    aria-role="{{triggerAriaRole}}"
+    aria-label="{{triggerHint}}"
+    aria-disabled="{{triggerAriaDisabled}}"
+    catchtap="openChooser"
+  >
+    <slot>
+      <text class="lh-upload__hint">{{triggerHint}}</text>
+    </slot>
+  </view>
+
+  <view
+    wx:if="{{fileList.length > 0}}"
+    class="lh-upload__list"
+    aria-role="{{listAriaRole}}"
+    aria-label="{{listAriaLabel}}"
+  >
+    <view
+      wx:for="{{fileList}}"
+      wx:key="uid"
+      class="{{item.fileClasses}}"
+      aria-describedby="{{item.ariaDescribedby}}"
+    >
+      <text class="lh-upload__file-name">{{item.name}}</text>
+      <text class="lh-upload__file-size">{{item.sizeText}}</text>
+
+      <view
+        wx:if="{{item.status === 'uploading'}}"
+        id="{{item.statusId}}"
+        class="lh-upload__progress"
+        aria-role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{item.percent}}"
+      >
+        <view
+          class="lh-upload__progress-bar"
+          style="width: {{item.percent}}%;"
+        ></view>
+      </view>
+      <text
+        wx:elif="{{item.status === 'fail'}}"
+        id="{{item.statusId}}"
+        class="lh-upload__file-error"
+        aria-role="alert"
+      >{{item.error || '上传失败'}}</text>
+      <text
+        wx:elif="{{item.status === 'success'}}"
+        id="{{item.statusId}}"
+        class="lh-upload__file-success"
+      >✓</text>
+
+      <view
+        class="lh-upload__file-remove"
+        aria-role="button"
+        aria-label="{{item.removeAriaLabel}}"
+        data-uid="{{item.uid}}"
+        catchtap="onRemoveTap"
+      >✕</view>
+    </view>
+  </view>
+
+  <text
+    wx:if="{{errorMessage}}"
+    class="lh-upload__error"
+    aria-role="alert"
+  >{{errorMessage}}</text>
+</view>

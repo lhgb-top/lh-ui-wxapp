@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（受控）</view>
+  <lh-rate model-value="{{score}}" max="{{5}}" bind:change="onChange"></lh-rate>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">显示分数</view>
+  <lh-rate
+    model-value="{{scoreText}}"
+    max="{{5}}"
+    show-score="{{true}}"
+    score-template="{{'{value} 分'}}"
+    bind:change="onScoreTextChange"
+  ></lh-rate>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">只读 / 禁用</view>
+  <lh-rate model-value="{{3}}" max="{{5}}" readonly="{{true}}"></lh-rate>
+  <lh-rate model-value="{{3}}" max="{{5}}" disabled="{{true}}"></lh-rate>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">自定义星级（max=10）</view>
+  <lh-rate model-value="{{scoreTen}}" max="{{10}}" bind:change="onTenChange"></lh-rate>
+</view>

@@ -1,0 +1,13 @@
+/* CircleProgress 演示页：布局样式（组件样式真源在 share styles/circle-progress 净化产物） */
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-section lh-circle-progress {
+  display: inline-block;
+  margin: 8px 16px 8px 0;
+}

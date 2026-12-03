@@ -1,0 +1,35 @@
+<!--
+  lh-tabs 模板：页签头（scroll-x 承载，防溢出；关闭按钮与新增按钮）+
+  内容槽（面板常驻渲染，以 hidden 显隐）
+  aria 落图（share getTablistAria / getTabAria 真源）：页签头容器
+  role=tablist（固定值直绑）；每项 role=tab + aria-selected +
+  aria-disabled（headArias 映射，与 headClasses 同源维护，见 logic.ts）
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="lh-tabs__header">
+    <scroll-view scroll-x="{{true}}" show-scrollbar="{{false}}" enable-flex="{{true}}" aria-role="tablist">
+      <view
+        wx:for="{{records}}"
+        wx:key="name"
+        class="{{headClasses[item.name].join(' ')}}"
+        aria-role="{{headArias[item.name].role}}"
+        aria-selected="{{headArias[item.name].selected}}"
+        aria-disabled="{{headArias[item.name].disabled}}"
+        data-name="{{item.name}}"
+        catchtap="onTabTap"
+      >
+        <text>{{item.label}}</text>
+        <text
+          wx:if="{{closable}}"
+          class="lh-tabs__tab-close"
+          data-name="{{item.name}}"
+          catchtap="onTabClose"
+        >✕</text>
+      </view>
+      <view wx:if="{{addable}}" class="lh-tabs__add" catchtap="onAdd">+</view>
+    </scroll-view>
+  </view>
+  <view class="lh-tabs__content">
+    <slot></slot>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（点击触发，确认/取消事件）</view>
+  <lh-space size="medium">
+    <lh-popconfirm
+      title="确定删除该条记录吗？"
+      confirm-text="删除"
+      cancel-text="再想想"
+      bind:confirm="onConfirm"
+      bind:cancel="onCancel"
+    >
+      <lh-button size="small">删除</lh-button>
+    </lh-popconfirm>
+    <lh-popconfirm title="提交后不可修改，是否继续？" bind:confirm="onConfirm">
+      <lh-button size="small" type="primary">提交</lh-button>
+    </lh-popconfirm>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">语义类型与方位</view>
+  <lh-space size="medium">
+    <lh-popconfirm type="info" title="这是一条信息确认。" placement="bottom">
+      <lh-button size="small">info</lh-button>
+    </lh-popconfirm>
+    <lh-popconfirm type="danger" title="危险操作确认。" placement="right">
+      <lh-button size="small">danger</lh-button>
+    </lh-popconfirm>
+  </lh-space>
+</view>

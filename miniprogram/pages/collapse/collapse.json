@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Collapse 折叠面板",
+  "usingComponents": {
+    "lh-collapse": "@lh-ui/wxapp/dist/components/lh-collapse/lh-collapse",
+    "lh-collapse-item": "@lh-ui/wxapp/dist/components/lh-collapse-item/lh-collapse-item"
+  }
+}

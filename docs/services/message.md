@@ -3,6 +3,25 @@
 命令式服务。小程序无动态挂载节点，采用**挂载点组件模式**（同 uniapp D-3 决策）：
 页面放一个 `<lh-message-host />`，服务调用把消息推入队列渲染。
 
+<div class="sim-frame">
+  <!-- 容器类是 fixed 定位，模拟器内降级为常规流式布局 -->
+  <div class="lh-message" style="position: static; transform: none; align-items: flex-start;">
+    <div class="lh-message__item lh-message__item--success" style="margin-top: 0;">
+      <span class="lh-message__icon lh-iconfont lh-iconfont--check" style="color: #5B8C5A;"></span>
+      <span class="lh-message__content">保存成功</span>
+    </div>
+    <div class="lh-message__item lh-message__item--warning" style="margin-top: 0;">
+      <span class="lh-message__icon lh-iconfont lh-iconfont--warning" style="color: #C4A35A;"></span>
+      <span class="lh-message__content">请注意输入</span>
+    </div>
+    <div class="lh-message__item lh-message__item--danger" style="margin-top: 0;">
+      <span class="lh-message__icon lh-iconfont lh-iconfont--error" style="color: #B23A3A;"></span>
+      <span class="lh-message__content">操作失败</span>
+    </div>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 引入挂载点
 
 ```xml

@@ -6,15 +6,17 @@
  * 无 `#ifdef H5` 条件编译注释（无 uni 预处理器），故无需豁免区逻辑——
  * build-styles.mjs 对 H5-only 规则是**直接删除**的，产物里出现即判定违规。
  *
- * 净化后的产物（src/theme/index.wxss、src/icon/iconfont.wxss 与各组件
- * lh-<name>.wxss）要进微信小程序，必须满足 WXSS 选择器白名单。本脚本做
+ * 净化后的产物（src/theme/index.wxss、src/icon/iconfont.wxss、各组件
+ * lh-<name>.wxss 与命令式服务宿主 lh-*-host.wxss）要进微信小程序，必须满足
+ * WXSS 选择器白名单。本脚本做
  * **违规扫描**（而非全量白名单判定），命中即报错并列出文件:行号，便于定位
  * 是净化脚本漏了规则，还是 share 源新增了非法选择器。
  *
  * 规则（计划 §3）：
  *   - 禁用：`*` 通配、属性选择器 `[...]`、`:not()`、`:nth-*`、标签选择器
  *     （page 除外）、`html` / `body`、`:hover` / `:focus*` / `::placeholder`、
- *     `@media (prefers-*)`
+ *     `@media (prefers-*)`、**裸 `&`**（SCSS 父选择器残留——share 源里顶层
+ *     `&` 会被 sass 原样透传进产物，WXSS 不支持；2026-11-06 三仓同步增）
  *
  * 用法：pnpm verify:wxss（pnpm build 之后跑）
  */
@@ -37,6 +39,20 @@ function collectComponentStyles() {
     .filter((file) => fs.existsSync(file))
 }
 
+/**
+ * 命令式服务宿主样式（2026-11-04 三仓同步）：挂载点组件在 src/{message,loading}/，
+ * 其 lh-*-host.wxss 与组件产物同级进门禁；目录/产物不存在时自然跳过。
+ */
+function collectHostStyles() {
+  const HOSTS = [
+    ['src/message', 'lh-message-host'],
+    ['src/loading', 'lh-loading-host'],
+  ]
+  return HOSTS.map(([dir, name]) => resolvePath(`${dir}/${name}.wxss`)).filter((file) =>
+    fs.existsSync(file),
+  )
+}
+
 // 每条违规规则：[正则, 说明]
 const RULES = [
   [/\*(?![\w-])/g, '通配符选择器（WXSS 不支持）'],
@@ -48,6 +64,7 @@ const RULES = [
   [/:hover\b/g, ':hover 伪类（仅 H5，应在 build-styles 删除）'],
   [/:focus(?:-visible)?\b/g, ':focus 伪类（仅 H5，应在 build-styles 删除）'],
   [/@media\s*\(\s*prefers-/g, '@media prefers-* 查询（仅 H5，应在 build-styles 删除）'],
+  [/&/g, '裸 & 父选择器（SCSS 残留，顶层 & 会被 sass 透传进产物）'],
 ]
 
 // 标签选择器：除 page 外的裸标签（div/span/svg 等）
@@ -106,7 +123,7 @@ function analyze(file, rawText, problems) {
 }
 
 function main() {
-  const files = [...targets, ...collectComponentStyles()]
+  const files = [...targets, ...collectComponentStyles(), ...collectHostStyles()]
   const problems = []
 
   for (const file of files) {

@@ -1,0 +1,17 @@
+<!--
+  lh-segmented 模板：选项序列 + 选中滑块（--selected 修饰类纯 CSS 过渡）
+  aria 落图（share getSegmentedAria / getSegmentedItemAria 真源展平）：
+  根 role=radiogroup + 组禁用 aria-disabled；选项 role=radio + aria-checked/aria-disabled
+-->
+<view class="{{classes.join(' ')}}" aria-role="{{ariaRole}}" aria-disabled="{{ariaDisabled}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="item.value"
+    class="{{item.itemClasses.join(' ')}}"
+    aria-role="{{item.itemAria.role}}"
+    aria-checked="{{item.itemAria.checked}}"
+    aria-disabled="{{item.itemAria.disabled}}"
+    data-value="{{item.item.value}}"
+    catchtap="onItemClick"
+  >{{item.item.label}}</view>
+</view>

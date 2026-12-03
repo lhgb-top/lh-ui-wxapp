@@ -1,0 +1,19 @@
+<!--
+  lh-anchor 模板：容器（方向修饰）+ 列表（__list > __item > __link，
+  层级与激活类由 logic 派生）
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="lh-anchor__list">
+    <view
+      wx:for="{{flatItems}}"
+      wx:key="id"
+      class="lh-anchor__item"
+    >
+      <view
+        class="{{linkClasses[item.id].join(' ')}}"
+        data-id="{{item.id}}"
+        catchtap="onLinkTap"
+      >{{item.title}}</view>
+    </view>
+  </view>
+</view>

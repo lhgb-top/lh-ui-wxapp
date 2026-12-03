@@ -17,6 +17,15 @@ import {
   showLhLoading,
   subscribeLhLoading,
 } from '../src/loading/store'
+import {
+  closeAllLhNotifications,
+  closeLhNotification,
+  getLhNotificationRecords,
+  notifyLhNotificationHostDetached,
+  openLhNotification,
+  setLhNotificationConfig,
+  subscribeLhNotification,
+} from '../src/notification'
 import { openLhMessage } from '../src/message/service'
 
 describe('message store（挂载点模式）', () => {
@@ -102,5 +111,75 @@ describe('loading store（挂载点模式）', () => {
     expect(warn).toHaveBeenCalled()
     warn.mockRestore()
     closeLhLoading()
+  })
+})
+
+/**
+ * notification 服务 store 行为单测（M-w8，挂载点模式，对齐 message 范式）
+ */
+describe('notification store（挂载点模式）', () => {
+  beforeEach(() => {
+    closeAllLhNotifications()
+    notifyLhNotificationHostDetached()
+  })
+
+  it('open 后订阅者收到记录，默认时长走全局配置（4500）', () => {
+    const seen: unknown[][] = []
+    const unsubscribe = subscribeLhNotification((records) => seen.push([...records]))
+    const handle = openLhNotification({ title: '保存成功' })
+    expect(getLhNotificationRecords().length).toBe(1)
+    expect(getLhNotificationRecords()[0].duration).toBe(4500)
+    expect(getLhNotificationRecords()[0].position).toBe('top-right')
+    expect(seen.length).toBeGreaterThanOrEqual(1)
+    handle.close()
+    expect(getLhNotificationRecords().length).toBe(0)
+    unsubscribe()
+  })
+
+  it('快捷方法 success/info/warning/danger 注入语义类型', () => {
+    subscribeLhNotification(() => {})
+    openLhNotification.success('成功标题')
+    openLhNotification.info('信息标题')
+    openLhNotification.warning('警告标题')
+    openLhNotification.danger('危险标题')
+    const types = getLhNotificationRecords().map((r) => r.type)
+    expect(types).toEqual(['success', 'info', 'warning', 'danger'])
+  })
+
+  it('close 触发 onClose；closeAll 全部触发', () => {
+    subscribeLhNotification(() => {})
+    const onClose1 = vi.fn()
+    const onClose2 = vi.fn()
+    openLhNotification({ title: 'A', onClose: onClose1 })
+    openLhNotification({ title: 'B', onClose: onClose2 })
+    const id = getLhNotificationRecords()[0].id
+    closeLhNotification(id)
+    expect(onClose1).toHaveBeenCalledTimes(1)
+    expect(getLhNotificationRecords().length).toBe(1)
+    closeAllLhNotifications()
+    expect(onClose2).toHaveBeenCalledTimes(1)
+    expect(getLhNotificationRecords().length).toBe(0)
+  })
+
+  it('duration 0 = 不自动关闭（仅手动关）', () => {
+    subscribeLhNotification(() => {})
+    openLhNotification({ title: '常驻', duration: 0 })
+    expect(getLhNotificationRecords()[0].duration).toBe(0)
+  })
+
+  it('全局配置 setLhNotificationConfig 生效', () => {
+    setLhNotificationConfig({ duration: 1000, offset: 40 })
+    subscribeLhNotification(() => {})
+    openLhNotification({ title: '配置' })
+    expect(getLhNotificationRecords()[0].duration).toBe(1000)
+    setLhNotificationConfig({ duration: 4500, offset: 20 })
+  })
+
+  it('未挂载 host 时服务调用只告警不抛错', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    openLhNotification({ title: '未挂载' })
+    expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+    closeAllLhNotifications()
   })
 })

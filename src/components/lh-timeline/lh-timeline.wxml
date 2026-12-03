@@ -1,0 +1,6 @@
+<!--
+  lh-timeline 模板：容器（轴线由 CSS 伪元素绘制）+ 默认插槽（lh-timeline-item）
+-->
+<view class="{{classes.join(' ')}}" aria-role="list">
+  <slot></slot>
+</view>

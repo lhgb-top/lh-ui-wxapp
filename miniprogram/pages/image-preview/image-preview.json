@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "ImagePreview 图片预览",
+  "usingComponents": {
+    "lh-image-preview": "@lh-ui/wxapp/dist/components/lh-image-preview/lh-image-preview"
+  }
+}

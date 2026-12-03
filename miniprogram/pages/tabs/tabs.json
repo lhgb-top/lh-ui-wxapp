@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Tabs 标签页",
+  "usingComponents": {
+    "lh-tabs": "@lh-ui/wxapp/dist/components/lh-tabs/lh-tabs",
+    "lh-tab-pane": "@lh-ui/wxapp/dist/components/lh-tab-pane/lh-tab-pane"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Tabbar 底部标签栏",
+  "usingComponents": {
+    "lh-tabbar": "@lh-ui/wxapp/dist/components/lh-tabbar/lh-tabbar"
+  }
+}

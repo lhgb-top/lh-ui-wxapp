@@ -34,6 +34,8 @@ export interface WxComponentInstance {
   setData(data: Record<string, unknown>, callback?: () => void): void
   triggerEvent(name: string, detail?: Record<string, unknown>, options?: Record<string, unknown>): void
   createSelectorQuery(): unknown
+  /** relations 声明的关联节点（父/子组件实例句柄，仅声明实际用到的形态） */
+  getRelationNodes(selector: string): WxComponentInstance[]
 }
 
 /**

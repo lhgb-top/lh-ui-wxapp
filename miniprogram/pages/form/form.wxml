@@ -1,0 +1,28 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础表单（lh-form + lh-form-item 组合表单类控件）</view>
+  <lh-form id="demo-form" model="{{model}}" rules="{{rules}}" label-width="80px">
+    <lh-form-item label="名称" prop="name">
+      <lh-input value="{{model.name}}" placeholder="请输入名称" bindinput="onNameInput"></lh-input>
+    </lh-form-item>
+    <lh-form-item label="数量">
+      <lh-input-number model-value="{{model.count}}" bind:change="onCountChange"></lh-input-number>
+    </lh-form-item>
+    <lh-form-item label="评分">
+      <lh-rate model-value="{{model.rate}}" bind:change="onRateChange"></lh-rate>
+    </lh-form-item>
+    <lh-form-item label="滑块">
+      <lh-slider model-value="{{model.slide}}" bind:change="onSlideChange"></lh-slider>
+    </lh-form-item>
+    <lh-form-item label="分段">
+      <lh-segmented
+        model-value="{{model.seg}}"
+        options="{{[{label:'A',value:'a'},{label:'B',value:'b'},{label:'C',value:'c'}]}}"
+        bind:change="onSegChange"
+      ></lh-segmented>
+    </lh-form-item>
+    <lh-form-item>
+      <lh-button type="primary" bind:click="onSubmit">提交</lh-button>
+      <lh-button bind:click="onReset">重置</lh-button>
+    </lh-form-item>
+  </lh-form>
+</view>

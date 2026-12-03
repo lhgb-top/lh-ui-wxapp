@@ -1,0 +1,8 @@
+<!--
+  lh-breadcrumb 模板：导航容器（__list 列表槽），子项为 lh-breadcrumb-item
+-->
+<view class="{{classes.join(' ')}}" aria-role="navigation" aria-label="面包屑导航">
+  <view class="lh-breadcrumb__list">
+    <slot></slot>
+  </view>
+</view>

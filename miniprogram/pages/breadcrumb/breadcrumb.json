@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Breadcrumb 面包屑",
+  "usingComponents": {
+    "lh-breadcrumb": "@lh-ui/wxapp/dist/components/lh-breadcrumb/lh-breadcrumb",
+    "lh-breadcrumb-item": "@lh-ui/wxapp/dist/components/lh-breadcrumb-item/lh-breadcrumb-item"
+  }
+}

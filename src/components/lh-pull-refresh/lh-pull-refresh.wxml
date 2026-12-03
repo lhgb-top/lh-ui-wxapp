@@ -1,0 +1,26 @@
+<!--
+  lh-pull-refresh 模板：scroll-view refresher 形态（不手写手势）。
+  refresher-enabled / refresher-triggered 受控映射；bindrefresherrefresh
+  到顶触发。平台差异见 types.ts 头注释（alipay 端无 refresher）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="region" aria-label="{{ariaLabel}}" aria-busy="{{ariaBusy}}">
+  <scroll-view
+    scroll-y
+    class="lh-pull-refresh__scroll"
+    refresher-enabled="{{refresherEnabled}}"
+    refresher-triggered="{{refresherTriggered}}"
+    refresher-default-style="none"
+    bindrefresherrefresh="onRefresherRefresh"
+    bindrefresherpulling="onRefresherPulling"
+    bindrefresherabort="onRefresherAbort"
+  >
+    <view class="lh-pull-refresh__head">
+      <slot name="head">
+        <text class="lh-pull-refresh__text">{{headText}}</text>
+      </slot>
+    </view>
+    <view class="lh-pull-refresh__content">
+      <slot></slot>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,13 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（3 列）</view>
+  <lh-descriptions title="账号信息" items="{{profile}}"></lh-descriptions>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">带边框（2 列）</view>
+  <lh-descriptions
+    title="带边框"
+    column="2"
+    border
+    items="{{profile}}"
+  ></lh-descriptions>
+</view>

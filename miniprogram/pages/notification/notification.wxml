@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础服务调用（全量经 service API）</view>
+  <lh-space size="medium" wrap>
+    <lh-button size="small" bind:click="onOpen">普通通知</lh-button>
+    <lh-button size="small" type="primary" bind:click="onSuccess">成功</lh-button>
+    <lh-button size="small" type="warning" bind:click="onWarning">警告</lh-button>
+    <lh-button size="small" type="danger" bind:click="onDanger">危险</lh-button>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">error 需直传 type（同 uniapp 口径）</view>
+  <lh-button size="small" bind:click="onDangerErrorType">type: error</lh-button>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">位置与常驻（duration 0 = 不自动关闭）</view>
+  <lh-space size="medium">
+    <lh-button size="small" bind:click="onCustomPosition">左下角常驻</lh-button>
+    <lh-button size="small" bind:click="onCloseAll">关闭全部</lh-button>
+  </lh-space>
+</view>
+
+<!-- 页面放一个 host 即可，命令式服务往这里渲染 -->
+<lh-notification-host></lh-notification-host>

@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "multipleSlots": true,
+  "addGlobalClass": true,
+  "usingComponents": {
+    "lh-root-portal": "../lh-root-portal/lh-root-portal",
+    "lh-button": "../lh-button/lh-button"
+  }
+}

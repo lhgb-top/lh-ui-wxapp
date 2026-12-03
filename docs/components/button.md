@@ -2,19 +2,16 @@
 
 常用的操作按钮，`<button>` 原生标签保留表单提交与微信开放能力。
 
-> 下面的示例是**内联静态 HTML 模拟器**（与真机渲染存在差异，见各仓 AGENTS.md 的「真验证」要求）。
-
-```html
 <div class="sim-frame">
-  <button style="margin: 4px; padding: 8px 16px; border-radius: 6px; background: #3a7afe; color: #fff;">
-    主要按钮
-  </button>
-  <button style="margin: 4px; padding: 8px 16px; border-radius: 6px; background: #fff; color: #333;">
-    默认按钮
-  </button>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+    <button class="lh-button lh-button--primary lh-button--medium">主要按钮</button>
+    <button class="lh-button lh-button--success lh-button--medium">成功</button>
+    <button class="lh-button lh-button--warning lh-button--medium">警告</button>
+    <button class="lh-button lh-button--danger lh-button--medium">危险</button>
+    <button class="lh-button lh-button--default lh-button--medium">默认按钮</button>
+  </div>
 </div>
 <p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
-```
 
 ## 基础用法
 
@@ -63,6 +60,12 @@
 | loading | 加载中 | boolean | `false` |
 | disabled | 禁用 | boolean | `false` |
 | open-type | 微信开放能力（透传内置 button） | string | — |
+
+## Slots
+
+| 插槽 | 说明 |
+| --- | --- |
+| default | 按钮内容（文案） |
 
 ## Events
 

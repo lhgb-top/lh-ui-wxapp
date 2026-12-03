@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Search",
+  "usingComponents": {
+    "lh-search": "@lh-ui/wxapp/dist/components/lh-search/lh-search"
+  }
+}

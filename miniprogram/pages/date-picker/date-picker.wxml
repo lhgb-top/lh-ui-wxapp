@@ -1,0 +1,8 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础日期选择（yyyy-MM-dd）</view>
+  <lh-date-picker model-value="{{value}}" bind:change="onChange"></lh-date-picker>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">月份模式（点击即选中）</view>
+  <lh-date-picker model-value="{{monthValue}}" mode="month" bind:change="onMonthChange"></lh-date-picker>
+</view>

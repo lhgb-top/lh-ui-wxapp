@@ -1,0 +1,25 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（软键盘完成键提交）</view>
+  <lh-input-tag
+    model-value="{{tags}}"
+    placeholder="输入后点键盘完成键"
+    bind:change="onChange"
+    bind:add="onAdd"
+    bind:remove="onRemove"
+  ></lh-input-tag>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">逗号触发（输入 , 即提交）</view>
+  <lh-input-tag
+    model-value="{{commaTags}}"
+    trigger="comma"
+    placeholder="输入后键入英文逗号"
+    bind:change="onCommaChange"
+  ></lh-input-tag>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">上限 3 + 禁用</view>
+  <lh-input-tag model-value="{{limited}}" max="{{3}}" placeholder="最多 3 个标签" bind:change="onLimitedChange"></lh-input-tag>
+  <lh-input-tag model-value="{{['只读项']}}" readonly="{{true}}"></lh-input-tag>
+  <lh-input-tag model-value="{{['禁用项']}}" disabled="{{true}}"></lh-input-tag>
+</view>

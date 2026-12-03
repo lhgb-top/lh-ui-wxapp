@@ -1,0 +1,13 @@
+<!--
+  lh-menu-item-group 模板：分组标题 + 组内列表容器（菜单项经插槽放置）
+  类名真源：share styles/menu 的 .lh-menu-item-group / __title / __list
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="lh-menu-item-group__title">
+    <slot name="title"></slot>
+    <block wx:if="{{title}}">{{title}}</block>
+  </view>
+  <view class="lh-menu-item-group__list" aria-role="group">
+    <slot></slot>
+  </view>
+</view>

@@ -54,6 +54,7 @@
     "build:styles": "node scripts/build-styles.mjs",
     "build:components": "node scripts/build-components.mjs",
     "verify:wxss": "node scripts/verify-wxss.mjs",
+    "build:docs-styles": "node scripts/build-docs-styles.mjs",
     "lint": "eslint src tests scripts docs/.vitepress vitest.config.ts",
     "lint:fix": "eslint src tests scripts docs/.vitepress vitest.config.ts --fix",
     "format": "prettier --write .prettierrc.json eslint.config.mjs .changeset/**/*.md",
@@ -68,8 +69,8 @@
     "release": "changeset publish",
     "release:push": "node scripts/push-release.mjs",
     "prepublishOnly": "pnpm run build && pnpm run verify:wxss",
-    "docs:dev": "vitepress dev docs --port 5188",
-    "docs:build": "vitepress build docs",
+    "docs:dev": "pnpm run build:assets && pnpm run build:docs-styles && vitepress dev docs --port 5188",
+    "docs:build": "pnpm run build:assets && pnpm run build:docs-styles && vitepress build docs",
     "docs:preview": "vitepress preview docs --port 5188"
   },
   "dependencies": {

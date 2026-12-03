@@ -1,0 +1,8 @@
+<!--
+  lh-radio-group 模板：组壳视图 + 子项插槽（lh-radio 经 relations 关联，
+  当前选中值由组维护并下发子项；页内布局样式来自 share styles/radio 的
+  .lh-radio-group）
+-->
+<view class="{{classes.join(' ')}}" aria-role="radiogroup">
+  <slot></slot>
+</view>

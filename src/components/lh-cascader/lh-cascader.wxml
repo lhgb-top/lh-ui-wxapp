@@ -1,0 +1,106 @@
+<!--
+  lh-cascader 模板：触发器（路径文案 + 清除 + 箭头）+ 遮罩 + 弹层
+  （filterable 搜索结果或逐列 scroll-view 面板，root-portal 承载）
+  类名对齐 share styles/cascader：面板根 lh-cascader-panel，列 __column，
+  选项 __item，搜索 __search / __search-item / __empty。
+  aria 落图（share getCascaderTriggerAria 真源展平）：触发器 aria-expanded +
+  aria-haspopup=listbox + aria-controls；列项 aria-expanded / aria-selected /
+  aria-disabled（面板项数据直绑，getCascaderItemAria 同口径）
+-->
+<view
+  id="{{triggerId}}"
+  class="{{classes.join(' ')}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  catchtap="onTriggerTap"
+>
+  <view class="lh-cascader__input">
+    <view
+      wx:if="{{tags.length > 0}}"
+      class="lh-cascader__tags"
+    >
+      <view
+        wx:for="{{tags}}"
+        wx:key="*this"
+        class="lh-cascader__tag"
+      >
+        <text>{{item}}</text>
+        <text catchtap="onTagRemove" data-index="{{index}}">✕</text>
+      </view>
+      <view wx:if="{{tagMoreCount > 0}}" class="lh-cascader__tag-more">+{{tagMoreCount}}</view>
+    </view>
+    <view
+      wx:else
+      class="lh-cascader__input-inner {{displayText ? '' : 'lh-cascader__input-inner--placeholder'}}"
+    >{{displayText || placeholder}}</view>
+  </view>
+  <view
+    wx:if="{{clearable && (displayText || tags.length > 0)}}"
+    class="lh-cascader__clear"
+    catchtap="onClearTap"
+  >✕</view>
+  <view class="lh-cascader__arrow">▾</view>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-cascader__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="lh-cascader-panel"
+    style="{{popperStyle}}"
+    catchtouchmove="noop"
+  >
+    <input
+      wx:if="{{filterable}}"
+      class="lh-cascader__filter"
+      value="{{keyword}}"
+      placeholder="筛选"
+      bindinput="onKeywordInput"
+    ></input>
+    <block wx:if="{{keyword}}">
+      <scroll-view scroll-y="{{true}}" class="lh-cascader-panel__search">
+        <view
+          wx:for="{{searchResults}}"
+          wx:key="path"
+          class="lh-cascader-panel__search-item"
+          data-index="{{index}}"
+          catchtap="onSearchResultTap"
+        >{{item.path}}</view>
+        <view
+          wx:if="{{searchResults.length === 0}}"
+          class="lh-cascader-panel__empty"
+        >无匹配项</view>
+      </scroll-view>
+    </block>
+    <block wx:else>
+      <scroll-view
+        wx:for="{{columns}}"
+        wx:key="index"
+        wx:for-item="column"
+        wx:for-index="columnIndex"
+        scroll-y="{{true}}"
+        class="lh-cascader-panel__column"
+      >
+        <view
+          wx:for="{{column}}"
+          wx:key="value"
+          wx:for-item="cell"
+          class="lh-cascader-panel__item {{cell.isExpanded ? 'lh-cascader-panel__item--active' : ''}} {{cell.isDisabled ? 'lh-cascader-panel__item--disabled' : ''}}"
+          aria-role="option"
+          aria-expanded="{{cell.hasChildren ? cell.isExpanded : false}}"
+          aria-disabled="{{cell.isDisabled}}"
+          data-column="{{columnIndex}}"
+          data-value="{{cell.value}}"
+          data-leaf="{{cell.hasChildren ? 'false' : 'true'}}"
+          catchtap="onColumnItemTap"
+        >{{cell.label}}</view>
+      </scroll-view>
+    </block>
+  </view>
+</lh-root-portal>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "RootPortal 弹层承载",
+  "usingComponents": {
+    "lh-root-portal": "@lh-ui/wxapp/dist/components/lh-root-portal/lh-root-portal",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
+  }
+}

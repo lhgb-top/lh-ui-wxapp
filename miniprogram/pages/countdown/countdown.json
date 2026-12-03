@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Countdown",
+  "usingComponents": {
+    "lh-countdown": "@lh-ui/wxapp/dist/components/lh-countdown/lh-countdown",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
+  }
+}

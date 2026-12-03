@@ -1,0 +1,21 @@
+<!--
+  lh-form-item 模板：标签（必填星号）+ 控件（默认插槽）+ 错误文案
+  aria 落图（share getFormFieldAria 真源展平）：内容包裹视图
+  aria-invalid + aria-describedby（指向错误文案元素）+ aria-required；
+  错误文案视图绑定 share getFormFieldErrorId 真源 id
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="lh-form-item__label" style="{{labelStyle}}">
+    <text wx:if="{{showStar}}" class="lh-form-item__required">*</text>
+    <text>{{label}}</text>
+  </view>
+  <view
+    class="lh-form-item__content"
+    aria-invalid="{{ariaInvalid}}"
+    aria-describedby="{{ariaDescribedby}}"
+    aria-required="{{ariaRequired}}"
+  >
+    <slot></slot>
+    <view wx:if="{{error}}" id="{{errorId}}" class="lh-form-item__error">{{error}}</view>
+  </view>
+</view>

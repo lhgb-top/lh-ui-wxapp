@@ -1,0 +1,41 @@
+<view class="demo-page">
+  <view class="demo-section">
+    <view class="demo-section__title">基础用法（受控 model-value + select 事件）</view>
+    <view class="demo-current">当前激活：{{items[active].text}}</view>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">角标（>99 显示 99+）与圆点（badge 优先于 dot）</view>
+    <lh-tabbar
+      model-value="{{active2}}"
+      items="{{badgeItems}}"
+      fixed="{{false}}"
+      bind:select="onSelect2"
+      bind:update:model-value="onUpdate2"
+    ></lh-tabbar>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">禁用项（置灰不响应）</view>
+    <lh-tabbar
+      model-value="{{active3}}"
+      items="{{disabledItems}}"
+      fixed="{{false}}"
+      bind:select="onSelect3"
+      bind:update:model-value="onUpdate3"
+    ></lh-tabbar>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">激活态图标（activeIcon 缺省用 icon）</view>
+    <view class="demo-note">见底部固顶 tabbar：激活项使用 activeIcon</view>
+  </view>
+</view>
+
+<!-- 底部固顶 tabbar（fixed 默认 true，占位防塌陷，安全区留白） -->
+<lh-tabbar
+  model-value="{{active}}"
+  items="{{items}}"
+  bind:select="onSelect"
+  bind:update:model-value="onUpdate"
+></lh-tabbar>

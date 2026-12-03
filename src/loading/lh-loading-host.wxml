@@ -1,5 +1,7 @@
 <!--
-  lh-loading-host 模板：全屏遮罩 + loading 图标旋转 + 可选文案
+  lh-loading-host 模板：全屏遮罩 + loading 图标 + 可选文案
+  spinner 由 iconfont 的 loading 字形提供（share styles 的 .lh-loading 容器
+  负责 flex 居中，spinner 元素本身无独立样式——与 share BEM 真源一致）
 -->
 <view
   wx:if="{{visible}}"
@@ -7,8 +9,6 @@
   style="{{maskStyle}}"
   catchtouchmove="noop"
 >
-  <view class="lh-loading__spinner">
-    <text wx:if="{{spinner}}" class="lh-loading__icon lh-iconfont lh-iconfont--loading"></text>
-    <text wx:if="{{text}}" class="lh-loading__text">{{text}}</text>
-  </view>
+  <text wx:if="{{spinner}}" class="lh-iconfont lh-iconfont--loading"></text>
+  <text wx:if="{{text}}" class="lh-loading__text">{{text}}</text>
 </view>

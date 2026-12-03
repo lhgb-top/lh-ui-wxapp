@@ -1,0 +1,27 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（右侧，model-value 受控）</view>
+  <lh-button bind:click="openRight">打开抽屉</lh-button>
+  <lh-drawer
+    model-value="{{visible}}"
+    title="标题"
+    bind:update:model-value="closeRight"
+    bind:open="function"
+  >
+    <view style="padding: 12px 0; font-size: 14px; color: #606266;">抽屉内容</view>
+    <view slot="footer">
+      <lh-button size="small" bind:click="closeRight">底部按钮</lh-button>
+    </view>
+  </lh-drawer>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">左侧 + 自定义尺寸</view>
+  <lh-button bind:click="openLeft">左侧抽屉（60% 宽）</lh-button>
+  <lh-drawer
+    model-value="{{visibleLeft}}"
+    direction="left"
+    size="60%"
+    bind:update:model-value="closeLeft"
+  >
+    <view>左侧抽屉内容</view>
+  </lh-drawer>
+</view>

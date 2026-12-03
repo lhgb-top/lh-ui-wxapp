@@ -1,0 +1,14 @@
+<!--
+  lh-highlight 模板：view 根 + 分段序列（wx:for segments）。
+  命中段 text 带 markClass（'lh-highlight__mark' [+ 自定义类名]）与 markStyle
+  （自定义内联样式）；普通段 markClass / markStyle 均为空串，按纯文本渲染。
+  分段序列由 logic 层 createLhHighlightViewState 预算（wxml 无法调函数）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="text" aria-label="{{ariaLabel}}">
+  <text
+    wx:for="{{segments}}"
+    wx:key="key"
+    class="{{item.markClass}}"
+    style="{{item.markStyle}}"
+  >{{item.text}}</text>
+</view>

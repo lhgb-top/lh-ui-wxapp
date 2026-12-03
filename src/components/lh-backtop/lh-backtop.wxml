@@ -1,0 +1,17 @@
+<!--
+  lh-backtop 模板：固定定位容器，默认内容为 iconfont 上箭头（可插槽覆盖）
+  aria 落图：容器 role=button + aria-label（share locales backtop.label
+  真源，logic getBackTopAriaLabel 展平）
+-->
+<view
+  wx:if="{{phase !== 'hidden'}}"
+  class="{{classes.join(' ')}}"
+  style="{{containerStyle}}"
+  aria-role="button"
+  aria-label="{{ariaLabel}}"
+  catchtap="onBackTopTap"
+>
+  <slot>
+    <text class="lh-iconfont lh-iconfont--arrow-up"></text>
+  </slot>
+</view>

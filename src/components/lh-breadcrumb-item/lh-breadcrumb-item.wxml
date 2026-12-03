@@ -1,0 +1,29 @@
+<!--
+  lh-breadcrumb-item 模板：折叠隐藏（wx:if）+ 省略号按钮（折叠时渲染于
+  隐藏项前）+ 链接（to 且非末项）/ 文本（末项）+ 分隔符（非末项）
+  aria 落图（share getBreadcrumbItemAria 真源展平）：末项
+  aria-current="page" 标记当前位置；链接视图 role=link
+-->
+<view
+  wx:if="{{index >= 0 && !isHidden}}"
+  class="{{classes.join(' ')}}"
+  aria-current="{{ariaCurrent}}"
+>
+  <view wx:if="{{ellipsisBefore}}" class="lh-breadcrumb__ellipsis">
+    <view class="lh-breadcrumb__ellipsis-btn" catchtap="onEllipsisTap">
+      <text>•••</text>
+    </view>
+  </view>
+  <view
+    wx:if="{{isLink}}"
+    class="lh-breadcrumb__link"
+    aria-role="link"
+    catchtap="onLinkTap"
+  >
+    <slot></slot>
+  </view>
+  <view wx:else class="lh-breadcrumb__text">
+    <slot></slot>
+  </view>
+  <text wx:if="{{!isLast}}" class="lh-breadcrumb__separator">{{separator}}</text>
+</view>

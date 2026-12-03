@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Qrcode 二维码",
+  "usingComponents": {
+    "lh-qrcode": "@lh-ui/wxapp/dist/components/lh-qrcode/lh-qrcode"
+  }
+}

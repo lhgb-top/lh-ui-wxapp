@@ -1,0 +1,8 @@
+<!--
+  lh-checkbox-group 模板：组壳视图 + 子项插槽（lh-checkbox 经 relations 关联，
+  选中集合由组维护并下发子项；页内布局样式来自 share styles/checkbox 的
+  .lh-checkbox-group）
+-->
+<view class="{{classes.join(' ')}}" aria-role="group">
+  <slot></slot>
+</view>

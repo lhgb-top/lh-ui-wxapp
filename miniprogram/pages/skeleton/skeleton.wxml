@@ -1,0 +1,27 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（文本行 + 动画）</view>
+  <lh-skeleton loading="{{loading}}" rows="3"></lh-skeleton>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">带头像占位</view>
+  <lh-skeleton loading="{{loading}}" rows="4" avatar></lh-skeleton>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">静态（无动画）</view>
+  <lh-skeleton loading="{{loading}}" rows="2" animated="{{false}}"></lh-skeleton>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">独立占位块（lh-skeleton-item）</view>
+  <lh-space size="medium">
+    <lh-skeleton-item variant="rect" style="width: 120px; height: 64px;"></lh-skeleton-item>
+    <lh-skeleton-item variant="circle" style="width: 48px; height: 48px;"></lh-skeleton-item>
+    <lh-skeleton-item variant="text" style="width: 160px;"></lh-skeleton-item>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">切换 loading（真实内容 vs 骨架）</view>
+  <lh-button size="small" bind:click="onToggleLoading">切换 loading</lh-button>
+  <lh-skeleton loading="{{loading}}" rows="2" style="margin-top: 12px;">
+    <view style="padding: 8px 0;">这是真实内容：骨架屏在 loading=false 时渲染默认插槽。</view>
+  </lh-skeleton>
+</view>

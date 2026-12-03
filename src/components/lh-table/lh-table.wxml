@@ -1,0 +1,120 @@
+<!--
+  lh-table 模板（MP 形态）：外层 scroll-view（scroll-x）整表横向滚动 →
+  内层定宽 view → 表头（grid 多级表头）+ 表体 scroll-view（scroll-y，
+  虚拟滚动 phantom + window）。筛选面板 root-portal 承载。
+  类名对齐 share styles/table；斑马纹 --even 修饰类由模板按索引补。
+-->
+<scroll-view scroll-x="{{true}}" class="{{classes.join(' ')}}">
+  <view style="{{mpInnerStyle}}">
+    <view class="lh-table__header" style="{{headerStyle}}">
+      <view
+        wx:for="{{headerRows}}"
+        wx:key="index"
+        wx:for-item="row"
+        wx:for-index="rowIndex"
+        class="lh-table__header-row"
+      >
+        <view
+          wx:for="{{row}}"
+          wx:key="key"
+          wx:for-item="cell"
+          class="{{cell.classes}}"
+          style="{{cell.style}}"
+        >
+          <view
+            wx:if="{{cell.sortable}}"
+            class="lh-table__sort-trigger"
+            data-prop="{{cell.prop}}"
+            catchtap="onSortTap"
+          >
+            <text>{{cell.label}}</text>
+            <text
+              class="lh-table__sort-icon {{cell.sortActive ? 'lh-table__sort-icon--active' : ''}}"
+            >{{cell.sortIcon}}</text>
+          </view>
+          <text wx:else>{{cell.label}}</text>
+
+          <view
+            wx:if="{{cell.showFilter}}"
+            id="{{cell.filterTriggerId}}"
+            class="lh-table__filter-trigger {{filterPanelVisible && filterPanelProp === cell.prop ? 'lh-table__filter-trigger--open' : ''}}"
+            data-prop="{{cell.prop}}"
+            catchtap="onFilterTriggerTap"
+          >⏚</view>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view
+      id="{{bodyId}}"
+      class="lh-table__body"
+      style="{{bodyStyle}}"
+      scroll-y="{{true}}"
+      bindscroll="onBodyScroll"
+    >
+      <view wx:if="{{!hasRows}}" class="lh-table__empty">
+        <text>{{texts.empty}}</text>
+      </view>
+      <view
+        wx:else
+        class="lh-table__phantom"
+        style="{{isVirtual ? 'height: ' + totalHeight + 'px;' : ''}}"
+      >
+        <view class="lh-table__window" style="{{windowStyle}}">
+          <view
+            wx:for="{{rows}}"
+            wx:key="key"
+            class="{{item.classes}}"
+            style="{{gridRowStyle}} {{item.style}}"
+            data-row="{{item.key}}"
+            catchtap="onRowTap"
+          >
+            <view
+              wx:for="{{item.cells}}"
+              wx:key="key"
+              wx:for-item="cell"
+              class="{{cell.classes}}"
+              style="{{cell.style}}"
+            >{{cell.text}}</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</scroll-view>
+
+<view
+  wx:if="{{filterPanelVisible}}"
+  class="lh-table__filter-mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{filterPanelVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="lh-table-filter-panel"
+    class="lh-table__filter-panel"
+    style="{{filterPanelStyle}}"
+    catchtouchmove="noop"
+  >
+    <view class="lh-table__filter-list">
+      <view
+        wx:for="{{filterOptions}}"
+        wx:key="key"
+        class="{{item.classes}}"
+        data-value="{{item.value}}"
+        catchtap="onFilterOptionTap"
+      >{{item.text}}</view>
+    </view>
+    <view class="lh-table__filter-actions">
+      <view
+        class="lh-table__filter-btn"
+        catchtap="onFilterReset"
+      >{{texts.filterReset}}</view>
+      <view
+        class="lh-table__filter-btn lh-table__filter-btn--primary"
+        catchtap="onFilterConfirm"
+      >{{texts.filterConfirm}}</view>
+    </view>
+  </view>
+</lh-root-portal>

@@ -7,7 +7,7 @@
  * 到 duration 后调 removeLhMessage）。
  */
 import type { WxComponentOptions, WxComponentInstance } from '../types/wx'
-import { getMessageClassNames } from '@lh-ui/share/lib/core/message/logic'
+import { getMessageClassNames, getMessageIconName } from '@lh-ui/share/lib/core/message/logic'
 import type { LhMessageRecord } from '@lh-ui/share/lib/core/message/types'
 import { removeLhMessage, subscribeLhMessage, notifyLhMessageHostDetached } from './store'
 
@@ -48,7 +48,8 @@ export function createLhMessageHostOptions(): WxComponentOptions {
         const items = records.map((record) => ({
           record,
           classes: getMessageClassNames({ type: record.type, showClose: record.showClose }),
-          iconName: record.type === 'loading' ? 'loading' : '',
+          // share 真源：info/success/warning/danger 各有语义图标，loading 无图标
+          iconName: getMessageIconName(record.type) ?? '',
         }))
         this.setData({ items })
 

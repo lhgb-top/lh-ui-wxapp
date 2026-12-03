@@ -19,6 +19,8 @@ miniprogram/project.private.config.json
 # 文档站产物
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.vitepress/theme/lh-styles.css
+docs/.vitepress/theme/locale-pages.ts
 
 # 备案同步产物
 docs/.beian/beian.json
@@ -29,3 +31,12 @@ docs/.beian/beian.json
 .idea/
 .vsbook/
 tsconfig.dev.json
+
+# ---------- AI 工具产物目录（不上传）----------
+.mimosa/
+
+# v2c 工具目录
+.v2c/
+
+# ZCode 工具目录（plan 文件等，非仓库内容）
+.zcode/

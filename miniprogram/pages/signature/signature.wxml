@@ -1,0 +1,46 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（默认线宽 3、高度 200）</view>
+  <lh-signature id="sig-basic"></lh-signature>
+  <view class="demo-actions">
+    <button size="mini" bindtap="onUndoBasic">撤销</button>
+    <button size="mini" bindtap="onClearBasic">清空</button>
+    <button size="mini" bindtap="onExportBasic">导出</button>
+  </view>
+  <view wx:if="{{basicEmpty}}" class="demo-note">当前为空态（isEmpty() = true）</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">辅助线（guideline，基准虚线）</view>
+  <lh-signature guideline></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义笔色 / 线宽 / 背景色</view>
+  <lh-signature pen-color="#B87800" line-width="{{5}}" background-color="#F5F0E8"></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义高度（height px，宽度 100%）</view>
+  <lh-signature height="{{120}}"></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">橡皮擦模式（eraser，擦除路径下的笔迹）</view>
+  <lh-signature eraser></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用（disabled，不响应触控）</view>
+  <lh-signature disabled></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">事件（start / signing / end，detail: point）</view>
+  <lh-signature
+    bind:start="onSignStart"
+    bind:signing="onSigning"
+    bind:end="onSignEnd"
+    bind:export="onExport"
+  ></lh-signature>
+  <view class="demo-note">最近事件：{{signEventText || '尚未签名'}}</view>
+</view>

@@ -1,0 +1,30 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础分组（组内勾选，values 由组维护）</view>
+  <view class="demo-note">当前值：{{values1}}</view>
+  <lh-checkbox-group model-value="{{values1}}" bind:change="onChange1">
+    <lh-checkbox label="水墨" value="ink"></lh-checkbox>
+    <lh-checkbox label="丹青" value="danqing"></lh-checkbox>
+    <lh-checkbox label="工笔" value="gongbi"></lh-checkbox>
+    <lh-checkbox label="写意（禁用）" value="xieyi" disabled></lh-checkbox>
+  </lh-checkbox-group>
+  <view class="demo-row">
+    <lh-button size="small" bind:click="checkAll">全选</lh-button>
+    <lh-button size="small" bind:click="checkNone">清空</lh-button>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">组级禁用（子项整体灰化）</view>
+  <lh-checkbox-group model-value="{{values2}}" disabled bind:change="onChange2">
+    <lh-checkbox label="工笔" value="gongbi"></lh-checkbox>
+    <lh-checkbox label="写意" value="xieyi"></lh-checkbox>
+  </lh-checkbox-group>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">组级尺寸（small）</view>
+  <lh-checkbox-group model-value="{{values3}}" size="small" bind:change="onChange3">
+    <lh-checkbox label="水墨" value="ink"></lh-checkbox>
+    <lh-checkbox label="丹青" value="danqing"></lh-checkbox>
+  </lh-checkbox-group>
+</view>

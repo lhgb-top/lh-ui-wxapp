@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "ActionSheet 动作面板",
+  "usingComponents": {
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button",
+    "lh-action-sheet": "@lh-ui/wxapp/dist/components/lh-action-sheet/lh-action-sheet"
+  }
+}

@@ -1,0 +1,22 @@
+<!--
+  lh-rate 模板：星星序列（填充形态修饰类由 logic 派生）+ 可选分值文案
+  aria 落图（share getRateAria 真源展平）：role/valuenow/min/max/disabled/valuetext
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="{{ariaValueMin}}"
+  aria-valuemax="{{ariaValueMax}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-valuetext="{{ariaValueText}}"
+>
+  <view
+    wx:for="{{stars}}"
+    wx:key="*this"
+    class="lh-rate__star lh-rate__star--{{fills[item]}}"
+    data-index="{{item}}"
+    catchtap="onStarTap"
+  >{{character}}</view>
+  <text wx:if="{{showScore}}" class="lh-rate__score">{{scoreText}}</text>
+</view>

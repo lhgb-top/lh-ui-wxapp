@@ -1,0 +1,13 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（精度 / 千位分隔 / 前后缀）</view>
+  <lh-space size="large" direction="column">
+    <lh-statistic title="活跃用户" value="1234567"></lh-statistic>
+    <lh-statistic title=" GMT+8 成交额" value="102400.5" precision="2" prefix="¥"></lh-statistic>
+    <lh-statistic title="评测得分" value="98" suffix="分"></lh-statistic>
+    <lh-statistic title="不分组" value="1234567" separator=""></lh-statistic>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">超大数（字符串路径不丢精度）</view>
+  <lh-statistic title="雪花 ID 计数" value="9007199254740993"></lh-statistic>
+</view>

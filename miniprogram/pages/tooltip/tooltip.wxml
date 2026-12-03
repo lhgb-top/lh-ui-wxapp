@@ -1,0 +1,20 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（点击 / 长按触发）</view>
+  <lh-space size="medium">
+    <lh-tooltip content="这是一段提示文案" placement="top">
+      <lh-button size="small">上方提示</lh-button>
+    </lh-tooltip>
+    <lh-tooltip content="底部提示文案" placement="bottom">
+      <lh-button size="small">下方提示</lh-button>
+    </lh-tooltip>
+    <lh-tooltip content="长按或点击出现的提示" placement="right">
+      <lh-tag>文本提示</lh-tag>
+    </lh-tooltip>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">最大宽度（压缩换行）</view>
+  <lh-tooltip content="文案较长时通过 max-width 压缩换行展示。" max-width="160">
+    <lh-button size="small">限宽 160px</lh-button>
+  </lh-tooltip>
+</view>

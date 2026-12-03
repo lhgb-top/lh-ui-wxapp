@@ -1,0 +1,41 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（内容溢出时跑马灯，速率 60px/s）</view>
+  <lh-notice-bar text="{{longText}}"></lh-notice-bar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">左侧通告图标 + 可关闭（closeable）</view>
+  <lh-notice-bar
+    text="{{longText}}"
+    left-icon="notification"
+    closeable="{{true}}"
+    bind:close="onClose"
+  ></lh-notice-bar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">静止模式（mode=none）</view>
+  <lh-notice-bar text="{{shortText}}" mode="none"></lh-notice-bar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">速率与首播延迟（speed=40px/s，delay=500ms）</view>
+  <lh-notice-bar text="{{longText}}" speed="{{40}}" delay="{{500}}"></lh-notice-bar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">重播（selectComponent 调 replay 方法）</view>
+  <lh-notice-bar id="notice" text="{{longText}}" closeable="{{true}}" bind:replay="onReplay"></lh-notice-bar>
+  <lh-button class="demo-btn-gap" size="small" bind:click="replay">重播</lh-button>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多行文案（\n 分隔，静态堆叠）</view>
+  <lh-notice-bar text="{{multiText}}" mode="none"></lh-notice-bar>
+  <view class="demo-note">端内登记口径：多行逐行静态堆叠，滚动仅单行场景驱动</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">短文案（未溢出不滚）</view>
+  <lh-notice-bar text="{{shortText}}"></lh-notice-bar>
+</view>

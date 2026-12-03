@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Drawer 抽屉",
+  "usingComponents": {
+    "lh-drawer": "@lh-ui/wxapp/dist/components/lh-drawer/lh-drawer",
+    "lh-button": "@lh-ui/wxapp/dist/components/lh-button/lh-button"
+  }
+}

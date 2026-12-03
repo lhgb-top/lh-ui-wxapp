@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Autocomplete 自动补全",
+  "usingComponents": {
+    "lh-autocomplete": "@lh-ui/wxapp/dist/components/lh-autocomplete/lh-autocomplete"
+  }
+}

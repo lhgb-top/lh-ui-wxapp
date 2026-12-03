@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Progress 进度条",
+  "usingComponents": {
+    "lh-progress": "@lh-ui/wxapp/dist/components/lh-progress/lh-progress",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

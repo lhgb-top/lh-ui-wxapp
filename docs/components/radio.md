@@ -2,6 +2,20 @@
 
 选中规则（share `isRadioChecked` 真源）：`model-value` 用 `Object.is` 等于该项 `value`。
 
+<div class="sim-frame">
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <label style="display: flex; align-items: center; gap: 8px;">
+      <span class="lh-radio lh-radio--checked"><span class="lh-radio__box"></span></span>
+      <span class="lh-radio__label" style="font-size: 14px;">选项 A（选中）</span>
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px;">
+      <span class="lh-radio"><span class="lh-radio__box"></span></span>
+      <span class="lh-radio__label" style="font-size: 14px;">选项 B</span>
+    </label>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 基础用法
 
 ```xml
@@ -27,6 +41,12 @@ Page({
 | disabled | 禁用 | boolean | `false` |
 | model-value | 当前选中值 | any | — |
 | type | 语义类型（类名修饰） | string | `primary` |
+
+## Slots
+
+| 插槽 | 说明 |
+| --- | --- |
+| default | 标签文案兜底（label prop 为准，两者同时写时拼在 label 之后） |
 
 ## Events
 

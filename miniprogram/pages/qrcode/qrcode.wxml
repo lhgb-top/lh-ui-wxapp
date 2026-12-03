@@ -1,0 +1,51 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（默认纠错级别 M、自动版本、margin 4）</view>
+  <lh-qrcode value="https://www.lhgb.top"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">中文内容（UTF-8 字节模式，支持中文）</view>
+  <lh-qrcode value="lh-ui 家族 · 水墨国风组件库"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">纠错级别（L / M / Q / H，越高抗污损越强）</view>
+  <lh-qrcode value="{{value}}" level="L"></lh-qrcode>
+  <lh-qrcode value="{{value}}" level="Q"></lh-qrcode>
+  <lh-qrcode value="{{value}}" level="H"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">固定版本（version 1-40，0 = 自动选最小可容纳）</view>
+  <lh-qrcode value="{{value}}" version="{{5}}"></lh-qrcode>
+  <lh-qrcode value="{{value}}" version="{{10}}"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">静默区（margin 模块数，spec 最小值 4）</view>
+  <lh-qrcode value="{{value}}" margin="{{1}}"></lh-qrcode>
+  <lh-qrcode value="{{value}}" margin="{{8}}"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">前景 / 背景色（canvas 不能消费令牌，传字面量色值）</view>
+  <lh-qrcode value="{{value}}" color="#B87800"></lh-qrcode>
+  <lh-qrcode value="{{value}}" color="#2B4C7C" bg-color="#F5F0E8"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">尺寸（canvas 宽高 px，默认 120）</view>
+  <lh-qrcode value="{{value}}" size="{{80}}"></lh-qrcode>
+  <lh-qrcode value="{{value}}" size="{{180}}"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">无障碍可达名称（label）</view>
+  <lh-qrcode value="{{value}}" label="lh-ui 官网二维码"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">空态 / 超容量降级（空 value 或超容量清空画布不抛错）</view>
+  <lh-qrcode value="{{emptyValue}}"></lh-qrcode>
+  <view class="demo-note">空 value 与超出 v40-H 容量的文本：组件层 try/catch 守卫，清空画布并告警</view>
+</view>

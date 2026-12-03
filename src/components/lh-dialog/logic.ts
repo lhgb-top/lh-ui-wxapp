@@ -7,7 +7,12 @@
  * 小程序无 ESC 键，closeOnPressEscape 在端上被忽略（build-styles 同样无
  * prefers 媒体查询），canClose 仍按契约返回布尔值。
  */
-import { canClose, getDialogPopperClass, getDialogStyle } from '@lh-ui/share/lib/core/dialog/logic'
+import {
+  canClose,
+  getDialogAria,
+  getDialogPopperClass,
+  getDialogStyle,
+} from '@lh-ui/share/lib/core/dialog/logic'
 import type { LhDialogState } from '@lh-ui/share/lib/core/dialog/types'
 
 export interface LhDialogProps {
@@ -76,4 +81,27 @@ export function canDialogClose(props: LhDialogProps, reason: 'modalClick' | 'esc
     { closeOnClickModal: props.closeOnClickModal, closeOnPressEscape: props.closeOnPressEscape },
     reason,
   )
+}
+
+/**
+ * 对话框容器的 aria 属性包（share getDialogAria 真源展平）
+ *
+ * role="dialog" + aria-modal；标题存在时挂 aria-labelledby（端上无跨节点
+ * id 引用的稳定保证，仅落 label 兜底，见 getDialogAria 不传 titleId 的口径）。
+ * 【登记】aria-label 取 title（与模板内联标题文字一致），title 为空时空串
+ * 落图，读屏回退 body 内容的表现以微信开发者工具实测为准。
+ */
+export interface LhDialogAria {
+  role: string
+  modal: boolean
+  label: string
+}
+
+export function getDialogAriaAttrs(props: LhDialogProps): LhDialogAria {
+  const aria = getDialogAria()
+  return {
+    role: String(aria.role ?? 'dialog'),
+    modal: aria['aria-modal'] === true,
+    label: props.title,
+  }
 }

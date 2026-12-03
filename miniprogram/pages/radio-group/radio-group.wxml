@@ -1,0 +1,25 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础分组（单选，当前值由组维护）</view>
+  <view class="demo-note">当前值：{{picked1}}</view>
+  <lh-radio-group model-value="{{picked1}}" bind:change="onChange1">
+    <lh-radio label="水墨" value="ink"></lh-radio>
+    <lh-radio label="丹青" value="danqing"></lh-radio>
+    <lh-radio label="写意（禁用）" value="xieyi" disabled></lh-radio>
+  </lh-radio-group>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">组级禁用</view>
+  <lh-radio-group model-value="{{picked2}}" disabled bind:change="onChange2">
+    <lh-radio label="工笔" value="gongbi"></lh-radio>
+    <lh-radio label="写意" value="xieyi"></lh-radio>
+  </lh-radio-group>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">组级尺寸（small）+ 语义类型</view>
+  <lh-radio-group model-value="{{picked3}}" size="small" bind:change="onChange3">
+    <lh-radio label="水墨" value="ink"></lh-radio>
+    <lh-radio label="丹青" value="danqing" type="info"></lh-radio>
+  </lh-radio-group>
+</view>

@@ -1,0 +1,46 @@
+<!--
+  lh-popconfirm 模板：触发器根（默认插槽）+ 遮罩 + 弹层（__main =
+  图标 + 标题 + __actions 两个 lh-button + __arrow，root-portal 承载）
+  aria 落图（share getPopconfirmTriggerAria / getPopconfirmPopperAria 真源
+  展平）：触发器 aria-expanded + aria-haspopup + aria-controls；
+  气泡 role=alertdialog（警示语义）
+-->
+<view
+  id="{{triggerId}}"
+  class="lh-popconfirm"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  catchtap="onTriggerTap"
+>
+  <slot></slot>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-popconfirm__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="{{popperClasses.join(' ')}}"
+    style="{{popperStyle}}"
+    aria-role="{{ariaRole}}"
+    catchtouchmove="noop"
+  >
+    <view class="lh-popconfirm__main">
+      <text
+        wx:if="{{showIcon}}"
+        class="lh-popconfirm__icon lh-iconfont lh-iconfont--{{iconName}}"
+      ></text>
+      <view class="lh-popconfirm__title">{{title}}</view>
+    </view>
+    <view class="lh-popconfirm__actions">
+      <lh-button size="small" catchtap="onCancel">{{cancelText}}</lh-button>
+      <lh-button size="small" type="primary" catchtap="onConfirm">{{confirmText}}</lh-button>
+    </view>
+    <view class="lh-popconfirm__arrow"></view>
+  </view>
+</lh-root-portal>

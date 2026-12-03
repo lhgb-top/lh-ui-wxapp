@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Cascader 级联选择器",
+  "usingComponents": {
+    "lh-cascader": "@lh-ui/wxapp/dist/components/lh-cascader/lh-cascader"
+  }
+}

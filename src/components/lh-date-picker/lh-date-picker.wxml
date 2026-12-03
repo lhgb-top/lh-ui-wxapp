@@ -1,0 +1,127 @@
+<!--
+  lh-date-picker 模板：触发器（回显 / 占位 + 清除 + 日期图标）+ 遮罩 + 面板
+  （工具栏翻月 + 可下钻标题 + 日期 / 月份 / 年份三视图 + 今天/确定底栏，
+  root-portal 承载）。类名对齐 share styles/date-picker。
+  自绘 view 网格：MP 不支持 ::placeholder，回显与占位都由 text 节点渲染。
+  aria 落图（share getDatePickerTriggerAria 真源展平）：触发器 aria-expanded +
+  aria-haspopup=dialog + aria-controls；面板容器 aria-role=dialog
+-->
+<view
+  id="{{triggerId}}"
+  class="{{classes.join(' ')}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  catchtap="onTriggerTap"
+>
+  <view class="lh-date-picker__input">
+    <view
+      wx:if="{{displayText}}"
+      class="lh-date-picker__value"
+    >{{displayText}}</view>
+    <view
+      wx:else
+      class="lh-date-picker__input-inner lh-date-picker__input-inner--placeholder"
+    >{{displayPlaceholder}}</view>
+    <view
+      wx:if="{{showClear}}"
+      class="lh-date-picker__clear"
+      catchtap="onClearTap"
+    ><text class="lh-iconfont lh-iconfont--close"></text></view>
+    <text class="lh-iconfont lh-iconfont--date lh-date-picker__icon"></text>
+  </view>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-date-picker__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="lh-date-picker__panel lh-date-picker-panel"
+    style="{{popperStyle}}"
+    catchtouchmove="noop"
+  >
+    <view class="lh-date-picker-panel__header">
+      <view class="lh-date-picker-panel__title">
+        <view
+          class="lh-date-picker-panel__btn"
+          catchtap="onPrevUnit"
+        ><text class="lh-iconfont lh-iconfont--arrow-left"></text></view>
+        <view
+          class="lh-date-picker-panel__title-text"
+          catchtap="onTitleTap"
+        >{{panelTitle}}</view>
+        <view
+          class="lh-date-picker-panel__btn"
+          catchtap="onNextUnit"
+        ><text class="lh-iconfont lh-iconfont--arrow-right"></text></view>
+      </view>
+    </view>
+
+    <block wx:if="{{viewMode === 'date'}}">
+      <view class="lh-date-picker-panel__weekdays">
+        <text
+          wx:for="{{weekdays}}"
+          wx:key="*this"
+          class="lh-date-picker-panel__weekday"
+        >{{item}}</text>
+      </view>
+      <view class="lh-date-picker-panel__days">
+        <view
+          wx:for="{{dayCells}}"
+          wx:key="index"
+          class="{{item.classes}}"
+          data-year="{{item.year}}"
+          data-month="{{item.month}}"
+          data-day="{{item.day}}"
+          data-current="{{item.isCurrentMonth ? '1' : '0'}}"
+          catchtap="onDayTap"
+        >{{item.day}}</view>
+      </view>
+    </block>
+
+    <view
+      wx:elif="{{viewMode === 'month'}}"
+      class="lh-date-picker-panel__month-grid"
+    >
+      <view
+        wx:for="{{monthCells}}"
+        wx:key="month"
+        class="{{item.classes}}"
+        data-month="{{item.month}}"
+        catchtap="onMonthTap"
+      >{{item.month + 1}}月</view>
+    </view>
+
+    <view
+      wx:else
+      class="lh-date-picker-panel__year-grid"
+    >
+      <view
+        wx:for="{{yearCells}}"
+        wx:key="year"
+        class="{{item.classes}}"
+        data-year="{{item.year}}"
+        catchtap="onYearTap"
+      >{{item.year}}</view>
+    </view>
+
+    <view
+      wx:if="{{showFooter}}"
+      class="lh-date-picker-panel__footer"
+    >
+      <view
+        class="lh-date-picker-panel__btn"
+        catchtap="onTodayTap"
+      >{{texts.today}}</view>
+      <view
+        class="lh-date-picker-panel__btn"
+        catchtap="onConfirmTap"
+      >{{texts.confirm}}</view>
+    </view>
+  </view>
+</lh-root-portal>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Select 选择器",
+  "usingComponents": {
+    "lh-select": "@lh-ui/wxapp/dist/components/lh-select/lh-select"
+  }
+}

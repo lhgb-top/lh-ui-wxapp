@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Rate 评分",
+  "usingComponents": {
+    "lh-rate": "@lh-ui/wxapp/dist/components/lh-rate/lh-rate"
+  }
+}

@@ -1,0 +1,12 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（panel 常驻面板，单选）</view>
+  <lh-calendar model-value="{{value}}" bind:change="onChange"></lh-calendar>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">range 区间（两次点击确定起止）</view>
+  <lh-calendar selection="range" model-value="{{range}}" bind:change="onRangeChange"></lh-calendar>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">input 模式（点击触发框展开 / 收起）</view>
+  <lh-calendar mode="input" model-value="{{value}}" bind:change="onChange"></lh-calendar>
+</view>

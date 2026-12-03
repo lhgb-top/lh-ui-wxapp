@@ -1,0 +1,75 @@
+<view class="demo-page">
+  <view class="demo-section">
+    <view class="demo-section__title">基础用法（受控 model-value + select / cancel）</view>
+    <lh-button type="primary" bind:click="openBasic">打开动作面板</lh-button>
+    <view wx:if="{{basicResult}}" class="demo-note">选择：{{basicResult}}</view>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">分组（相邻同 group 一组，组间分隔线）</view>
+    <lh-button type="primary" bind:click="openGrouped">分组面板</lh-button>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">禁用项与危险色（danger 走危险色修饰类）</view>
+    <lh-button type="primary" bind:click="openDanger">危险操作面板</lh-button>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">二级说明与取消按钮文案（cancel-text 自定义 / 空串隐藏）</view>
+    <lh-button bind:click="openSub">二级说明面板</lh-button>
+    <lh-button bind:click="openHiddenCancel" class="demo-btn-gap">隐藏取消按钮</lh-button>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">点遮罩不关闭（close-on-click-mask=false）</view>
+    <lh-button bind:click="openLockMask">锁定遮罩面板</lh-button>
+  </view>
+</view>
+
+<lh-action-sheet
+  model-value="{{basicVisible}}"
+  items="{{basicItems}}"
+  title="选择操作"
+  bind:select="onBasicSelect"
+  bind:cancel="onBasicCancel"
+  bind:update:model-value="onBasicUpdate"
+></lh-action-sheet>
+
+<lh-action-sheet
+  model-value="{{groupedVisible}}"
+  items="{{groupedItems}}"
+  bind:select="onGroupedSelect"
+  bind:update:model-value="onGroupedUpdate"
+></lh-action-sheet>
+
+<lh-action-sheet
+  model-value="{{dangerVisible}}"
+  items="{{dangerItems}}"
+  cancel-text="退出"
+  bind:select="onDangerSelect"
+  bind:update:model-value="onDangerUpdate"
+></lh-action-sheet>
+
+<lh-action-sheet
+  model-value="{{subVisible}}"
+  items="{{subItems}}"
+  bind:select="onSubSelect"
+  bind:update:model-value="onSubUpdate"
+></lh-action-sheet>
+
+<lh-action-sheet
+  model-value="{{hiddenCancelVisible}}"
+  items="{{basicItems}}"
+  cancel-text=""
+  bind:select="onSubSelect"
+  bind:update:model-value="onHiddenCancelUpdate"
+></lh-action-sheet>
+
+<lh-action-sheet
+  model-value="{{lockMaskVisible}}"
+  items="{{basicItems}}"
+  close-on-click-mask="{{false}}"
+  bind:select="onSubSelect"
+  bind:update:model-value="onLockMaskUpdate"
+></lh-action-sheet>

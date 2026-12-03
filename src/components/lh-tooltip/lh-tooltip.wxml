@@ -1,0 +1,37 @@
+<!--
+  lh-tooltip 模板：触发器根（inline-block 收缩）+ 遮罩 + 弹层（__content
+  text 节点 + __arrow，root-portal 承载）。长按由 touchstart 走同一切换守卫
+  aria 落图（share getTooltipTriggerAria / getTooltipPopperAria 真源展平）：
+  触发器 aria-describedby（浮层可见时指向其 id）；浮层 role=tooltip
+-->
+<!-- lh-tooltip 触发器根：无 lh- 类（inline-block 由内联 style 承载，share scss 无该类） -->
+<view
+  id="{{triggerId}}"
+  style="{{triggerStyle}}"
+  aria-describedby="{{ariaDescribedby}}"
+  catchtap="onTriggerTap"
+  bindtouchstart="onTriggerTap"
+>
+  <slot></slot>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-tooltip__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="{{popperClasses.join(' ')}}"
+    style="{{popperStyle}}"
+    aria-role="{{ariaRole}}"
+    catchtouchmove="noop"
+  >
+    <view class="lh-tooltip__content">
+      <text>{{content}}</text>
+    </view>
+    <view class="lh-tooltip__arrow"></view>
+  </view>
+</lh-root-portal>

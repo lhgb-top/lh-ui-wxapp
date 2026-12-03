@@ -1,0 +1,23 @@
+<!--
+  lh-circle-progress 模板：canvas[type=2d] 画布 + 绝对定位文案覆盖层。
+  canvas 宽高 = size px（canvasSize 由 logic 层 createLhCircleProgressViewState
+  预算，wxml 无法调函数）；轨道圆与进度弧由 share core drawCircleTrack /
+  drawCircleArc 在 canvas 2d 上下文绘制（小程序模板不支持 SVG）。
+  文案覆盖层 lh-circle-progress__text 由 --no-text 修饰（WXSS）控制隐藏。
+  无障碍属性落到根节点：role=progressbar + 值域 + 可达名称（label 优先）。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="progressbar"
+  aria-label="{{ariaLabel}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="0"
+  aria-valuemax="100"
+>
+  <canvas
+    type="2d"
+    id="{{canvasId}}"
+    style="width: {{canvasSize}}px; height: {{canvasSize}}px;"
+  ></canvas>
+  <view class="lh-circle-progress__text">{{text}}</view>
+</view>

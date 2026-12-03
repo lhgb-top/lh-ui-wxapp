@@ -1,0 +1,46 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（标题 + 左右文字操作）</view>
+  <lh-navbar title="lh-ui 组件库" left-text="返回" right-text="设置"></lh-navbar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">文字与图标同显（iconfont 字形名）</view>
+  <lh-navbar
+    title="详情"
+    left-icon="arrow-left"
+    left-text="返回"
+    right-icon="setting"
+    right-text="设置"
+    bind:left-click="onBack"
+    bind:right-click="onSetting"
+  ></lh-navbar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">仅图标（left-click / right-click 事件）</view>
+  <lh-navbar
+    title="消息"
+    left-icon="arrow-left"
+    right-icon="close"
+    bind:left-click="onBack"
+    bind:right-click="onTip"
+  ></lh-navbar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">固定顶部 + 占位防塌陷（fixed 默认占位 44px）</view>
+  <lh-navbar title="固顶标题" fixed="{{true}}"></lh-navbar>
+  <view class="demo-note">fixed 形态 z-index 1000，占位视图随 fixed 默认开启</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">关闭底部分隔线（bordered 默认 true）</view>
+  <lh-navbar title="无分隔线" bordered="{{false}}"></lh-navbar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义标题插槽（未传 title 时默认插槽生效）</view>
+  <lh-navbar left-icon="arrow-left">
+    <view>插槽标题</view>
+  </lh-navbar>
+</view>

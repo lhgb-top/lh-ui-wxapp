@@ -21,11 +21,11 @@ npm i @lh-ui/wxapp @lh-ui/share
 
 微信开发者工具：**工具 → 构建 npm**。
 
-`app.wxss` 引入主题与图标：
+`app.wxss` 引入主题与图标（WXSS `@import` 不解析 npm 包名，须相对 `miniprogram_npm` 引用；`usingComponents` 才走包名形态）：
 
 ```css
-@import '@lh-ui/wxapp/dist/theme/index.wxss';
-@import '@lh-ui/wxapp/dist/icon/iconfont.wxss';
+@import './miniprogram_npm/@lh-ui/wxapp/dist/theme/index.wxss';
+@import './miniprogram_npm/@lh-ui/wxapp/dist/icon/iconfont.wxss';
 ```
 
 页面 `.json` 声明组件：

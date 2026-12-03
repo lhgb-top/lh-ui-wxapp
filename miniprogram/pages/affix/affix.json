@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Affix 固钉",
+  "usingComponents": {
+    "lh-affix": "@lh-ui/wxapp/dist/components/lh-affix/lh-affix"
+  }
+}

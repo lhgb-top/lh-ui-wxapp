@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Pagination 分页",
+  "usingComponents": {
+    "lh-pagination": "@lh-ui/wxapp/dist/components/lh-pagination/lh-pagination"
+  }
+}

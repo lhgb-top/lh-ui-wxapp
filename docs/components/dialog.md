@@ -4,6 +4,24 @@
 
 > 小程序无 ESC 键，`close-on-press-escape` 声明保留（API 对齐）但在端上不生效。
 
+<div class="sim-frame">
+  <!-- overlay 类是 fixed 定位，模拟器内降级为局部绝对定位 -->
+  <div class="lh-dialog__overlay" style="position: absolute; inset: 32px 12px;">
+    <div class="lh-dialog" style="position: relative; inset: auto; transform: none; margin: 48px auto 0; width: 240px;">
+      <div class="lh-dialog__header">
+        <span class="lh-dialog__title">提示</span>
+        <span class="lh-dialog__close lh-iconfont lh-iconfont--close"></span>
+      </div>
+      <div class="lh-dialog__body" style="font-size: 13px;">确定删除这条记录吗？</div>
+      <div class="lh-dialog__footer">
+        <button class="lh-button lh-button--default lh-button--small">取消</button>
+        <button class="lh-button lh-button--primary lh-button--small">确定</button>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 基础用法
 
 ```xml
@@ -41,7 +59,7 @@ Page({
 | close-on-click-modal | 点遮罩关闭 | boolean | `true` |
 | close-on-press-escape | ESC 关闭（端上忽略） | boolean | `true` |
 | position | 位置 | string | `center` |
-| z-index | 层级 | number | 全局配置 |
+| z-index | 层级（不传则不输出声明） | number | — |
 
 ## Slots
 
@@ -54,4 +72,5 @@ Page({
 
 | 事件 | 说明 | 回调参数 |
 | --- | --- | --- |
+| bind:open | 打开（visible 由 false 变 true 时触发） | — |
 | bind:close | 关闭 | `{ reason }`（modalClick / close） |

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Signature 签名",
+  "usingComponents": {
+    "lh-signature": "@lh-ui/wxapp/dist/components/lh-signature/lh-signature"
+  }
+}

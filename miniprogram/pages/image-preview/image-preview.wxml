@@ -1,0 +1,62 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（slot 触发器：点击缩略图打开原生预览）</view>
+  <lh-image-preview id="preview" images="{{images}}" model-value="{{currentIndex}}" bind:change="onChange" bind:close="onClose">
+    <image class="demo-thumb" src="{{images[0]}}" mode="aspectFill"></image>
+  </lh-image-preview>
+  <view class="demo-note">点击缩略图唤起 wx.previewImage（原生缩放与滑动）</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多触发器：每张缩略图经 dataset 指定初始下标</view>
+  <view class="demo-thumbs">
+    <image
+      wx:for="{{images}}"
+      wx:key="*this"
+      class="demo-thumb"
+      src="{{item}}"
+      mode="aspectFill"
+      data-index="{{index}}"
+      bindtap="onOpenAt"
+    ></image>
+  </view>
+  <view class="demo-note">页面直接调 selectComponent('preview').open(index)（默认 0）</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">受控 model-value（change / close 事件回写）</view>
+  <view class="demo-state">currentIndex = {{currentIndex}}（-1 = 关闭）</view>
+  <button size="mini" bindtap="onCloseByMethod">方法调用 close()</button>
+  <view class="demo-note">close() 无原生关闭 API：置 modelValue=-1 并 triggerEvent close</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">非循环（loop=false：open(越界) 钳制到末张）</view>
+  <lh-image-preview
+    id="preview-loop-false"
+    images="{{images}}"
+    loop="{{false}}"
+    model-value="{{currentIndex}}"
+    bind:change="onChange"
+    bind:close="onClose"
+  >
+    <view class="demo-trigger">点击打开（loop=false）</view>
+  </lh-image-preview>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">占位属性（登记不生效）</view>
+  <lh-image-preview
+    images="{{images}}"
+    swipe-duration="{{500}}"
+    close-on-press-overlay="{{false}}"
+    show-close="{{false}}"
+    min-zoom="{{1}}"
+    max-zoom="{{5}}"
+    model-value="{{currentIndex}}"
+    bind:change="onChange"
+    bind:close="onClose"
+  >
+    <view class="demo-trigger">swipe-duration / close-on-press-overlay / show-close / min-zoom / max-zoom</view>
+  </lh-image-preview>
+  <view class="demo-note">wx.previewImage 无对应能力，占位对齐 API 面（见 docs 平台差异登记）</view>
+</view>

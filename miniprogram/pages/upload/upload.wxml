@@ -1,0 +1,15 @@
+<view class="demo-section">
+  <view class="demo-section__title">图片上传（accept image/*）</view>
+  <lh-upload
+    accept="{{['image/*']}}"
+    multiple="{{true}}"
+    max-count="{{3}}"
+    bind:change="onChange"
+    bind:success="onSuccess"
+    bind:error="onError"
+  ></lh-upload>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">选择后自行上传（action 未传，change 交由使用方处理）</view>
+  <lh-upload accept="{{['video/*']}}" bind:change="onChange"></lh-upload>
+</view>

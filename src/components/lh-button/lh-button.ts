@@ -32,12 +32,15 @@ export function createLhButtonOptions(): WxComponentOptions {
 
     data: {
       classes: [] as string[],
+      // 'open-type' 键的镜像：WXML 绑定 {{openType}}（模板无法按 kebab 键取 properties）
+      openType: '',
     },
 
     observers: {
-      'type, size, plain, block, round, circle, loading, disabled': function (this: WxComponentInstance) {
+      'type, size, plain, block, round, circle, loading, disabled, open-type': function (this: WxComponentInstance) {
         this.setData({
           classes: getButtonClasses(this.properties as unknown as LhButtonProps),
+          openType: this.properties['open-type'] as string,
         })
       },
     },
@@ -46,6 +49,7 @@ export function createLhButtonOptions(): WxComponentOptions {
       attached(this: WxComponentInstance) {
         this.setData({
           classes: getButtonClasses(this.properties as unknown as LhButtonProps),
+          openType: this.properties['open-type'] as string,
         })
       },
     },

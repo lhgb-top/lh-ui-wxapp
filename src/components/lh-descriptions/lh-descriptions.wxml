@@ -1,0 +1,25 @@
+<!--
+  lh-descriptions 模板：标题（__header）+ 主体（行 = 标签 + 内容，
+  行末 __filler 补位；flex 基数百分比内联，见 logic.ts）
+-->
+<view class="{{classes.join(' ')}}">
+  <view wx:if="{{title}}" class="lh-descriptions__header">{{title}}</view>
+  <view class="lh-descriptions__body">
+    <view
+      wx:for="{{rows}}"
+      wx:key="index"
+      class="lh-descriptions__row"
+      style="display: flex;"
+    >
+      <block wx:for="{{item.cells}}" wx:for-item="cell" wx:key="index">
+        <view class="lh-descriptions__label" style="flex: 0 0 {{labelBasis}};">{{cell.item.label}}</view>
+        <view class="lh-descriptions__content" style="flex: 0 0 {{cell.contentBasis}};">{{cell.item.value}}</view>
+      </block>
+      <view
+        wx:if="{{item.filler > 0}}"
+        class="lh-descriptions__filler"
+        style="flex: 0 0 {{item.fillerBasis}};"
+      ></view>
+    </view>
+  </view>
+</view>

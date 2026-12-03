@@ -1,0 +1,14 @@
+<view class="demo-padding">
+  页面滚动（非 scroll-view）时 scrollTop 由 onPageScroll 注入。向下滚动观察固钉吸附。
+</view>
+<view style="height: 1200px;"></view>
+<lh-affix offset-top="60" scroll-top="{{scrollTop}}" bind:change="onAffixChange">
+  <view class="demo-affix-content">吸顶固钉（offset-top 60）</view>
+</lh-affix>
+<view style="height: 1200px;"></view>
+<view class="demo-padding">吸底示例（offset-bottom 80）：</view>
+<view style="height: 600px;"></view>
+<lh-affix offset-bottom="80" scroll-top="{{scrollTop}}">
+  <view class="demo-affix-content">吸底固钉（offset-bottom 80）</view>
+</lh-affix>
+<view style="height: 200px;"></view>

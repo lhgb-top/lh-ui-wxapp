@@ -1,0 +1,7 @@
+<view class="demo-section">
+  <view class="demo-section__title">触底加载（scroll-view 载体）</view>
+  <lh-list loading="{{loading}}" finished="{{finished}}" error="{{error}}" height="{{260}}" empty-text="暂无订单" bind:load="onLoad" bind:update:error="onErrorUpdate">
+    <view wx:for="{{items}}" wx:key="index" class="list-demo-item"><text>订单 {{index + 1}}</text></view>
+  </lh-list>
+  <view class="demo-note">已加载 {{items.length}} 条（每页 8 条，共 20 条，第一次触底模拟失败可重试）</view>
+</view>

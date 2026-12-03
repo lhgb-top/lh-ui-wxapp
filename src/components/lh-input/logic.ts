@@ -8,6 +8,7 @@
  */
 import {
   clampString,
+  getInputAria,
   getInputLabelClassNames,
   getInputStyle,
   getInputWrapperModifiers,
@@ -83,6 +84,7 @@ export function getWrapperClasses(props: LhInputProps): string[] {
     ...getInputWrapperModifiers({
       value: props.value,
       label: props.label,
+      labelPosition: props.labelPosition as LhInputLabelPosition,
     }),
     props.disabled && 'lh-input--disabled',
   ].filter(Boolean) as string[]
@@ -99,4 +101,35 @@ export function getInputStyleText(props: LhInputProps): string {
 /** 输入值钳制（maxlength） */
 export function clampInputValue(value: string, maxlength?: number): string {
   return clampString(value, maxlength)
+}
+
+/**
+ * 输入控件的 aria 属性包（share getInputAria 真源展平）
+ *
+ * - aria-label：无可见 label 时以 placeholder 提供可达名称（share 真源
+ *   口径：有可见 label 时改用原生 `<label>` 关联，不输出 aria-label）
+ * - aria-describedby：展示字数统计时关联统计元素 id
+ *
+ * invalid / required 由 form-item 校验上下文驱动，端上 input 无关联通路
+ * 不落图（form-item 自身按 share getFormFieldAria 落图）。
+ */
+export interface LhInputControlAria {
+  label: string
+  describedby: string
+}
+
+export function getInputControlAriaAttrs(
+  props: Pick<LhInputProps, 'label' | 'placeholder'>,
+  showLimit: boolean,
+  countId: string,
+): LhInputControlAria {
+  const aria = getInputAria({
+    label: props.label ? undefined : props.placeholder || undefined,
+    describedby: showLimit ? countId : undefined,
+  })
+  return {
+    label: typeof aria['aria-label'] === 'string' ? String(aria['aria-label']) : '',
+    describedby:
+      typeof aria['aria-describedby'] === 'string' ? String(aria['aria-describedby']) : '',
+  }
 }

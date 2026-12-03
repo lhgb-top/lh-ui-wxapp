@@ -1,0 +1,26 @@
+<view class="demo-section">
+  <view class="demo-section__title">成功</view>
+  <lh-result
+    status="success"
+    title="提交成功"
+    sub-title="您的申请已提交，预计 3 个工作日内完成审核"
+  >
+    <lh-button type="primary" bind:click="onBack">返回首页</lh-button>
+  </lh-result>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">警告 / 信息 / 错误</view>
+  <lh-result status="warning" title="注意" sub-title="当前操作存在风险提示"></lh-result>
+  <lh-result status="info" title="信息提示" sub-title="这是一条信息类结果"></lh-result>
+  <lh-result status="error" title="提交失败" sub-title="网络异常，请稍后重试"></lh-result>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">自定义图标 / 字号</view>
+  <lh-result
+    status="info"
+    icon="warning"
+    icon-size="{{48}}"
+    title="自定义图标（icon-map 字形名）"
+  ></lh-result>
+  <lh-result status="success" icon="" title="无图标（icon 传空串）"></lh-result>
+</view>

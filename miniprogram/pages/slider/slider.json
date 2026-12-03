@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Slider 滑块",
+  "usingComponents": {
+    "lh-slider": "@lh-ui/wxapp/dist/components/lh-slider/lh-slider"
+  }
+}

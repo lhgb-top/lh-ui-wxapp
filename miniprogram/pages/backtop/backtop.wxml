@@ -1,0 +1,8 @@
+<view style="height: 1600px; padding: 16px; font-size: 14px; color: #909399;">
+  向下滚动 200px 后右下角出现返回顶部按钮。
+</view>
+<lh-backtop
+  scroll-top="{{scrollTop}}"
+  visibility-height="200"
+  bind:click="onBackTopTap"
+></lh-backtop>

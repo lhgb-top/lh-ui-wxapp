@@ -1,0 +1,19 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（分隔符 / 跳转）</view>
+  <lh-breadcrumb separator="/">
+    <lh-breadcrumb-item to="/pages/index/index">首页</lh-breadcrumb-item>
+    <lh-breadcrumb-item to="/pages/tabs/tabs">组件</lh-breadcrumb-item>
+    <lh-breadcrumb-item>面包屑</lh-breadcrumb-item>
+  </lh-breadcrumb>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">折叠（max-items=4，点省略号展开）</view>
+  <lh-breadcrumb separator=">" max-items="4">
+    <lh-breadcrumb-item>一级</lh-breadcrumb-item>
+    <lh-breadcrumb-item>二级</lh-breadcrumb-item>
+    <lh-breadcrumb-item>三级</lh-breadcrumb-item>
+    <lh-breadcrumb-item>四级</lh-breadcrumb-item>
+    <lh-breadcrumb-item>五级</lh-breadcrumb-item>
+    <lh-breadcrumb-item>六级（当前）</lh-breadcrumb-item>
+  </lh-breadcrumb>
+</view>

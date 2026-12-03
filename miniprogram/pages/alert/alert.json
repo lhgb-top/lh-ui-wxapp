@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Alert 警告提示",
+  "usingComponents": {
+    "lh-alert": "@lh-ui/wxapp/dist/components/lh-alert/lh-alert",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

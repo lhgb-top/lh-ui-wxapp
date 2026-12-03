@@ -1,0 +1,64 @@
+<!--
+  lh-select 模板：触发器（value / 占位 + 清除 + 箭头）+ 遮罩 + 弹层
+  （filterable 输入 + scroll-view 选项列表，root-portal 承载）
+  类名对齐 share styles/select：__trigger / __value / __dropdown / __option。
+  aria 落图（share getSelectTriggerAria 真源展平）：触发器 role=combobox +
+  aria-expanded + aria-haspopup=listbox + aria-controls
+-->
+<view
+  id="{{triggerId}}"
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  catchtap="onTriggerTap"
+>
+  <view class="lh-select__trigger">
+    <view
+      class="lh-select__value {{displayLabel ? '' : 'lh-select__value--placeholder'}}"
+    >{{displayLabel || placeholder}}</view>
+    <view
+      wx:if="{{clearable && displayLabel}}"
+      class="lh-select__clear"
+      catchtap="onClearTap"
+    >✕</view>
+    <view class="lh-select__arrow">▾</view>
+  </view>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-select__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="lh-select__dropdown"
+    style="{{popperStyle}}"
+    catchtouchmove="noop"
+  >
+    <input
+      wx:if="{{filterable}}"
+      class="lh-select__filter"
+      value="{{keyword}}"
+      placeholder="筛选"
+      bindinput="onKeywordInput"
+    ></input>
+    <scroll-view scroll-y="{{true}}" class="lh-select__options">
+      <view
+        wx:for="{{filtered}}"
+        wx:key="option.value"
+        class="{{item.optionClasses.join(' ')}}"
+        data-value="{{item.option.value}}"
+        catchtap="onOptionTap"
+      >{{item.option.label}}</view>
+      <view
+        wx:if="{{filtered.length === 0}}"
+        class="lh-select__empty"
+      >无匹配项</view>
+    </scroll-view>
+  </view>
+</lh-root-portal>

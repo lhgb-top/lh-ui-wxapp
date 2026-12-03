@@ -2,6 +2,18 @@
 
 用于标记和选择的标签。
 
+<div class="sim-frame">
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <span class="lh-tag lh-tag--primary">标签</span>
+    <span class="lh-tag lh-tag--success">成功</span>
+    <span class="lh-tag lh-tag--warning">警告</span>
+    <span class="lh-tag lh-tag--danger">危险</span>
+    <span class="lh-tag lh-tag--primary lh-tag--round">圆角</span>
+    <span class="lh-tag lh-tag--primary lh-tag--hit">描边</span>
+  </div>
+</div>
+<p class="sim-note">非真机渲染 · 真实效果以开发者工具预览为准</p>
+
 ## 基础用法
 
 ```xml
@@ -27,6 +39,12 @@
 | disabled | 禁用（不触发 close） | boolean | `false` |
 | round | 圆角 | boolean | `false` |
 | hit | 描边形态 | boolean | `false` |
+
+## Slots
+
+| 插槽 | 说明 |
+| --- | --- |
+| default | 标签内容（文案） |
 
 ## Events
 

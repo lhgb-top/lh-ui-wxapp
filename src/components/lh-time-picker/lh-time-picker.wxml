@@ -1,0 +1,128 @@
+<!--
+  lh-time-picker 模板：触发器（回显 / 占位 + 清除 + 时钟图标）+ 遮罩 + 面板
+  （时 / 分 / 秒三列 scroll-view，scroll-into-view 锚点定位选中项，
+  root-portal 承载；format 含 ss 才渲染秒列）。类名对齐 share
+  styles/time-picker。
+  aria 落图（share getTimePickerTriggerAria / getTimePickerColumnAria 真源
+  展平）：触发器 aria-expanded + aria-haspopup=dialog + aria-controls；
+  面板容器 aria-role=dialog；每列 role=listbox + aria-label（时/分/秒）
+-->
+<view
+  id="{{triggerId}}"
+  class="{{classes.join(' ')}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  catchtap="onTriggerTap"
+>
+  <view class="lh-time-picker__input">
+    <view
+      class="lh-time-picker__input-inner {{displayText ? '' : 'lh-time-picker__input-inner--placeholder'}}"
+    >{{displayText || displayPlaceholder}}</view>
+    <view
+      wx:if="{{showClear}}"
+      class="lh-time-picker__clear"
+      catchtap="onClearTap"
+    ><text class="lh-iconfont lh-iconfont--close"></text></view>
+    <text class="lh-iconfont lh-iconfont--clock lh-time-picker__icon"></text>
+  </view>
+</view>
+<view
+  wx:if="{{innerVisible}}"
+  class="lh-time-picker__mask"
+  style="{{maskStyle}}"
+  catchtap="onMaskTap"
+  catchtouchmove="noop"
+></view>
+<lh-root-portal wx:if="{{innerVisible}}" z-index="{{portalZIndex}}">
+  <view
+    id="{{panelId}}"
+    class="lh-time-picker__panel lh-time-picker-panel"
+    style="{{popperStyle}}"
+    aria-role="dialog"
+    catchtouchmove="noop"
+  >
+    <view class="lh-time-picker-panel__columns">
+      <view
+        class="lh-time-picker-panel__column"
+        aria-role="{{columnArias.hour.role}}"
+        aria-label="{{columnArias.hour.label}}"
+      >
+        <view class="lh-time-picker-panel__column-header">
+          <text class="lh-time-picker-panel__column-title">时</text>
+        </view>
+        <scroll-view
+          scroll-y="{{true}}"
+          scroll-into-view="{{hourScrollTarget}}"
+          class="lh-time-picker-panel__column-body"
+        >
+          <view
+            wx:for="{{hourColumn}}"
+            wx:key="value"
+            id="{{panelId}}-hour-{{item.value}}"
+            class="{{item.classes}}"
+            data-type="hour"
+            data-value="{{item.value}}"
+            catchtap="onColumnItemTap"
+          >{{item.text}}</view>
+        </scroll-view>
+      </view>
+
+      <view
+        class="lh-time-picker-panel__column"
+        aria-role="{{columnArias.minute.role}}"
+        aria-label="{{columnArias.minute.label}}"
+      >
+        <view class="lh-time-picker-panel__column-header">
+          <text class="lh-time-picker-panel__column-title">分</text>
+        </view>
+        <scroll-view
+          scroll-y="{{true}}"
+          scroll-into-view="{{minuteScrollTarget}}"
+          class="lh-time-picker-panel__column-body"
+        >
+          <view
+            wx:for="{{minuteColumn}}"
+            wx:key="value"
+            id="{{panelId}}-minute-{{item.value}}"
+            class="{{item.classes}}"
+            data-type="minute"
+            data-value="{{item.value}}"
+            catchtap="onColumnItemTap"
+          >{{item.text}}</view>
+        </scroll-view>
+      </view>
+
+      <view
+        wx:if="{{showSecond}}"
+        class="lh-time-picker-panel__column"
+        aria-role="{{columnArias.second.role}}"
+        aria-label="{{columnArias.second.label}}"
+      >
+        <view class="lh-time-picker-panel__column-header">
+          <text class="lh-time-picker-panel__column-title">秒</text>
+        </view>
+        <scroll-view
+          scroll-y="{{true}}"
+          scroll-into-view="{{secondScrollTarget}}"
+          class="lh-time-picker-panel__column-body"
+        >
+          <view
+            wx:for="{{secondColumn}}"
+            wx:key="value"
+            id="{{panelId}}-second-{{item.value}}"
+            class="{{item.classes}}"
+            data-type="second"
+            data-value="{{item.value}}"
+            catchtap="onColumnItemTap"
+          >{{item.text}}</view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <view class="lh-time-picker-panel__footer">
+      <lh-button size="small" catchtap="onNowTap">{{texts.now}}</lh-button>
+      <lh-button size="small" type="primary" catchtap="onConfirmTap">{{texts.confirm}}</lh-button>
+    </view>
+  </view>
+</lh-root-portal>

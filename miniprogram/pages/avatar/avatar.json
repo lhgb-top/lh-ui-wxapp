@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Avatar 头像",
+  "usingComponents": {
+    "lh-avatar": "@lh-ui/wxapp/dist/components/lh-avatar/lh-avatar",
+    "lh-space": "@lh-ui/wxapp/dist/components/lh-space/lh-space"
+  }
+}

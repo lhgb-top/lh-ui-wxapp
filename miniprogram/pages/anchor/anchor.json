@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Anchor 锚点导航",
+  "usingComponents": {
+    "lh-anchor": "@lh-ui/wxapp/dist/components/lh-anchor/lh-anchor"
+  }
+}
