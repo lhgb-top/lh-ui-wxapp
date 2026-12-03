@@ -130,7 +130,12 @@ function compileModuleTs() {
       outDir: DEST,
       skipLibCheck: true,
     },
-    include: [`${path.relative(ROOT, DEST)}/**/*.ts`.split(path.sep).join('/')],
+    include: [
+      `${path.relative(ROOT, DEST)}/**/*.ts`.split(path.sep).join('/'),
+      // 壳层 TS：缓冲页（pages/docs/docs.ts）与 custom-tab-bar/index.ts
+      'miniprogram/pages/docs/**/*.ts',
+      'miniprogram/custom-tab-bar/**/*.ts',
+    ],
     // 显式空 exclude：tsc 默认会把 outDir 从输入中排除，而本场景 outDir 就是
     // 模块目录本身（就地编译）。js 产物不参与编译（allowJs 未开）
     exclude: [],

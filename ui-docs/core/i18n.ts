@@ -1,7 +1,11 @@
 /**
  * ui-docs 核心模块 · i18n 引擎（自包含，零 npm 依赖）
  *
- * 词典来自 core/i18n/<locale>.ts（uiDemo + common 段，九语言）；
+ * 本文件是 core/i18n.ts（**文件模块**，不能写成 core/i18n/index.ts——
+ * 微信模块系统没有目录/index 回退，require('./i18n') 只拼 .js 后缀，
+ * 目录式布局会在运行期报 module not defined）。词典在同名子目录
+ * core/i18n/<locale>.ts（文件级 import，无回退问题）。
+ *
  * 与宿主 utils/i18n 同 API 表面（lhT / lhTm / lhI18nBind / lhI18nSubscribe /
  * lhGetLocale / lhLangClass），组件与文档页 import 路径改指本模块即可零改写。
  *
@@ -12,15 +16,15 @@
  * 语言体系与后端 LhI18nContext 九语言对齐（zh-CN/zh-TW/en-US/ja-JP/ko-KR/es/ar/fr-FR/ru）。
  */
 
-import zhCN from './zh-CN'
-import zhTW from './zh-TW'
-import enUS from './en-US'
-import jaJP from './ja-JP'
-import koKR from './ko-KR'
-import esMessages from './es'
-import arMessages from './ar'
-import frFR from './fr-FR'
-import ruMessages from './ru'
+import zhCN from './i18n/zh-CN'
+import zhTW from './i18n/zh-TW'
+import enUS from './i18n/en-US'
+import jaJP from './i18n/ja-JP'
+import koKR from './i18n/ko-KR'
+import esMessages from './i18n/es'
+import arMessages from './i18n/ar'
+import frFR from './i18n/fr-FR'
+import ruMessages from './i18n/ru'
 
 /** 模块支持的九语言（与宿主 i18n、LH_DOC_LOCALES 对齐） */
 export const LH_UI_LOCALES = [

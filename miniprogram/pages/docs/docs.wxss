@@ -1,0 +1,92 @@
+/**
+ * wxapp demo 壳 · UI 组件库缓冲页样式（墨韵令牌，模块 styles/lh-tokens.wxss 由 app.wxss 注入）
+ */
+
+.docs-shell {
+  min-height: 100vh;
+  background-color: var(--lh-bg-page);
+}
+
+.docs-shell__inner {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--lh-space-lg) var(--lh-space-edge);
+  padding-bottom: calc(var(--lh-space-xxxl) + env(safe-area-inset-bottom, 0px));
+}
+
+.docs-head {
+  margin-bottom: var(--lh-space-xl);
+}
+
+.docs-head__title {
+  display: block;
+  font-size: var(--lh-text-display);
+  font-weight: var(--lh-weight-display);
+  line-height: 1.3;
+  color: var(--lh-ink-primary);
+}
+
+.docs-head__subtitle {
+  display: block;
+  margin-top: var(--lh-space-micro);
+  font-size: var(--lh-text-body);
+  color: var(--lh-ink-secondary);
+}
+
+.docs-section-title {
+  margin-bottom: var(--lh-space-md);
+}
+
+.docs-section-title__text {
+  font-size: var(--lh-text-callout);
+  font-weight: var(--lh-weight-callout);
+  color: var(--lh-ink-primary);
+}
+
+.docs-regions {
+  display: flex;
+  flex-direction: column;
+}
+
+.docs-region {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  margin-bottom: var(--lh-space-md);
+  padding: var(--lh-space-md) var(--lh-space-lg);
+  border-radius: var(--lh-radius-xl);
+  background-color: var(--lh-bg-surface);
+}
+
+.docs-region:active {
+  background-color: var(--lh-bg-elevated);
+}
+
+.docs-region__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.docs-region__label {
+  display: block;
+  font-size: var(--lh-text-title2);
+  font-weight: var(--lh-weight-headline);
+  line-height: 1.4;
+  color: var(--lh-ink-primary);
+}
+
+.docs-region__count {
+  display: block;
+  margin-top: var(--lh-space-micro);
+  font-size: var(--lh-text-caption);
+  color: var(--lh-ink-tertiary);
+}
+
+.docs-region__arrow {
+  flex-shrink: 0;
+  margin-left: var(--lh-space-md);
+  font-size: 40rpx;
+  line-height: 1;
+  color: var(--lh-ink-tertiary);
+}

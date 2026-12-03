@@ -27,6 +27,7 @@ export default {
     groupBasic: 'الأساسيات',
     groupForm: 'النماذج',
     groupFeedback: 'التنبيهات',
+    browseAll: 'كل المكوّنات',
     demoSection: 'مثال',
     docSection: 'الوثائق',
     compButton: 'زر Button',

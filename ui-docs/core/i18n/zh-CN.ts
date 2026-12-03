@@ -28,6 +28,7 @@ export default {
     groupBasic: '基础组件',
     groupForm: '表单组件',
     groupFeedback: '反馈组件',
+    browseAll: '全部组件',
     demoSection: '示例',
     docSection: '文档',
     compButton: '按钮 Button',

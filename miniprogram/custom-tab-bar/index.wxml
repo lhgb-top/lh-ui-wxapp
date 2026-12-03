@@ -1,0 +1,5 @@
+<view class="lh-shell-tabbar">
+  <view class="lh-shell-tabbar__item lh-shell-tabbar__item--active">
+    <text class="lh-shell-tabbar__label">{{text}}</text>
+  </view>
+</view>

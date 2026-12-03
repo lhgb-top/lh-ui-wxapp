@@ -27,6 +27,7 @@ export default {
     groupBasic: '基礎元件',
     groupForm: '表單元件',
     groupFeedback: '回饋元件',
+    browseAll: '全部組件',
     demoSection: '範例',
     docSection: '文檔',
     compButton: '按鈕 Button',

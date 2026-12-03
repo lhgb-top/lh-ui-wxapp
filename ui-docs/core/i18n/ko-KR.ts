@@ -27,6 +27,7 @@ export default {
     groupBasic: '기본',
     groupForm: '폼',
     groupFeedback: '피드백',
+    browseAll: '전체 컴포넌트',
     demoSection: '데모',
     docSection: '문서',
     compButton: '버튼 Button',

@@ -1,0 +1,33 @@
+/**
+ * wxapp demo 壳 · 单 tab 底部导航样式（墨韵令牌）
+ */
+
+.lh-shell-tabbar {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 100rpx;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background-color: var(--lh-bg-surface);
+  border-top: 2rpx solid var(--lh-border-subtle);
+}
+
+.lh-shell-tabbar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lh-shell-tabbar__item--active .lh-shell-tabbar__label {
+  color: var(--lh-accent-primary);
+  font-weight: var(--lh-weight-headline);
+}
+
+.lh-shell-tabbar__label {
+  font-size: var(--lh-text-caption);
+  line-height: 1.4;
+  color: var(--lh-ink-tertiary);
+}

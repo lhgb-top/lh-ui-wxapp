@@ -1,0 +1,32 @@
+<!--
+  wxapp demo 壳 · UI 组件库缓冲页：分区目录 + 全部入口，
+  形态对齐风默 pages/docs/docs（墨韵卡片目录）
+-->
+<view class="docs-shell lh-root">
+  <view class="docs-shell__inner">
+    <view class="docs-head">
+      <text class="docs-head__title">{{title}}</text>
+      <text class="docs-head__subtitle">{{subtitle}}</text>
+    </view>
+
+    <view class="docs-section-title">
+      <text class="docs-section-title__text">{{directory}}</text>
+    </view>
+
+    <view class="docs-regions">
+      <view
+        wx:for="{{regions}}"
+        wx:key="key"
+        class="docs-region"
+        data-key="{{item.key}}"
+        bindtap="onRegion"
+      >
+        <view class="docs-region__main">
+          <text class="docs-region__label">{{item.label}}</text>
+          <text wx:if="{{item.count > 0}}" class="docs-region__count">{{item.count}} 个组件</text>
+        </view>
+        <text class="docs-region__arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

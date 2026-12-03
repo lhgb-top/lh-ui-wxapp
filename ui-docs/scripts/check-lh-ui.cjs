@@ -30,7 +30,7 @@ const fs = require('fs')
 const path = require('path')
 
 const { SHELL_ROOT, mRel, readShell, existsShell, findAppJson } = require('./lh-ui-paths.cjs')
-const { scanLhUiClosure, extractSegment, segmentKeys, keyTree } = require('./lh-ui-deps.cjs')
+const { scanLhUiClosure, walkFiles, toPosix, extractSegment, segmentKeys, keyTree } = require('./lh-ui-deps.cjs')
 const {
   loadManifest,
   catalogContent,
@@ -83,6 +83,36 @@ function main() {
   }
   for (const n of npmSpecifiers) {
     errors.push(`自包含边界破损：模块引用了 npm 依赖 ${n}（模块应零 npm 依赖）`)
+  }
+
+  // ③-2 禁止目录式 import：微信模块系统无目录/index 回退，require('./x') 只拼
+  //     .js 后缀——import 目标落在目录上（无同名 .ts/.js 文件）运行期必报
+  //     module not defined（core/i18n 曾踩：见 core/i18n.ts 头注释）
+  {
+    const FROM_RE_LOCAL = /from\s*['"](\.[^'"]*)['"]/g
+    const files = []
+    for (const root of [mRel('lh-ui/components'), mRel('lh-ui/docsui'), mRel('lh-ui/core')]) {
+      for (const f of walkFiles(path.join(ROOT, root), ['.ts'])) files.push(f)
+    }
+    for (const f of files) {
+      const src = fs
+        .readFileSync(f, 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, ' ')
+        .replace(/\/\/.*$/gm, ' ')
+      for (const m of src.matchAll(FROM_RE_LOCAL)) {
+        const spec = m[1]
+        const target = path.resolve(path.dirname(f), spec)
+        const asFile = fs.existsSync(target) && fs.statSync(target).isFile()
+        const withExt = ['.ts', '.js'].some((e) => fs.existsSync(target + e))
+        if (!asFile && !withExt && fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+          errors.push(
+            `目录式 import（微信无目录回退，运行期必报 module not defined）：${toPosix(
+              path.relative(ROOT, f),
+            )} 的 '${spec}' 指向目录 ${toPosix(path.relative(ROOT, target))}`,
+          )
+        }
+      }
+    }
   }
 
   // ④ 组件六向矩阵

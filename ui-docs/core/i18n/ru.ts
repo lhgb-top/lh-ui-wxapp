@@ -27,6 +27,7 @@ export default {
     groupBasic: 'Базовые',
     groupForm: 'Формы',
     groupFeedback: 'Обратная связь',
+    browseAll: 'Все компоненты',
     demoSection: 'Демо',
     docSection: 'Документация',
     compButton: 'Кнопка Button',

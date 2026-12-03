@@ -27,6 +27,7 @@ export default {
     groupBasic: 'Basiques',
     groupForm: 'Formulaires',
     groupFeedback: 'Retours',
+    browseAll: 'Tous les composants',
     demoSection: 'Démo',
     docSection: 'Documentation',
     compButton: 'Bouton Button',

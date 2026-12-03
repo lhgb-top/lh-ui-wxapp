@@ -27,6 +27,7 @@ export default {
     groupBasic: '基本',
     groupForm: 'フォーム',
     groupFeedback: 'フィードバック',
+    browseAll: 'すべてのコンポーネント',
     demoSection: 'デモ',
     docSection: 'ドキュメント',
     compButton: 'ボタン Button',
