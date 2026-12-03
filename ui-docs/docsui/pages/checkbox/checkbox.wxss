@@ -1,0 +1,9 @@
+/**
+ * lh-ui · demo：Checkbox 勾选框
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-checkbox-label {
+  color: var(--lh-ink-primary);
+}

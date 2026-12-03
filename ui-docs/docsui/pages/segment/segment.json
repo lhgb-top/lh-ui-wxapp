@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Segment",
+  "usingComponents": {
+    "lh-segment": "/lh-ui/components/lh-segment/lh-segment"
+  }
+}

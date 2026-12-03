@@ -1,0 +1,114 @@
+/**
+ * 风默文学 · 开关
+ * 尺寸：sm 60×32 / md 80×44 / lg 100×56（rpx，knob 为 track 高 - 8rpx）
+ * 关闭墨灰轨道，开启朱砂；loading 为 border 环旋转（.lh-decorative 归零）
+ */
+
+.lh-switch {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lh-space-sm);
+}
+
+.lh-switch__label {
+  color: var(--lh-ink-secondary);
+  font-size: var(--lh-text-callout);
+}
+
+.lh-switch__track {
+  position: relative;
+  width: 80rpx;
+  height: 44rpx;
+  border-radius: var(--lh-radius-pill);
+  background: var(--lh-border-default);
+  transition: background var(--lh-duration-base);
+}
+
+.lh-switch__thumb {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: var(--lh-bg-elevated);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  transition: transform var(--lh-duration-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lh-switch--on .lh-switch__track {
+  background: var(--lh-accent-primary);
+}
+
+.lh-switch--on .lh-switch__thumb {
+  transform: translateX(36rpx);
+}
+
+.lh-switch--disabled {
+  opacity: 0.5;
+}
+
+/* loading 指示：border 环 + 旋转 */
+.lh-switch__loading {
+  width: 20rpx;
+  height: 20rpx;
+  border: 3rpx solid var(--lh-accent-primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: lh-switch-spin 0.8s linear infinite;
+}
+
+@keyframes lh-switch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 尺寸 */
+.lh-switch--sm .lh-switch__track {
+  width: 60rpx;
+  height: 32rpx;
+}
+
+.lh-switch--sm .lh-switch__thumb {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.lh-switch--sm.lh-switch--on .lh-switch__thumb {
+  transform: translateX(28rpx);
+}
+
+.lh-switch--lg .lh-switch__track {
+  width: 100rpx;
+  height: 56rpx;
+}
+
+.lh-switch--lg .lh-switch__thumb {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.lh-switch--lg.lh-switch--on .lh-switch__thumb {
+  transform: translateX(44rpx);
+}
+
+/* 适老档：轨道再放大一档，保证触控目标 ≥56pt */
+.lh-density-elderly .lh-switch__track {
+  width: 104rpx;
+  height: 64rpx;
+}
+
+.lh-density-elderly .lh-switch__thumb,
+.lh-density-elderly .lh-switch--lg .lh-switch__thumb {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.lh-density-elderly .lh-switch--on .lh-switch__thumb {
+  transform: translateX(40rpx);
+}

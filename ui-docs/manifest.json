@@ -1,0 +1,138 @@
+{
+  "module": "lh-ui",
+  "description": "核心独立 UI 模块（ui-docs）：原生 UI 组件 + 文档库。组件清单单真源见 components/groupOrder；嵌入契约由 ui-docs/scripts/check-lh-ui.cjs 机器校验；独立打包由 gen-docsapp 生成的 docsapp 工程承担。模块完全自包含（零外部文件依赖、零 npm 依赖），壳子只需注册分包 + 引入令牌。详见 ui-docs/README.md。",
+  "entry": "lh-ui/docsui/entry.ts",
+  "entryApi": "openLhDocs()",
+  "subpackageRoot": "lh-ui/docsui",
+  "groupOrder": [
+    "basic",
+    "form",
+    "feedback"
+  ],
+  "labelKeyConvention": "组件展示名 i18n 键 = uiDemo.comp<PascalName>；分组名 = uiDemo.group<PascalGroup>（9 语言须同补，check-lh-ui 校验）",
+  "components": [
+    {
+      "name": "button",
+      "group": "basic"
+    },
+    {
+      "name": "icon",
+      "group": "basic"
+    },
+    {
+      "name": "tag",
+      "group": "basic"
+    },
+    {
+      "name": "card",
+      "group": "basic"
+    },
+    {
+      "name": "divider",
+      "group": "basic"
+    },
+    {
+      "name": "badge",
+      "group": "basic"
+    },
+    {
+      "name": "space",
+      "group": "basic"
+    },
+    {
+      "name": "avatar",
+      "group": "basic"
+    },
+    {
+      "name": "image",
+      "group": "basic"
+    },
+    {
+      "name": "cell",
+      "group": "basic"
+    },
+    {
+      "name": "statistic",
+      "group": "basic"
+    },
+    {
+      "name": "input",
+      "group": "form"
+    },
+    {
+      "name": "checkbox",
+      "group": "form"
+    },
+    {
+      "name": "radio",
+      "group": "form"
+    },
+    {
+      "name": "switch",
+      "group": "form"
+    },
+    {
+      "name": "chip",
+      "group": "form"
+    },
+    {
+      "name": "segment",
+      "group": "form"
+    },
+    {
+      "name": "slider",
+      "group": "form"
+    },
+    {
+      "name": "empty",
+      "group": "feedback"
+    },
+    {
+      "name": "skeleton",
+      "group": "feedback"
+    },
+    {
+      "name": "dialog",
+      "group": "feedback"
+    },
+    {
+      "name": "progress",
+      "group": "feedback"
+    },
+    {
+      "name": "alert",
+      "group": "feedback"
+    }
+  ],
+  "pages": [
+    "lh-ui/docsui/pages/index/index",
+    "lh-ui/docsui/pages/button/button",
+    "lh-ui/docsui/pages/icon/icon",
+    "lh-ui/docsui/pages/tag/tag",
+    "lh-ui/docsui/pages/card/card",
+    "lh-ui/docsui/pages/divider/divider",
+    "lh-ui/docsui/pages/badge/badge",
+    "lh-ui/docsui/pages/space/space",
+    "lh-ui/docsui/pages/avatar/avatar",
+    "lh-ui/docsui/pages/image/image",
+    "lh-ui/docsui/pages/cell/cell",
+    "lh-ui/docsui/pages/statistic/statistic",
+    "lh-ui/docsui/pages/input/input",
+    "lh-ui/docsui/pages/checkbox/checkbox",
+    "lh-ui/docsui/pages/radio/radio",
+    "lh-ui/docsui/pages/switch/switch",
+    "lh-ui/docsui/pages/chip/chip",
+    "lh-ui/docsui/pages/segment/segment",
+    "lh-ui/docsui/pages/slider/slider",
+    "lh-ui/docsui/pages/empty/empty",
+    "lh-ui/docsui/pages/skeleton/skeleton",
+    "lh-ui/docsui/pages/dialog/dialog",
+    "lh-ui/docsui/pages/progress/progress",
+    "lh-ui/docsui/pages/alert/alert"
+  ],
+  "allowedExternalDeps": [],
+  "appStyles": [
+    "styles/lh-tokens.wxss"
+  ],
+  "appStylesNote": "由壳 app.wxss @import 注入的全局令牌（不在 import 闭包内），嵌入新壳时必须引入，否则组件 var(--lh-*) 失效。模块其余依赖（core/ 内核、styles/lh-md.wxss、styles/lh-density.js）均为模块内文件，随模块走，无需壳侧提供。"
+}

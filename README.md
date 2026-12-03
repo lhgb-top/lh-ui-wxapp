@@ -69,6 +69,19 @@ pnpm docs:dev        # 文档站（5188）
 
 真验证：**微信开发者工具打开 `miniprogram/` 编译预览**（小程序端的唯一真验证）。
 
+## 核心独立 UI 模块（`ui-docs/`）
+
+仓内另有**核心 UI 模块** `ui-docs/`：一套"原生 UI 说明文档"（20+ 个墨韵视觉组件 +
+docsui 原生文档库），不能独立运行，平铺进微信小程序壳子即用。与 `src/` 的家族库
+（npm 发布、多端对齐）是**两个独立产品**——家族库代码与发布链不受其影响。
+
+- 真源在 `ui-docs/`，改组件回那里改（契约与同步机制见 `ui-docs/README.md`）
+- `pnpm sync:ui-docs`：平铺模块到 `miniprogram/lh-ui/`（demo 壳：首页「核心 UI
+  模块」入口 + 令牌碰撞断言 + 就地 tsc 编译），开发者工具打开 `miniprogram/` 预览
+- `pnpm check:ui-docs` / `pnpm gen:ui-docs`：模块契约校验与目录生成
+- 风默文学用户端（`../lh-feng-mo-mp-weixin`）经 `npm run sync:lh-ui` 消费同一真源，
+  `check:lh-ui-sync` 做字节级漂移比对（已接入其 build 链）
+
 ## License
 
 [Apache-2.0](./LICENSE) · Copyright 2026 lh-ui

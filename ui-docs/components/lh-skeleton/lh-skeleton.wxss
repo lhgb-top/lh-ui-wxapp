@@ -1,0 +1,46 @@
+.lh-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lh-space-md);
+  padding: var(--lh-space-lg);
+}
+
+.lh-skeleton__bar {
+  height: 32rpx;
+  border-radius: var(--lh-radius-sm);
+  background-color: var(--lh-bg-skeleton);
+}
+
+/* 宣纸底上的呼吸式明暗过渡：节制的装饰动效 */
+.lh-decorative.lh-skeleton__bar {
+  animation: lh-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* 扫光变体：渐变光带横向掠过，loading 语义更强；
+   适老档/减少动效由 .lh-decorative 闸门归零回退静态骨架色 */
+.lh-decorative.lh-skeleton__bar--shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--lh-bg-skeleton) 0%,
+    var(--lh-bg-elevated) 50%,
+    var(--lh-bg-skeleton) 100%
+  );
+  background-size: 200% 100%;
+  animation: lh-skeleton-shimmer 1.4s linear infinite;
+}
+
+@keyframes lh-skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes lh-skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.lh-skeleton__bar--title { width: 60%; height: 44rpx; }
+.lh-skeleton__bar--line { width: 100%; }
+.lh-skeleton__bar--short { width: 40%; }
+.lh-skeleton__bar--shimmer { width: 100%; }
+.lh-skeleton__bar--cover { width: 100%; height: 200rpx; border-radius: var(--lh-radius-md); }

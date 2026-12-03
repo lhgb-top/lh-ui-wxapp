@@ -5,7 +5,14 @@
  * 用于 usingComponents 的 js/json 解析），wxss 引用必须走相对路径——
  * app.wxss 与 miniprogram_npm 同处 miniprogramRoot，故相对 ./miniprogram_npm。
  * 这也是使用方引入主题的标准形态（见 docs/guide/installation）。
+ *
+ * 【核心 UI 模块】ui-docs（ui-docs/ → miniprogram/lh-ui/，npm run sync:ui-docs
+ * 同步产物）使用风默墨韵令牌体系（--lh-accent-primary 等），与家族库令牌
+ * （--lh-primary-color 等）变量名基本不重叠；唯一同名变量 --lh-pattern-willow
+ * 模块侧零消费（sync-ui-docs.mjs 断言），故模块令牌在家族 theme 之前引入、
+ * 家族 page 层声明自然胜出，双方互不影响。
  */
+@import './lh-ui/styles/lh-tokens.wxss';
 @import './miniprogram_npm/@lh-ui/wxapp/dist/theme/index.wxss';
 @import './miniprogram_npm/@lh-ui/wxapp/dist/icon/iconfont.wxss';
 

@@ -1,0 +1,36 @@
+<!--
+  风默文学 · 输入框
+  无障碍：aria-label 覆盖占位符（占位符不被读屏朗读）；密码框 aria-readonly=false
+  适老：lh-touchable 保证最小触控目标
+-->
+<view class="lh-input lh-touchable {{stackNarrow ? 'lh-input--stack-narrow' : ''}}">
+  <lh-icon wx:if="{{prefixIcon}}" name="{{prefixIcon}}" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+  <text wx:if="{{label}}" class="lh-input__label">{{label}}</text>
+  <input
+    class="lh-input__field"
+    type="{{type}}"
+    value="{{value}}"
+    placeholder="{{placeholder}}"
+    placeholder-class="lh-input__placeholder"
+    password="{{password}}"
+    maxlength="{{maxlength}}"
+    disabled="{{disabled}}"
+    aria-label="{{ariaLabel || label || placeholder}}"
+    aria-disabled="{{disabled}}"
+    bindinput="onInput"
+    bindconfirm="onConfirm"
+    confirm-type="{{confirmType}}"
+  />
+  <view
+    wx:if="{{clearable && value}}"
+    class="lh-input__clear lh-decorative"
+    aria-role="button"
+    aria-label="{{t.clear || clearLabel}}"
+    catchtap="onClear"
+  >
+    <lh-icon name="x" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+  </view>
+  <view wx:if="{{suffixAction}}" class="lh-input__suffix" catchtap="onSuffix">
+    <text class="lh-input__suffix-text">{{suffixText}}</text>
+  </view>
+</view>

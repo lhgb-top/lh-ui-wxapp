@@ -1,0 +1,24 @@
+<!--
+  lh-ui · Cell 列表行
+  无障碍：aria-role=listitem；可点击行加 aria-role=button + aria-label
+  图标槽由 lh-icon 承载（宿主全局组件），右侧 arrow 走 chevron-right
+-->
+<view
+  class="lh-cell lh-touchable {{disabled ? 'lh-cell--disabled' : ''}}"
+  aria-role="{{disabled ? 'listitem' : 'button'}}"
+  aria-label="{{title}}{{desc ? ' ' + desc : ''}}"
+  aria-disabled="{{disabled}}"
+  bindtap="onTap"
+>
+  <view wx:if="{{icon}}" class="lh-cell__icon lh-cell__icon--{{iconTone}}" aria-hidden="true">
+    <lh-icon name="{{icon}}" size="md"></lh-icon>
+  </view>
+  <view class="lh-cell__main">
+    <text class="lh-cell__title lh-text-body">{{title}}</text>
+    <text wx:if="{{desc}}" class="lh-cell__desc lh-text-caption">{{desc}}</text>
+  </view>
+  <view class="lh-cell__right">
+    <slot name="right"></slot>
+    <lh-icon wx:if="{{arrow}}" name="chevron-right" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+  </view>
+</view>

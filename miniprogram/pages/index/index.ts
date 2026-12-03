@@ -78,4 +78,8 @@ Page({
     const name = event.currentTarget?.dataset?.name
     if (name) wx.navigateTo({ url: `/pages/${name}/${name}` })
   },
+  /** 核心 UI 模块（ui-docs，风默墨韵文档库）入口 */
+  onCoreUi() {
+    wx.navigateTo({ url: '/lh-ui/docsui/pages/index/index' })
+  },
 })

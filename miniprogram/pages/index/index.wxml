@@ -1,6 +1,10 @@
 <view class="demo-home">
   <view class="demo-home__title">lh-ui-wxapp demos</view>
   <view class="demo-home__desc">微信小程序原生组件库（总纲 D24）—— 点击进入各组件 demo</view>
+  <view class="demo-home__item demo-home__item--core" bindtap="onCoreUi">
+    <text>核心 UI 模块 · 风默墨韵文档库（ui-docs）</text>
+    <text class="demo-home__arrow lh-iconfont lh-iconfont--chevron-right"></text>
+  </view>
   <view
     wx:for="{{components}}"
     wx:key="*this"

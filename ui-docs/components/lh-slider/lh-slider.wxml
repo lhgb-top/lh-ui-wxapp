@@ -1,0 +1,39 @@
+<!--
+  lh-slider 模板：轨道 + 填充段 + thumb + 刻度层。
+  触控挂在轨道容器上（点按=跳到最近步进值，拖动=连续）；
+  disabled 时整体 lh-slider--disabled 并吞掉触控。
+-->
+<view
+  class="lh-slider {{disabled ? 'lh-slider--disabled' : ''}} {{dragging ? 'lh-slider--dragging' : ''}}"
+  aria-role="slider"
+  aria-label="{{ariaLabel}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="{{ariaValueMin}}"
+  aria-valuemax="{{ariaValueMax}}"
+  aria-valuetext="{{ariaValueNow}}"
+  aria-disabled="{{disabled}}"
+>
+  <view
+    class="lh-slider__track"
+    catchtouchstart="onTouchStart"
+    catchtouchmove="onTouchMove"
+    catchtouchend="onTouchEnd"
+    catchtouchcancel="onTouchEnd"
+  >
+    <view class="lh-slider__fill" style="width: {{percent}}%"></view>
+    <view class="lh-slider__thumb" style="left: {{percent}}%">
+      <view class="lh-slider__thumb-inner"></view>
+    </view>
+  </view>
+  <view wx:if="{{markViews.length}}" class="lh-slider__marks">
+    <view
+      wx:for="{{markViews}}"
+      wx:key="label"
+      class="lh-slider__mark"
+      style="left: {{item.left}}"
+    >
+      <view class="lh-slider__mark-dot"></view>
+      <text class="lh-slider__mark-label">{{item.label}}</text>
+    </view>
+  </view>
+</view>

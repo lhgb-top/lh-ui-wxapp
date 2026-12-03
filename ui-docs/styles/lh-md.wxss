@@ -1,0 +1,157 @@
+/*
+    lh-md.wxss · Markdown rich-text 排版（公告 / 博客正文共用）
+
+    md→HTML 由 utils/markdown.ts 产出，喂给 <rich-text class="lh-md">。
+    rich-text 内部节点只能继承外层类名样式，故全部选择器挂在 .lh-md 下。
+    明暗与适老跟随 lh-tokens.wxss 的 CSS 变量（.lh-root/.lh-density-* 通道）。
+*/
+
+.lh-md {
+  display: block;
+  font-size: var(--lh-text-body);
+  line-height: var(--lh-leading-body);
+  color: var(--lh-ink-primary);
+}
+
+.lh-md p {
+  display: block;
+  margin: 0 0 var(--lh-space-md);
+}
+
+.lh-md h1,
+.lh-md h2,
+.lh-md h3,
+.lh-md h4,
+.lh-md h5,
+.lh-md h6 {
+  display: block;
+  margin: var(--lh-space-lg) 0 var(--lh-space-sm);
+  color: var(--lh-ink-primary);
+  font-weight: var(--lh-weight-title1);
+  line-height: var(--lh-leading-title1);
+}
+
+.lh-md h1 {
+  font-size: var(--lh-text-title1);
+}
+.lh-md h2 {
+  font-size: var(--lh-text-title2);
+}
+.lh-md h3 {
+  font-size: var(--lh-text-headline);
+}
+.lh-md h4 {
+  font-size: var(--lh-text-callout);
+}
+.lh-md h5,
+.lh-md h6 {
+  font-size: var(--lh-text-body);
+}
+
+.lh-md ul,
+.lh-md ol {
+  display: block;
+  margin: 0 0 var(--lh-space-md);
+  padding-left: var(--lh-space-lg);
+}
+
+.lh-md li {
+  display: list-item;
+  margin-bottom: var(--lh-space-xs);
+}
+
+.lh-md blockquote {
+  display: block;
+  margin: 0 0 var(--lh-space-md);
+  padding: var(--lh-space-sm) var(--lh-space-md);
+  border-left: 4rpx solid var(--lh-accent-primary);
+  background: var(--lh-bg-elevated);
+  color: var(--lh-ink-secondary);
+}
+
+.lh-md code {
+  font-family: monospace;
+  font-size: 0.92em;
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+  background: var(--lh-bg-elevated);
+  color: var(--lh-accent-danger);
+}
+
+.lh-md pre {
+  display: block;
+  margin: 0 0 var(--lh-space-md);
+  padding: var(--lh-space-md);
+  border-radius: 12rpx;
+  background: var(--lh-bg-elevated);
+  border: 2rpx solid var(--lh-border-subtle);
+  overflow-x: auto;
+  max-width: 100%;
+  /* rich-text 解析器可能折叠空白，white-space:pre 尽力保留代码缩进换行
+   *（演示分包代码块已改走 scroll-view+text 原生渲染，此样式服务公告/博客） */
+  white-space: pre;
+}
+
+.lh-md pre code {
+  padding: 0;
+  background: transparent;
+  color: var(--lh-ink-primary);
+  font-size: 0.92em;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.lh-md a {
+  color: var(--lh-accent-primary);
+  text-decoration: underline;
+}
+
+.lh-md del {
+  color: var(--lh-ink-tertiary);
+}
+
+.lh-md img {
+  max-width: 100%;
+  border-radius: 12rpx;
+  margin: var(--lh-space-sm) 0;
+}
+
+.lh-md hr {
+  border: none;
+  border-top: 2rpx solid var(--lh-border-default);
+  margin: var(--lh-space-lg) 0;
+}
+
+/* ==================== GFM 表格（rich-text 受信任节点白名单） ==================== */
+
+.lh-md table {
+  display: table;
+  width: 100%;
+  margin: 0 0 var(--lh-space-md);
+  border-collapse: collapse;
+  font-size: var(--lh-text-caption);
+}
+
+.lh-md th,
+.lh-md td {
+  display: table-cell;
+  padding: var(--lh-space-xs) var(--lh-space-sm);
+  border-bottom: 2rpx solid var(--lh-border-subtle);
+  text-align: left;
+  vertical-align: top;
+  color: var(--lh-ink-primary);
+}
+
+.lh-md th {
+  display: table-cell;
+  font-weight: var(--lh-weight-title2);
+  background: var(--lh-bg-elevated);
+  color: var(--lh-ink-secondary);
+  /* 英文长表头允许折行（原 nowrap 会撑破 width:100% 的表格） */
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.lh-md tr {
+  display: table-row;
+}

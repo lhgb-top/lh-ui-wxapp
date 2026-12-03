@@ -1,0 +1,10 @@
+<!--
+  风默文学 · 骨架屏
+  无障碍：aria-busy=true 告知读屏内容正在加载
+  适老：骨架闪烁属装饰动效，令牌 decorativeAnimation=false 时由 .lh-decorative 归零
+-->
+<view class="lh-skeleton" aria-busy="true" aria-hidden="true">
+  <view wx:for="{{rowList}}" wx:key="key" class="lh-skeleton__row">
+    <view class="lh-skeleton__bar lh-skeleton__bar--{{item.type}} lh-decorative"></view>
+  </view>
+</view>

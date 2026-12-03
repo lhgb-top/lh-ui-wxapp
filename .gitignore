@@ -16,6 +16,9 @@ vendor/
 miniprogram/miniprogram_npm/
 miniprogram/project.private.config.json
 
+# 核心模块同步产物（真源 ui-docs/，npm run sync:ui-docs 平铺）
+miniprogram/lh-ui/
+
 # 文档站产物
 docs/.vitepress/dist/
 docs/.vitepress/cache/

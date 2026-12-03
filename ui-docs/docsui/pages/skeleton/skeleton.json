@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Skeleton 骨架屏",
+  "usingComponents": {
+    "lh-skeleton": "/lh-ui/components/lh-skeleton/lh-skeleton"
+  }
+}

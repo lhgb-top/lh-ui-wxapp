@@ -1,0 +1,5 @@
+/**
+ * lh-ui · demo：Skeleton 骨架屏
+ */
+@import '../../ui-demo.wxss';
+

@@ -1,0 +1,152 @@
+<!--
+  lh-ui · demo：Input 输入框
+  受控回写 / 可清空 / 后缀动作 / 前缀图标 / 密码 / 窄屏纵向堆叠（stackNarrow）/ 禁用
+  示例区文案走 data.dl（docs/input-doc.ts 的 demo 映射，随语言切换）
+-->
+<view class="{{lhClass}} {{lhLangClass}} {{lhThemeClass}} lh-page">
+  <view class="lh-page__inner demo-page__inner">
+    <!-- 组件页头：中文名 + 拉丁名 + 分组胶囊（先回答「这是哪个组件、属于哪一类」，再进示例） -->
+    <view class="demo-head">
+      <view class="demo-head__main">
+        <text class="demo-head__name">{{t.name}}</text>
+        <text class="demo-head__en" aria-hidden="true">Input</text>
+      </view>
+      <view class="demo-head__badge" aria-hidden="true">{{t.groupLabel}}</view>
+    </view>
+
+    <!-- 页面内目录：跳到示例 / 文档 / Props / Events / Slots（吸附与高亮由 docs/anchors.ts 维护） -->
+    <include src="../../partials/toc.wxml" />
+
+    <view class="demo-body">
+    <view class="demo-body__demo">
+    <view id="sec-demo" class="demo-section">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.demo}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DEMO</text>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.controlled}}</text>
+        </view>
+        <view class="demo-row--column demo-row">
+          <lh-input
+            field="username"
+            label="{{dl.labelUsername}}"
+            placeholder="{{dl.placeholderUsername}}"
+            value="{{username}}"
+            bind:change="onInput"
+          ></lh-input>
+          <view class="demo-echo">{{dl.echoCurrent}}{{username || dl.echoEmpty}}</view>
+        </view>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.clearable}}</text>
+        </view>
+        <lh-input
+          field="search"
+          placeholder="{{dl.searchPlaceholder}}"
+          prefixIcon="search"
+          clearable="{{true}}"
+          value="{{search}}"
+          bind:change="onInput"
+        ></lh-input>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.suffix}}</text>
+        </view>
+        <lh-input
+          field="code"
+          label="{{dl.labelCode}}"
+          placeholder="{{dl.placeholderCode}}"
+          type="number"
+          maxlength="{{6}}"
+          suffixAction="{{true}}"
+          suffixText="{{dl.suffixText}}"
+          value="{{code}}"
+          bind:change="onInput"
+          bind:suffix="onSendCode"
+        ></lh-input>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.password}}</text>
+        </view>
+        <lh-input
+          field="keyword"
+          label="{{dl.labelPassword}}"
+          placeholder="{{dl.placeholderPassword}}"
+          password="{{true}}"
+          prefixIcon="lock"
+          confirmType="send"
+          value="{{keyword}}"
+          bind:change="onInput"
+          bind:confirm="onConfirm"
+        ></lh-input>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.stackNarrow}}</text>
+        </view>
+        <view class="demo-row--column demo-row">
+          <lh-input
+            field="email"
+            label="{{dl.stackNarrowLabel}}"
+            placeholder="{{dl.stackNarrowPlaceholder}}"
+            stackNarrow="{{true}}"
+            bind:change="onInput"
+          ></lh-input>
+          <text class="demo-echo">{{dl.stackNarrowDesc}}</text>
+        </view>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.disabled}}</text>
+        </view>
+        <lh-input label="{{dl.labelReadonly}}" value="{{dl.readonlyValue}}" disabled="{{true}}"></lh-input>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.echo}}</text>
+        </view>
+        <view class="demo-echo">{{dl.echoRecent}}{{lastChange}}</view>
+      </view>
+    </view>
+    </view>
+
+    <view id="sec-doc" class="demo-body__doc demo-doc">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.doc}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DOCS</text>
+      </view>
+      <block wx:for="{{docBlocks}}" wx:key="idx">
+        <rich-text wx:if="{{item.kind === 'md'}}" class="lh-md" nodes="{{item.value}}"></rich-text>
+        <!-- 代码卡：右上角复制（aria-label 走 common.copyCode，随语言切换） -->
+        <view wx:else class="demo-code-wrap">
+          <view
+            class="demo-code__copy lh-touchable"
+            aria-role="button"
+            aria-label="{{t.copyCode}}"
+            data-code="{{item.value}}"
+            catchtap="onCopyCode"
+          >
+            <lh-icon name="copy" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+          </view>
+          <scroll-view scroll-x class="demo-code">
+            <text class="demo-code__text">{{item.value}}</text>
+          </scroll-view>
+        </view>
+      </block>
+      <include src="../../partials/api-doc.wxml" />
+    </view>
+    </view>
+  </view>
+</view>

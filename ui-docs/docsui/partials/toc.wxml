@@ -1,0 +1,61 @@
+<!--
+  lh-ui · docsui：页面内目录锚点条（include 进 20 个组件详情页，位于页头之下）
+  - 项与目标节 id 一一对应：sec-demo / sec-doc / sec-props / sec-events / sec-slots
+  - Props / Events / Slots 按该组件实际有无渲染（doc 里该数组为空则不出现）
+  - 点击走 docs/anchors.ts 的 onAnchorTap；吸附态与高亮由 mixin 的 onPageScroll 维护
+  - 横向可滚：九语言下「文档 / Props / Events / Slots」总宽可能超出屏宽
+-->
+<view id="sec-toc" class="demo-toc {{tocFixed ? 'demo-toc--fixed' : ''}}">
+  <scroll-view class="demo-toc__scroll" scroll-x show-scrollbar="{{false}}">
+    <view class="demo-toc__row">
+      <view
+        class="demo-toc__item {{tocActive === 'demo' ? 'demo-toc__item--on' : ''}}"
+        aria-role="button"
+        aria-label="{{t.demo}}"
+        data-id="sec-demo"
+        bindtap="onAnchorTap"
+      >
+        <text class="demo-toc__text">{{t.demo}}</text>
+      </view>
+      <view
+        class="demo-toc__item {{tocActive === 'doc' ? 'demo-toc__item--on' : ''}}"
+        aria-role="button"
+        aria-label="{{t.doc}}"
+        data-id="sec-doc"
+        bindtap="onAnchorTap"
+      >
+        <text class="demo-toc__text">{{t.doc}}</text>
+      </view>
+      <view
+        wx:if="{{doc.props.length}}"
+        class="demo-toc__item {{tocActive === 'props' ? 'demo-toc__item--on' : ''}}"
+        aria-role="button"
+        aria-label="Props"
+        data-id="sec-props"
+        bindtap="onAnchorTap"
+      >
+        <text class="demo-toc__text">Props</text>
+      </view>
+      <view
+        wx:if="{{doc.events.length}}"
+        class="demo-toc__item {{tocActive === 'events' ? 'demo-toc__item--on' : ''}}"
+        aria-role="button"
+        aria-label="Events"
+        data-id="sec-events"
+        bindtap="onAnchorTap"
+      >
+        <text class="demo-toc__text">Events</text>
+      </view>
+      <view
+        wx:if="{{doc.slots.length}}"
+        class="demo-toc__item {{tocActive === 'slots' ? 'demo-toc__item--on' : ''}}"
+        aria-role="button"
+        aria-label="Slots"
+        data-id="sec-slots"
+        bindtap="onAnchorTap"
+      >
+        <text class="demo-toc__text">Slots</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

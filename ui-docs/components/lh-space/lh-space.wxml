@@ -1,0 +1,7 @@
+<!--
+  风默文学 · 间距容器
+  flex + gap（内联样式），direction horizontal/vertical
+-->
+<view class="lh-space {{direction === 'vertical' ? 'lh-space--vertical' : 'lh-space--horizontal'}}" style="{{spaceStyle}}">
+  <slot></slot>
+</view>

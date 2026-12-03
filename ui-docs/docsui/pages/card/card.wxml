@@ -1,0 +1,105 @@
+<!--
+  lh-ui · demo：Card 卡片
+  基础 / 浮起 / 投影（shadow）/ 豁边（padding=none）/ 整卡点击
+-->
+<view class="{{lhClass}} {{lhLangClass}} {{lhThemeClass}} lh-page">
+  <view class="lh-page__inner demo-page__inner">
+    <!-- 组件页头：中文名 + 拉丁名 + 分组胶囊（先回答「这是哪个组件、属于哪一类」，再进示例） -->
+    <view class="demo-head">
+      <view class="demo-head__main">
+        <text class="demo-head__name">{{t.name}}</text>
+        <text class="demo-head__en" aria-hidden="true">Card</text>
+      </view>
+      <view class="demo-head__badge" aria-hidden="true">{{t.groupLabel}}</view>
+    </view>
+
+    <!-- 页面内目录：跳到示例 / 文档 / Props / Events / Slots（滚动吸附由 anchors.ts 维护） -->
+    <include src="../../partials/toc.wxml" />
+
+    <view class="demo-body">
+    <view class="demo-body__demo">
+    <view id="sec-demo" class="demo-section">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.demo}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DEMO</text>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.basic}}</text>
+        </view>
+        <lh-card>
+          <text class="demo-card-text">{{dl.basicDesc}}</text>
+        </lh-card>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.elevated}}</text>
+        </view>
+        <lh-card elevated="{{true}}">
+          <text class="demo-card-text">{{dl.elevatedDesc}}</text>
+        </lh-card>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.shadow}}</text>
+        </view>
+        <lh-card shadow="md">
+          <text class="demo-card-text">{{dl.shadowDesc}}</text>
+        </lh-card>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.flush}}</text>
+        </view>
+        <lh-card padding="none">
+          <view class="demo-card-flush">
+            <lh-tag text="{{dl.flushTag}}" type="seal"></lh-tag>
+            <text class="demo-card-text">{{dl.flushDesc}}</text>
+          </view>
+        </lh-card>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.event}}</text>
+        </view>
+        <lh-card data-name="{{dl.tappableCard}}" bind:tap="onCardTap" aria-role="button" aria-label="{{dl.tappableCard}}">
+          <text class="demo-card-text">{{dl.tapDesc}}</text>
+        </lh-card>
+        <view class="demo-echo demo-card-echo">{{dl.lastTapPre}}{{lastTap}}</view>
+      </view>
+    </view>
+    </view>
+
+    <view id="sec-doc" class="demo-body__doc demo-doc">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.doc}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DOCS</text>
+      </view>
+      <block wx:for="{{docBlocks}}" wx:key="idx">
+        <rich-text wx:if="{{item.kind === 'md'}}" class="lh-md" nodes="{{item.value}}"></rich-text>
+        <!-- 代码卡：右上角复制（aria-label 走 common.copyCode，随语言切换） -->
+        <view wx:else class="demo-code-wrap">
+          <view
+            class="demo-code__copy lh-touchable"
+            aria-role="button"
+            aria-label="{{t.copyCode}}"
+            data-code="{{item.value}}"
+            catchtap="onCopyCode"
+          >
+            <lh-icon name="copy" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+          </view>
+          <scroll-view scroll-x class="demo-code">
+            <text class="demo-code__text">{{item.value}}</text>
+          </scroll-view>
+        </view>
+      </block>
+      <include src="../../partials/api-doc.wxml" />
+    </view>
+    </view>
+  </view>
+</view>

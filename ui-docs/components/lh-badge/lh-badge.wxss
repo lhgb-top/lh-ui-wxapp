@@ -1,0 +1,58 @@
+/**
+ * 风默文学 · 徽标
+ * 角标绝对定位于包裹器末尾角（top/right -8rpx 偏移钉出）
+ */
+
+.lh-badge {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.lh-badge__content {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-width: 32rpx;
+  padding: 2rpx 8rpx;
+  border-radius: var(--lh-radius-pill);
+  background: var(--lh-accent-danger);
+}
+
+.lh-badge__content--dot {
+  min-width: 0;
+  width: 20rpx;
+  height: 20rpx;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* 语义色 */
+.lh-badge--primary .lh-badge__content {
+  background: var(--lh-accent-primary);
+}
+
+.lh-badge--success .lh-badge__content {
+  background: var(--lh-accent-success);
+}
+
+.lh-badge--warning .lh-badge__content {
+  background: var(--lh-accent-warning);
+}
+
+.lh-badge--info .lh-badge__content {
+  background: var(--lh-accent-info);
+}
+
+.lh-badge__text {
+  color: var(--lh-ink-inverse);
+  font-size: 20rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+}

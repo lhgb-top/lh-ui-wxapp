@@ -1,0 +1,20 @@
+<!--
+  风默文学 · 空态
+  无障碍：aria-role=status 让读屏主动播报状态变化
+-->
+<view class="lh-empty" aria-role="status" aria-label="{{description || text}}">
+  <view class="lh-empty__seal lh-decorative" aria-hidden="true">
+    <text class="lh-empty__seal-char">{{sealChar}}</text>
+  </view>
+  <text class="lh-empty__text">{{text}}</text>
+  <text wx:if="{{description}}" class="lh-empty__desc">{{description}}</text>
+  <lh-button
+    wx:if="{{actionText}}"
+    class="lh-empty__action"
+    type="ghost"
+    size="lg"
+    text="{{actionText}}"
+    aria-label="{{actionText}}"
+    bind:tap="onAction"
+  ></lh-button>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Switch 开关",
+  "usingComponents": {
+    "lh-switch": "/lh-ui/components/lh-switch/lh-switch"
+  }
+}

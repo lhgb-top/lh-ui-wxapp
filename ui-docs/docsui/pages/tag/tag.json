@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Tag 标签",
+  "usingComponents": {
+    "lh-tag": "/lh-ui/components/lh-tag/lh-tag"
+  }
+}

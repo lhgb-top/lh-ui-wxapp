@@ -1,0 +1,328 @@
+/*
+    lh-tokens.wxss / lh-tokens.acss
+    由 lh-feng-mo-design 生成 · 版本 1.4.0 · 请勿手工修改
+    美学基调：东方美学 · 国风宣纸墨色 · 现代科技质感
+
+    微信 WXSS 与支付宝 ACSS 语法同构，本文件两端共用（复制为 .acss 即可）。
+    消费方式：app 样式引入本文件，页面根部放 <view class="lh-root {{lhThemeClass}} {{lhDensityClass}}">。
+    明暗双通道：无显式类名时 page 跟随系统 prefers-color-scheme；.lh-light / .lh-dark 类优先级更高，覆盖系统设置。
+    密度三档：.lh-density-large / .lh-density-elderly 重定义字号与间距，适老档额外叠加高对比覆盖。
+*/
+
+/* ==================== 基准（浅色 · 宣纸 / 标准密度） ==================== */
+page {
+  --lh-bg-page: #FAF6ED;
+  --lh-bg-surface: #FFFDF8;
+  --lh-bg-elevated: #F3EBDC;
+  --lh-bg-overlay: rgba(250, 246, 237, 0.72);
+  --lh-bg-skeleton: #EFE7D8;
+  --lh-ink-primary: #2C2A26;
+  --lh-ink-secondary: #5C5852;
+  --lh-ink-tertiary: #8A847A;
+  --lh-ink-inverse: #FAF6ED;
+  --lh-ink-disabled: rgba(44, 42, 38, 0.38);
+  --lh-accent-primary: #C45C48;
+  --lh-accent-primary-soft: rgba(196, 92, 72, 0.12);
+  --lh-accent-on-primary: #FAF6ED;
+  --lh-accent-success: #6B8E6B;
+  --lh-accent-warning: #B8976B;
+  --lh-accent-danger: #B23A3A;
+  --lh-accent-info: #2B4C7C;
+  --lh-border-subtle: #E8E0CF;
+  --lh-border-default: #DDD4C1;
+  --lh-border-strong: #8A847A;
+  --lh-border-focus: #C45C48;
+  --lh-glass-tint: rgba(250, 246, 237, 0.55);
+  --lh-glass-stroke: rgba(255, 253, 248, 0.65);
+  --lh-seal: #C45C48;
+  --lh-seal-ink: #FBF1E8;
+  --lh-pattern-willow: rgba(107, 142, 107, 0.55);
+  --lh-pattern-ripple: rgba(196, 92, 72, 0.12);
+  --lh-text-display: 56rpx;
+  --lh-leading-display: 1.3;
+  --lh-weight-display: 700;
+  --lh-text-title1: 44rpx;
+  --lh-leading-title1: 1.35;
+  --lh-weight-title1: 600;
+  --lh-text-title2: 36rpx;
+  --lh-leading-title2: 1.4;
+  --lh-weight-title2: 600;
+  --lh-text-headline: 34rpx;
+  --lh-leading-headline: 1.45;
+  --lh-weight-headline: 600;
+  --lh-text-body: 34rpx;
+  --lh-leading-body: 1.6;
+  --lh-weight-body: 400;
+  --lh-text-callout: 30rpx;
+  --lh-leading-callout: 1.55;
+  --lh-weight-callout: 400;
+  --lh-text-caption: 26rpx;
+  --lh-leading-caption: 1.5;
+  --lh-weight-caption: 400;
+  --lh-text-minimum: 22rpx;
+  --lh-leading-minimum: 1.4;
+  --lh-weight-minimum: 400;
+  --lh-space-reader-horizontal: 48rpx;
+  --lh-space-none: 0rpx;
+  --lh-space-micro: 4rpx;
+  --lh-space-xs: 8rpx;
+  --lh-space-sm: 16rpx;
+  --lh-space-md: 24rpx;
+  --lh-space-lg: 32rpx;
+  --lh-space-xl: 48rpx;
+  --lh-space-xxl: 64rpx;
+  --lh-space-xxxl: 96rpx;
+  --lh-space-edge: 40rpx;
+  --lh-radius-none: 0rpx;
+  --lh-radius-sm: 12rpx;
+  --lh-radius-md: 20rpx;
+  --lh-radius-xl: 28rpx;
+  --lh-radius-xxl: 40rpx;
+  --lh-radius-pill: 999rpx;
+  --lh-radius-seal: 8rpx;
+  --lh-font-serif: Georgia, Palatino Linotype, Palatino, Times New Roman, Noto Serif SC, Source Han Serif SC, Songti SC, STSong, SimSun, FangSong, serif;
+  --lh-font-sans: -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans SC, PingFang SC, HarmonyOS Sans SC, Microsoft YaHei, Hiragino Sans GB, sans-serif;
+  --lh-font-mono: SF Mono, Cascadia Mono, Consolas, JetBrains Mono, LXGW WenKai Mono, monospace;
+  --lh-duration-reduced: 10ms;
+  --lh-duration-fast: 250ms;
+  --lh-duration-base: 300ms;
+  --lh-duration-slow: 400ms;
+  --lh-duration-xslow: 800ms;
+  --lh-reader-paper-bg: #FAF6ED;
+  --lh-reader-paper-ink: #2C2A26;
+  --lh-reader-bamboo-bg: #E8EDE4;
+  --lh-reader-bamboo-ink: #26332A;
+  --lh-reader-mist-bg: #EDEBE5;
+  --lh-reader-mist-ink: #2C2A26;
+  --lh-reader-night-bg: #1E1A16;
+  --lh-reader-night-ink: #C9C2B4;
+  --lh-elevation-sm: 0 1 2 rgba(44,42,38,0.04);
+  --lh-elevation-md: 0 4 12 rgba(44,42,38,0.08);
+  --lh-elevation-lg: 0 12 32 rgba(44,42,38,0.12);
+  --lh-ease-standard: cubic-bezier(0.4,0,0.2,1);
+  --lh-ease-emphasis: cubic-bezier(0.16,1,0.3,1);
+  /* 页面级兜底：根容器类未生效时仍保证明暗正确 */
+  background-color: --lh-bg-page;
+  color: --lh-ink-primary;
+}
+
+/* 根容器：承接主题与密度类名，变量自动向全部后代继承 */
+.lh-root {
+  min-height: 100vh;
+  background-color: --lh-bg-page;
+  color: --lh-ink-primary;
+  font-family: --lh-font-serif;
+}
+
+/* ==================== 明暗 ==================== */
+/* 显式浅色：优先级高于系统的 prefers-color-scheme */
+.lh-light {
+  --lh-bg-page: #FAF6ED;
+  --lh-bg-surface: #FFFDF8;
+  --lh-bg-elevated: #F3EBDC;
+  --lh-bg-overlay: rgba(250, 246, 237, 0.72);
+  --lh-bg-skeleton: #EFE7D8;
+  --lh-ink-primary: #2C2A26;
+  --lh-ink-secondary: #5C5852;
+  --lh-ink-tertiary: #8A847A;
+  --lh-ink-inverse: #FAF6ED;
+  --lh-ink-disabled: rgba(44, 42, 38, 0.38);
+  --lh-accent-primary: #C45C48;
+  --lh-accent-primary-soft: rgba(196, 92, 72, 0.12);
+  --lh-accent-on-primary: #FAF6ED;
+  --lh-accent-success: #6B8E6B;
+  --lh-accent-warning: #B8976B;
+  --lh-accent-danger: #B23A3A;
+  --lh-accent-info: #2B4C7C;
+  --lh-border-subtle: #E8E0CF;
+  --lh-border-default: #DDD4C1;
+  --lh-border-strong: #8A847A;
+  --lh-border-focus: #C45C48;
+  --lh-glass-tint: rgba(250, 246, 237, 0.55);
+  --lh-glass-stroke: rgba(255, 253, 248, 0.65);
+  --lh-seal: #C45C48;
+  --lh-seal-ink: #FBF1E8;
+  --lh-pattern-willow: rgba(107, 142, 107, 0.55);
+  --lh-pattern-ripple: rgba(196, 92, 72, 0.12);
+}
+
+/* 显式深色 · 夜墨 */
+.lh-dark {
+  --lh-bg-page: #1E1A16;
+  --lh-bg-surface: #2A2520;
+  --lh-bg-elevated: #332D26;
+  --lh-bg-overlay: rgba(30, 26, 22, 0.72);
+  --lh-bg-skeleton: #2F2A24;
+  --lh-ink-primary: #EFE9DC;
+  --lh-ink-secondary: #B5AC9C;
+  --lh-ink-tertiary: #8A847A;
+  --lh-ink-inverse: #1E1A16;
+  --lh-ink-disabled: rgba(239, 233, 220, 0.38);
+  --lh-accent-primary: #D97A64;
+  --lh-accent-primary-soft: rgba(217, 122, 100, 0.16);
+  --lh-accent-on-primary: #1E1A16;
+  --lh-accent-success: #8FB08C;
+  --lh-accent-warning: #D4B484;
+  --lh-accent-danger: #D9634F;
+  --lh-accent-info: #7E9CC4;
+  --lh-border-subtle: #3A342C;
+  --lh-border-default: #443D34;
+  --lh-border-strong: #6B6155;
+  --lh-border-focus: #D97A64;
+  --lh-glass-tint: rgba(30, 26, 22, 0.55);
+  --lh-glass-stroke: rgba(250, 246, 237, 0.1);
+  --lh-seal: #D97A64;
+  --lh-seal-ink: #2A1510;
+  --lh-pattern-willow: rgba(143, 176, 140, 0.45);
+  --lh-pattern-ripple: rgba(217, 122, 100, 0.14);
+  --lh-elevation-sm: 0 1 2 rgba(0,0,0,0.30);
+  --lh-elevation-md: 0 4 12 rgba(0,0,0,0.40);
+  --lh-elevation-lg: 0 12 32 rgba(0,0,0,0.50);
+}
+
+/* 跟随系统外观（未显式指定类名时生效） */
+@media (prefers-color-scheme: dark) {
+  page {
+    --lh-bg-page: #1E1A16;
+    --lh-bg-surface: #2A2520;
+    --lh-bg-elevated: #332D26;
+    --lh-bg-overlay: rgba(30, 26, 22, 0.72);
+    --lh-bg-skeleton: #2F2A24;
+    --lh-ink-primary: #EFE9DC;
+    --lh-ink-secondary: #B5AC9C;
+    --lh-ink-tertiary: #8A847A;
+    --lh-ink-inverse: #1E1A16;
+    --lh-ink-disabled: rgba(239, 233, 220, 0.38);
+    --lh-accent-primary: #D97A64;
+    --lh-accent-primary-soft: rgba(217, 122, 100, 0.16);
+    --lh-accent-on-primary: #1E1A16;
+    --lh-accent-success: #8FB08C;
+    --lh-accent-warning: #D4B484;
+    --lh-accent-danger: #D9634F;
+    --lh-accent-info: #7E9CC4;
+    --lh-border-subtle: #3A342C;
+    --lh-border-default: #443D34;
+    --lh-border-strong: #6B6155;
+    --lh-border-focus: #D97A64;
+    --lh-glass-tint: rgba(30, 26, 22, 0.55);
+    --lh-glass-stroke: rgba(250, 246, 237, 0.1);
+    --lh-seal: #D97A64;
+    --lh-seal-ink: #2A1510;
+    --lh-pattern-willow: rgba(143, 176, 140, 0.45);
+    --lh-pattern-ripple: rgba(217, 122, 100, 0.14);
+    --lh-elevation-sm: 0 1 2 rgba(0,0,0,0.30);
+    --lh-elevation-md: 0 4 12 rgba(0,0,0,0.40);
+    --lh-elevation-lg: 0 12 32 rgba(0,0,0,0.50);
+  }
+}
+
+/* ==================== 密度 ==================== */
+/* 大字档 ×1.25 */
+.lh-density-large {
+  --lh-text-display: 70rpx;
+  --lh-leading-display: 1.3;
+  --lh-weight-display: 700;
+  --lh-text-title1: 55rpx;
+  --lh-leading-title1: 1.35;
+  --lh-weight-title1: 600;
+  --lh-text-title2: 45rpx;
+  --lh-leading-title2: 1.4;
+  --lh-weight-title2: 600;
+  --lh-text-headline: 42.5rpx;
+  --lh-leading-headline: 1.45;
+  --lh-weight-headline: 600;
+  --lh-text-body: 42.5rpx;
+  --lh-leading-body: 1.6;
+  --lh-weight-body: 400;
+  --lh-text-callout: 37.5rpx;
+  --lh-leading-callout: 1.55;
+  --lh-weight-callout: 400;
+  --lh-text-caption: 32.5rpx;
+  --lh-leading-caption: 1.5;
+  --lh-weight-caption: 400;
+  --lh-text-minimum: 27.5rpx;
+  --lh-leading-minimum: 1.4;
+  --lh-weight-minimum: 400;
+  --lh-space-reader-horizontal: 60rpx;
+  --lh-space-none: 0rpx;
+  --lh-space-micro: 5rpx;
+  --lh-space-xs: 10rpx;
+  --lh-space-sm: 20rpx;
+  --lh-space-md: 30rpx;
+  --lh-space-lg: 40rpx;
+  --lh-space-xl: 60rpx;
+  --lh-space-xxl: 80rpx;
+  --lh-space-xxxl: 120rpx;
+  --lh-space-edge: 50rpx;
+  --lh-radius-none: 0rpx;
+  --lh-radius-sm: 15rpx;
+  --lh-radius-md: 25rpx;
+  --lh-radius-xl: 35rpx;
+  --lh-radius-xxl: 50rpx;
+  --lh-radius-pill: 999rpx;
+  --lh-radius-seal: 10rpx;
+}
+
+/* 适老档 ×1.5：叠加高对比覆盖（WCAG AAA） */
+.lh-density-elderly {
+  --lh-text-display: 84rpx;
+  --lh-leading-display: 1.3;
+  --lh-weight-display: 700;
+  --lh-text-title1: 66rpx;
+  --lh-leading-title1: 1.35;
+  --lh-weight-title1: 600;
+  --lh-text-title2: 54rpx;
+  --lh-leading-title2: 1.4;
+  --lh-weight-title2: 600;
+  --lh-text-headline: 51rpx;
+  --lh-leading-headline: 1.45;
+  --lh-weight-headline: 600;
+  --lh-text-body: 51rpx;
+  --lh-leading-body: 1.6;
+  --lh-weight-body: 400;
+  --lh-text-callout: 45rpx;
+  --lh-leading-callout: 1.55;
+  --lh-weight-callout: 400;
+  --lh-text-caption: 39rpx;
+  --lh-leading-caption: 1.5;
+  --lh-weight-caption: 400;
+  --lh-text-minimum: 33rpx;
+  --lh-leading-minimum: 1.4;
+  --lh-weight-minimum: 400;
+  --lh-space-reader-horizontal: 72rpx;
+  --lh-space-none: 0rpx;
+  --lh-space-micro: 6rpx;
+  --lh-space-xs: 12rpx;
+  --lh-space-sm: 24rpx;
+  --lh-space-md: 36rpx;
+  --lh-space-lg: 48rpx;
+  --lh-space-xl: 72rpx;
+  --lh-space-xxl: 96rpx;
+  --lh-space-xxxl: 144rpx;
+  --lh-space-edge: 60rpx;
+  --lh-radius-none: 0rpx;
+  --lh-radius-sm: 18rpx;
+  --lh-radius-md: 30rpx;
+  --lh-radius-xl: 42rpx;
+  --lh-radius-xxl: 60rpx;
+  --lh-radius-pill: 999rpx;
+  --lh-radius-seal: 12rpx;
+  --lh-ink-secondary: #3A372F;
+  --lh-ink-tertiary: #4A463E;
+  --lh-border-subtle: #C9BFA8;
+  --lh-border-default: #8A847A;
+}
+
+.lh-dark.lh-density-elderly {
+  --lh-ink-secondary: #DCD2BF;
+  --lh-ink-tertiary: #C4BAA6;
+  --lh-border-subtle: #5A5347;
+  --lh-border-default: #8A8172;
+}
+
+/* ==================== 适老档触控目标下限 ==================== */
+/* 56px = 112rpx：交互组件最小触控区 */
+.lh-density-elderly .lh-touchable {
+  min-width: 112rpx;
+  min-height: 112rpx;
+}

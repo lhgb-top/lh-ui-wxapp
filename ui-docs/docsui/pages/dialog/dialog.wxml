@@ -1,0 +1,108 @@
+<!--
+  lh-ui · demo：Dialog 对话框
+  居中 / 底部面板 / 无标题 / 关闭语义回显
+  示例区文案走 data.dl（docs/dialog-doc.ts 的 demo 映射，随语言切换）
+-->
+<view class="{{lhClass}} {{lhLangClass}} {{lhThemeClass}} lh-page">
+  <view class="lh-page__inner demo-page__inner">
+    <!-- 组件页头：中文名 + 拉丁名 + 分组胶囊（先回答「这是哪个组件、属于哪一类」，再进示例） -->
+    <view class="demo-head">
+      <view class="demo-head__main">
+        <text class="demo-head__name">{{t.name}}</text>
+        <text class="demo-head__en" aria-hidden="true">Dialog</text>
+      </view>
+      <view class="demo-head__badge" aria-hidden="true">{{t.groupLabel}}</view>
+    </view>
+
+    <!-- 页面内目录：跳到示例 / 文档 / Props / Events / Slots（吸附与高亮由 docs/anchors.ts 维护） -->
+    <include src="../../partials/toc.wxml" />
+
+    <view class="demo-body">
+    <view class="demo-body__demo">
+    <view id="sec-demo" class="demo-section">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.demo}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DEMO</text>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.centerDialog}}</text>
+        </view>
+        <lh-button text="{{dl.open}}" type="primary" bind:tap="open"></lh-button>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.bottomPanel}}</text>
+        </view>
+        <lh-button text="{{dl.openBottom}}" bind:tap="openBottom"></lh-button>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.noTitle}}</text>
+        </view>
+        <lh-button text="{{dl.openNoTitle}}" bind:tap="openNoTitle"></lh-button>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.closeReason}}</text>
+        </view>
+        <view class="demo-echo">{{dl.lastClosePre}}{{dl[lastCloseKey]}}</view>
+      </view>
+    </view>
+    </view>
+
+    <view id="sec-doc" class="demo-body__doc demo-doc">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.doc}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DOCS</text>
+      </view>
+      <block wx:for="{{docBlocks}}" wx:key="idx">
+        <rich-text wx:if="{{item.kind === 'md'}}" class="lh-md" nodes="{{item.value}}"></rich-text>
+        <!-- 代码卡：右上角复制（aria-label 走 common.copyCode，随语言切换） -->
+        <view wx:else class="demo-code-wrap">
+          <view
+            class="demo-code__copy lh-touchable"
+            aria-role="button"
+            aria-label="{{t.copyCode}}"
+            data-code="{{item.value}}"
+            catchtap="onCopyCode"
+          >
+            <lh-icon name="copy" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+          </view>
+          <scroll-view scroll-x class="demo-code">
+            <text class="demo-code__text">{{item.value}}</text>
+          </scroll-view>
+        </view>
+      </block>
+      <include src="../../partials/api-doc.wxml" />
+    </view>
+    </view>
+
+    <!-- 居中弹窗 -->
+    <lh-dialog visible="{{visible}}" title="{{dl.dialogTitle}}" bind:close="onClose">
+      <text class="demo-dialog-text">{{dl.dialogContent}}</text>
+      <view slot="footer" class="demo-dialog-footer">
+        <lh-button text="{{dl.cancel}}" size="md" bind:tap="onCancel"></lh-button>
+        <lh-button text="{{dl.confirm}}" type="primary" size="md" bind:tap="onConfirm"></lh-button>
+      </view>
+    </lh-dialog>
+
+    <!-- 底部面板 -->
+    <lh-dialog visible="{{bottomVisible}}" title="{{dl.bottomTitle}}" position="bottom" bind:close="onBottomClose">
+      <view class="demo-dialog-actions">
+        <text class="demo-dialog-action">{{dl.actionFav}}</text>
+        <text class="demo-dialog-action">{{dl.actionShare}}</text>
+        <text class="demo-dialog-action">{{dl.actionReport}}</text>
+      </view>
+    </lh-dialog>
+
+    <!-- 无标题 -->
+    <lh-dialog visible="{{noTitleVisible}}" bind:close="onNoTitleClose">
+      <text class="demo-dialog-text">{{dl.noTitleContent}}</text>
+    </lh-dialog>
+  </view>
+</view>

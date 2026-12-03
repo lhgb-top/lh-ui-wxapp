@@ -1,0 +1,88 @@
+/**
+ * ui-docs 核心模块 · 词典（한국어）
+ *
+ * 模块自包含 i18n：uiDemo 段（文档库框架文案）+ common 段（通用文案子集）。
+ * 初版由宿主 i18n/ko-KR.ts 的 uiDemo / common 段剥离而来
+ *（ui-docs/scripts/bootstrap-core-i18n.cjs）；此后本文件是模块真源。
+ */
+
+export default {
+  uiDemo: {
+    title: 'UI 컴포넌트',
+    subtitle: '자체 관리 네이티브 컴포넌트 · 데모와 문서',
+    intro: '라이브러리 소개',
+    introDesc: '자체 유지보수하는 네이티브 UI 라이브러리, 총 {count}개 컴포넌트(기본 / 폼 / 피드백 3그룹). 순수 UI, 백엔드 의존성 없이 다른 미니프로그램 프로젝트에 통째로 임베드 가능합니다.',
+    quickStart: '빠른 시작',
+    quickStartSteps: [
+      '페이지 json에 컴포넌트 선언: 사용할 컴포넌트를 .json의 usingComponents에 등록합니다',
+      '별도 스타일 불필요: 글로벌 토큰은 app.wxss에서 주입되며, 테마는 루트 컨테이너를 따라 자동 전환됩니다',
+      '템플릿에서 컴포넌트 태그를 그대로 사용. 이벤트는 triggerEvent로 전달됩니다',
+      '라이트/다크 테마, 시니어 밀도, 9개 언어가 자동으로 연동되어 컴포넌트 설정이 필요 없습니다',
+    ],
+    hostIntegration: '호스트 통합',
+    hostIntegrationSteps: [
+      '이 라이브러리는 순수 UI 모듈(lh-ui/manifest.json 계약 제약)로 백엔드 의존성이 없어 다른 미니프로그램 프로젝트에 통째로 복사할 수 있습니다',
+      '호스트 프로젝트가 manifest.json의 appStyles에 따라 글로벌 토큰을 도입한 뒤 openLhDocs()를 호출하면 문서 라이브러리가 열립니다',
+    ],
+    groupBasic: '기본',
+    groupForm: '폼',
+    groupFeedback: '피드백',
+    demoSection: '데모',
+    docSection: '문서',
+    compButton: '버튼 Button',
+    compIcon: '아이콘 Icon',
+    compTag: '태그 Tag',
+    compCard: '카드 Card',
+    compInput: '입력창 Input',
+    compCheckbox: '체크박스 Checkbox',
+    compEmpty: '빈 상태 Empty',
+    compSkeleton: '스켈레톤 Skeleton',
+    compDialog: '다이얼로그 Dialog',
+    compRadio: '라디오 Radio',
+    compSwitch: '스위치 Switch',
+    compBadge: '배지 Badge',
+    compDivider: '구분선 Divider',
+    compAvatar: '아바타 Avatar',
+    compImage: '이미지 Image',
+    compSpace: '간격 Space',
+    /** 그룹 헤더 개수: {count}개 컴포넌트 */
+    compChip: '칩 Chip',
+    compCell: '셀 Cell',
+    compProgress: '진행 표시줄 Progress',
+    compSegment: '세그먼트 Segment',
+    compAlert: '경고 Alert',
+    compSlider: '슬라이더 Slider',
+    compStatistic: '통계 Statistic',
+    compCount: '{count}개',
+    prevComp: '이전 컴포넌트',
+    nextComp: '다음 컴포넌트',
+    expandHint: '펼치기',
+    collapseHint: '접기',
+  },
+  common: {
+    confirm: '확인',
+    cancel: '취소',
+    loading: '로딩 중',
+    loadMore: '더 불러오기',
+    noMore: '더 이상 없습니다',
+    retry: '재시도',
+    empty: '콘텐츠가 없습니다',
+    networkError: '네트워크가 불안정합니다',
+    save: '저장',
+    saved: '저장됨',
+    copy: '복사',
+    copyCode: '코드 복사',
+    copyDone: '복사됨',
+    back: '뒤로',
+    delete: '삭제',
+    externalLinkTitle: '브라우저에서 열기',
+    externalLinkHint: '미니 프로그램은 외부 페이지를 직접 열 수 없습니다. 링크가 복사되었습니다. 브라우저 주소창에 붙여넣어 여세요:',
+    close: '닫기',
+    clear: '지우기',
+    justNow: '방금 전',
+    minAgo: '{n}분 전',
+    hourAgo: '{n}시간 전',
+    dayAgo: '{n}일 전',
+    countWan: '{n}만',
+  },
+} as const

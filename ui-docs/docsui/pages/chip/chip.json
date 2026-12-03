@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Chip",
+  "usingComponents": {
+    "lh-chip": "/lh-ui/components/lh-chip/lh-chip"
+  }
+}

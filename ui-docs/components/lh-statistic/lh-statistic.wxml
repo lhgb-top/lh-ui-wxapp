@@ -1,0 +1,11 @@
+<!--
+  lh-statistic 模板：标题（上）+ 数值行（前缀 + 格式化值 + 后缀）
+-->
+<view class="lh-statistic" aria-role="group" aria-label="{{title}}">
+  <view wx:if="{{title}}" class="lh-statistic__title">{{title}}</view>
+  <view class="lh-statistic__value-row">
+    <text wx:if="{{prefix}}" class="lh-statistic__prefix">{{prefix}}</text>
+    <text class="lh-statistic__value">{{displayValue}}</text>
+    <text wx:if="{{suffix}}" class="lh-statistic__suffix">{{suffix}}</text>
+  </view>
+</view>

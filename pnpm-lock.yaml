@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@lh-ui/share':
-        specifier: ^0.4.0
-        version: 0.4.1
+        specifier: ^0.6.0
+        version: 0.6.0
     devDependencies:
       '@changesets/cli':
         specifier: ^3.0.3
@@ -30,6 +30,9 @@ importers:
       globals:
         specifier: ^17.12.0
         version: 17.14.0
+      miniprogram-api-typings:
+        specifier: ^5.3.1
+        version: 5.3.1
       postcss:
         specifier: ^8.5.6
         version: 8.5.32
@@ -476,8 +479,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@lh-ui/share@0.4.1':
-    resolution: {integrity: sha512-DdzWPuSqBe0w3t85BjzF7nXo6SkWqDXJJk21I3eVoe8Qym6OleVI8028Kb50sXg0SxgAgUMvSmDbEPLa6nWmSA==}
+  '@lh-ui/share@0.6.0':
+    resolution: {integrity: sha512-838HR5cM2fUh1zJTXIbeotvpfCxTXRygm8Gpf1wkXQyDyDlnQA4W8WDc/zA+BzyYkNY9c4AXCMvsBeBvZEG0ng==}
     engines: {node: '>=20'}
 
   '@manypkg/find-root@3.1.0':
@@ -2031,6 +2034,9 @@ packages:
     resolution: {integrity: sha512-3FnjYuehv9k6ovOEbyOswadCDPX1piCfhV8ncmYtHOjuPwylVWsghTLo7rabjC3Rx5xD4HDx8Wm1xnMF7S5qFQ==}
     engines: {node: '>=8'}
 
+  miniprogram-api-typings@5.3.1:
+    resolution: {integrity: sha512-2CirO+C1z5RmKXDqTUSNbuyouHf5d0/KJTt+Qqi1EsiQYs8jlYhq7yWjp6EdTcJpvZzjuefZQCcDixYbrgIqow==}
+
   minisearch@7.2.0:
     resolution: {integrity: sha512-dqT2XBYUOZOiC5t2HRnwADjhNS2cecp9u+TJRiJ1Qp/f5qjkeT5APcGPjHw+bz89Ms8Jp+cG4AlE+QZ/QnDglg==}
 
@@ -3266,7 +3272,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lh-ui/share@0.4.1': {}
+  '@lh-ui/share@0.6.0': {}
 
   '@manypkg/find-root@3.1.0':
     dependencies:
@@ -4929,6 +4935,8 @@ snapshots:
       yallist: 4.0.0
 
   minipass@5.0.0: {}
+
+  miniprogram-api-typings@5.3.1: {}
 
   minisearch@7.2.0: {}
 

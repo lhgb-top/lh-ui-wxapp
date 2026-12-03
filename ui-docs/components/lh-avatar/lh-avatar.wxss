@@ -1,0 +1,69 @@
+/**
+ * 风默文学 · 头像
+ * 尺寸：sm 64 / md 96（默认）/ lg 128 / xl 160rpx；适老档统一放大一档
+ */
+
+.lh-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--lh-bg-elevated);
+}
+
+.lh-avatar--circle {
+  border-radius: 50%;
+}
+
+.lh-avatar--square {
+  border-radius: var(--lh-radius-md);
+}
+
+/* 尺寸 */
+.lh-avatar--sm {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.lh-avatar--md {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.lh-avatar--lg {
+  width: 128rpx;
+  height: 128rpx;
+}
+
+.lh-avatar--xl {
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.lh-avatar__img {
+  width: 100%;
+  height: 100%;
+}
+
+.lh-avatar__text {
+  color: var(--lh-ink-secondary);
+  font-size: var(--lh-text-headline);
+  font-weight: var(--lh-weight-title1);
+}
+
+/* 适老档：放大一档（上限 xl 再加 32rpx） */
+.lh-density-elderly .lh-avatar--sm {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.lh-density-elderly .lh-avatar--md {
+  width: 128rpx;
+  height: 128rpx;
+}
+
+.lh-density-elderly .lh-avatar--lg,
+.lh-density-elderly .lh-avatar--xl {
+  width: 192rpx;
+  height: 192rpx;
+}

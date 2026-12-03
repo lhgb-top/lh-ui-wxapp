@@ -1,0 +1,9 @@
+/**
+ * lh-ui · demo：Divider 分割线
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-card-text {
+  color: var(--lh-ink-secondary);
+}

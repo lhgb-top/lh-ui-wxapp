@@ -1,0 +1,31 @@
+/**
+ * lh-ui · demo：Icon 图标
+ */
+@import '../../ui-demo.wxss';
+
+
+/* gap 兜底：网格间距改由单元自身外边距产生；icon 与标签间距用上外边距 */
+.demo-icon-grid .demo-icon-cell {
+  margin-right: var(--lh-space-lg);
+  margin-bottom: var(--lh-space-lg);
+}
+
+.demo-icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 96rpx;
+}
+
+/* onPrimary 演示：朱砂实底衬托反白图标 */
+.demo-icon-cell--primary {
+  padding: var(--lh-space-xs);
+  border-radius: var(--lh-radius-sm);
+  background: var(--lh-accent-primary);
+}
+
+.demo-icon-label {
+  margin-top: var(--lh-space-xs);
+  color: var(--lh-ink-tertiary);
+  font-size: var(--lh-text-caption);
+}

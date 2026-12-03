@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Alert",
+  "usingComponents": {
+    "lh-alert": "/lh-ui/components/lh-alert/lh-alert"
+  }
+}

@@ -1,0 +1,26 @@
+/**
+ * lh-ui · demo：Card 卡片
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-card-text {
+  display: block;
+  color: var(--lh-ink-primary);
+  line-height: var(--lh-leading-body);
+}
+
+.demo-card-flush {
+  padding: var(--lh-space-md);
+  display: flex;
+  flex-direction: column;
+}
+
+/* gap 兜底：旧基础库忽略 flex gap，改用文本项上外边距 */
+.demo-card-flush .demo-card-text {
+  margin-top: var(--lh-space-sm);
+}
+
+.demo-card-echo {
+  margin-top: var(--lh-space-sm);
+}

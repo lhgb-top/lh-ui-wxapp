@@ -1,0 +1,40 @@
+.lh-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lh-space-xxxl) var(--lh-space-edge);
+  gap: var(--lh-space-md);
+}
+
+/* 空态印章：朱砂方印里一个「空」字，国风化的空态表达 */
+.lh-empty__seal {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--lh-radius-md);
+  background-color: var(--lh-accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lh-empty__seal-char {
+  font-size: var(--lh-text-title1);
+  font-weight: var(--lh-weight-display);
+  color: var(--lh-accent-on-primary);
+}
+
+.lh-empty__text {
+  font-size: var(--lh-text-body);
+  color: var(--lh-ink-secondary);
+}
+
+.lh-empty__desc {
+  font-size: var(--lh-text-caption);
+  color: var(--lh-ink-tertiary);
+  text-align: center;
+}
+
+.lh-empty__action {
+  margin-top: var(--lh-space-sm);
+}

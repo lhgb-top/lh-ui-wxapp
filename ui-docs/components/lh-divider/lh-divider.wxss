@@ -1,0 +1,67 @@
+/**
+ * 风默文学 · 分割线
+ * 水平：上下间距 24rpx、弱边框；带文案时以文案为界两侧出线
+ * 垂直：高度 100%（父容器 flex 行内使用），宽度 2rpx
+ */
+
+.lh-divider--horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: var(--lh-space-lg) 0;
+  border-top: 2rpx solid var(--lh-border-subtle);
+}
+
+.lh-divider--horizontal.lh-divider--dashed {
+  border-top-style: dashed;
+}
+
+.lh-divider--vertical {
+  display: inline-block;
+  width: 2rpx;
+  height: 100%;
+  min-height: 32rpx;
+  margin: 0 var(--lh-space-sm);
+  border-left: 2rpx solid var(--lh-border-subtle);
+  vertical-align: middle;
+}
+
+.lh-divider--vertical.lh-divider--dashed {
+  border-left-style: dashed;
+}
+
+/* 带文案：线以 label 为界断开（两侧 flex 出线） */
+.lh-divider--with-text::before,
+.lh-divider--with-text::after {
+  content: '';
+  display: block;
+  flex: 1 1 auto;
+  border-top: 2rpx solid var(--lh-border-subtle);
+}
+
+.lh-divider--with-text-dashed::before,
+.lh-divider--with-text-dashed::after {
+  border-top-style: dashed;
+}
+
+.lh-divider--with-text-left::before {
+  flex: 0 0 var(--lh-space-md);
+}
+
+.lh-divider--with-text-right::after {
+  flex: 0 0 var(--lh-space-md);
+}
+
+.lh-divider__label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 var(--lh-space-sm);
+  color: var(--lh-ink-tertiary);
+  font-size: var(--lh-text-caption);
+  white-space: nowrap;
+}
+
+.lh-divider__label-text {
+  color: var(--lh-ink-tertiary);
+}

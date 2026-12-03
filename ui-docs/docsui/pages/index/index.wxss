@@ -1,0 +1,182 @@
+/**
+ * lh-ui · 演示分包首页样式
+ * 墨韵科技：分组印章脉冲 + 头部抬升 + 条目分层
+ * 与详情页同口径：flex gap 一律改 margin 兜底（旧基础库忽略 gap 会挤在一起，
+ * 新基础库里 gap + margin 又会叠成双份间距）。
+ */
+@import '../../ui-demo.wxss';
+
+.demo-home__head {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--lh-space-xl);
+}
+
+.demo-home__title {
+  color: var(--lh-ink-primary);
+}
+
+.demo-home__subtitle {
+  margin-top: var(--lh-space-xs);
+  color: var(--lh-ink-tertiary);
+}
+
+/* 库说明区（简介 / 快速上手 / 宿主集成）：与 pages/docs 缓冲页同源，
+   步骤/段落样式口径对齐 .lh-docs__*（令牌 + 序号井密度档缩放） */
+.demo-home__intro {
+  margin-bottom: var(--lh-space-xl);
+}
+
+.demo-home__section {
+  margin-bottom: var(--lh-space-lg);
+}
+
+.demo-home__section-title {
+  display: block;
+  color: var(--lh-ink-primary);
+  margin-bottom: var(--lh-space-md);
+}
+
+.demo-home__intro-desc {
+  display: block;
+  color: var(--lh-ink-secondary);
+  line-height: var(--lh-leading-body);
+}
+
+.demo-home__steps,
+.demo-home__hosts {
+  display: flex;
+  flex-direction: column;
+}
+
+/* gap 兜底：步骤 / 段落条目之间用上外边距 */
+.demo-home__step + .demo-home__step,
+.demo-home__host-text + .demo-home__host-text {
+  margin-top: var(--lh-space-sm);
+}
+
+.demo-home__step {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: var(--lh-space-md) var(--lh-space-lg);
+  background-color: var(--lh-bg-surface);
+  border-radius: var(--lh-radius-md);
+  border: 2rpx solid var(--lh-border-subtle);
+}
+
+.demo-home__step-index {
+  flex-shrink: 0;
+  margin-right: var(--lh-space-md);
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: var(--lh-radius-pill);
+  background-color: var(--lh-bg-elevated);
+  color: var(--lh-ink-secondary);
+  text-align: center;
+  line-height: 40rpx;
+}
+
+/* 步骤序号井是固定 rpx 圆形容器：大字 / 适老档随字号放大（同 .lh-docs__step-index 口径） */
+.lh-density-large .demo-home__step-index {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+}
+.lh-density-elderly .demo-home__step-index {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+}
+
+.demo-home__step-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--lh-ink-primary);
+}
+
+.demo-home__host-text {
+  color: var(--lh-ink-secondary);
+  line-height: var(--lh-leading-body);
+}
+
+.demo-home__group {
+  margin-bottom: var(--lh-space-lg);
+}
+
+/* 分组目录头（手风琴可点行）：印章 + 抬升 */
+.demo-home__group-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--lh-space-md) var(--lh-space-lg);
+  border-radius: var(--lh-radius-md);
+  background: linear-gradient(135deg, var(--lh-bg-elevated), var(--lh-bg-surface));
+  border: 2rpx solid var(--lh-border-subtle);
+  box-shadow: var(--lh-elevation-sm);
+}
+
+/* 分组印章：朱砂方印 + 脉冲循环；右外边距替代 gap */
+.demo-home__group-seal {
+  width: 56rpx;
+  height: 56rpx;
+  margin-right: var(--lh-space-md);
+  border-radius: var(--lh-radius-seal);
+  background-color: var(--lh-accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: lh-seal-pulse 1.6s ease-in-out infinite;
+}
+
+.demo-home__group-seal-char {
+  font-size: var(--lh-text-caption);
+  font-weight: var(--lh-weight-display);
+  color: var(--lh-accent-on-primary);
+}
+
+.demo-home__group-head-text {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--lh-space-md);
+  color: var(--lh-ink-primary);
+}
+
+.demo-home__chevron {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* 展开态：箭头顺时针转 90° */
+.demo-home__chevron--open {
+  transform: rotate(90deg);
+}
+
+.demo-home__list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--lh-space-sm);
+  border-radius: var(--lh-radius-md);
+  background: var(--lh-bg-surface);
+  border: 2rpx solid var(--lh-border-subtle);
+  overflow: hidden;
+}
+
+.demo-home__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--lh-space-md) var(--lh-space-lg);
+}
+
+.demo-home__item + .demo-home__item {
+  border-top: 2rpx solid var(--lh-border-subtle);
+}
+
+.demo-home__item-label {
+  color: var(--lh-ink-primary);
+}

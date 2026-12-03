@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Space 间距容器",
+  "usingComponents": {
+    "lh-space": "/lh-ui/components/lh-space/lh-space",
+    "lh-icon": "/lh-ui/components/lh-icon/lh-icon"
+  }
+}

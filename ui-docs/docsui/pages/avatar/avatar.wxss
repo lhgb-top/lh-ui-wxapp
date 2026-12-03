@@ -1,0 +1,9 @@
+/**
+ * lh-ui · demo：Avatar 头像
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-avatar-row {
+  align-items: flex-end;
+}

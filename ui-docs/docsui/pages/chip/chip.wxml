@@ -1,0 +1,108 @@
+<!--
+  lh-ui · demo：Chip 筛选芯片
+  体裁筛选（受控） / 尺寸 / 状态
+-->
+<view class="{{lhClass}} {{lhLangClass}} {{lhThemeClass}} lh-page">
+  <view class="lh-page__inner demo-page__inner">
+    <!-- 组件页头：中文名 + 拉丁名 + 分组胶囊（先回答「这是哪个组件、属于哪一类」，再进示例） -->
+    <view class="demo-head">
+      <view class="demo-head__main">
+        <text class="demo-head__name">{{t.name}}</text>
+        <text class="demo-head__en" aria-hidden="true">Chip</text>
+      </view>
+      <view class="demo-head__badge" aria-hidden="true">{{t.groupLabel}}</view>
+    </view>
+
+    <!-- 页面内目录：跳到示例 / 文档 / Props / Events / Slots（吸附与高亮由 docs/anchors.ts 维护） -->
+    <include src="../../partials/toc.wxml" />
+
+    <view class="demo-body">
+    <view class="demo-body__demo">
+    <view id="sec-demo" class="demo-section">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.demo}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DEMO</text>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.genreFilter}}</text>
+        </view>
+        <view class="demo-row">
+          <lh-chip
+            text="{{dl.essay}}"
+            checked="{{chipChecked.essay}}"
+            data-key="essay"
+            bind:change="onChipChange"
+          ></lh-chip>
+          <lh-chip
+            text="{{dl.novel}}"
+            checked="{{chipChecked.novel}}"
+            data-key="novel"
+            bind:change="onChipChange"
+          ></lh-chip>
+          <lh-chip
+            text="{{dl.poetry}}"
+            checked="{{chipChecked.poetry}}"
+            data-key="poetry"
+            bind:change="onChipChange"
+          ></lh-chip>
+          <lh-chip
+            text="{{dl.prose}}"
+            checked="{{chipChecked.prose}}"
+            data-key="prose"
+            bind:change="onChipChange"
+          ></lh-chip>
+        </view>
+        <text class="demo-echo">{{dl.eventEchoPre}}{{chipEcho}}</text>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.size}}</text>
+        </view>
+        <view class="demo-row">
+          <lh-chip text="{{dl.sizeSm}}" size="sm"></lh-chip>
+          <lh-chip text="{{dl.sizeMd}}" size="md"></lh-chip>
+        </view>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.state}}</text>
+        </view>
+        <view class="demo-row">
+          <lh-chip text="{{dl.disabled}}" disabled="{{true}}"></lh-chip>
+        </view>
+      </view>
+    </view>
+    </view>
+
+    <view id="sec-doc" class="demo-body__doc demo-doc">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.doc}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DOCS</text>
+      </view>
+      <block wx:for="{{docBlocks}}" wx:key="idx">
+        <rich-text wx:if="{{item.kind === 'md'}}" class="lh-md" nodes="{{item.value}}"></rich-text>
+        <!-- 代码卡：右上角复制（aria-label 走 common.copyCode，随语言切换） -->
+        <view wx:else class="demo-code-wrap">
+          <view
+            class="demo-code__copy lh-touchable"
+            aria-role="button"
+            aria-label="{{t.copyCode}}"
+            data-code="{{item.value}}"
+            catchtap="onCopyCode"
+          >
+            <lh-icon name="copy" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+          </view>
+          <scroll-view scroll-x class="demo-code">
+            <text class="demo-code__text">{{item.value}}</text>
+          </scroll-view>
+        </view>
+      </block>
+      <include src="../../partials/api-doc.wxml" />
+    </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,37 @@
+/**
+ * lh-ui · demo：Dialog 对话框
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-dialog-text {
+  display: block;
+  color: var(--lh-ink-primary);
+  line-height: var(--lh-leading-body);
+}
+
+.demo-dialog-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+/* gap 兜底：相邻按钮 / 动作项改用外边距 */
+.demo-dialog-footer lh-button + lh-button {
+  margin-left: var(--lh-space-md);
+}
+
+.demo-dialog-actions {
+  display: flex;
+  flex-direction: column;
+  padding: var(--lh-space-sm) 0;
+}
+
+.demo-dialog-action {
+  color: var(--lh-ink-primary);
+  font-size: var(--lh-text-body);
+}
+
+.demo-dialog-action + .demo-dialog-action {
+  margin-top: var(--lh-space-md);
+}

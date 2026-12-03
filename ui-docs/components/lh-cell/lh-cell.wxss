@@ -1,0 +1,72 @@
+/**
+ * lh-ui · Cell 列表行
+ * 只允许 var(--lh-*) 令牌（经宿主 app.wxss 注入 styles/lh-tokens.wxss）
+ * 行高随密度令牌缩放；底部描边由宿主容器或本类的边界承担
+ */
+
+.lh-cell {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lh-space-md);
+  padding: var(--lh-space-md) var(--lh-space-lg);
+  min-height: 88rpx;
+}
+
+/* 图标槽：34px 圆底（设计稿 .row-ic 口径），accent = 朱砂 soft，subtle = 素色 */
+.lh-cell__icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--lh-radius-seal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lh-cell__icon--accent {
+  background-color: var(--lh-accent-primary-soft);
+}
+
+.lh-cell__icon--subtle {
+  background-color: var(--lh-bg-elevated);
+}
+
+.lh-cell__icon--none {
+  background-color: transparent;
+}
+
+.lh-cell__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lh-space-micro);
+}
+
+.lh-cell__title {
+  color: var(--lh-ink-primary);
+  /* 长标题单行截断 */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lh-cell__desc {
+  color: var(--lh-ink-tertiary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lh-cell__right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lh-space-sm);
+  flex-shrink: 0;
+}
+
+.lh-cell--disabled {
+  opacity: 0.45;
+}

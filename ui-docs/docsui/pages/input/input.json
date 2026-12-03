@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Input 输入框",
+  "usingComponents": {
+    "lh-input": "/lh-ui/components/lh-input/lh-input"
+  }
+}

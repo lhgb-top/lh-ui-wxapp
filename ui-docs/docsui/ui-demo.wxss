@@ -1,0 +1,921 @@
+/**
+ * lh-ui · docsui 公共样式
+ *
+ * 各组件示例页共用：页面容器 / 示例分区 / 示例行 / 演示面板 / 文档区 / 代码卡 /
+ * API 卡片 / 返回总览入口。只允许 var(--lh-*) 令牌，明暗与适老档经
+ * lh-root/lh-density-* 通道自动级联；lh-md.wxss 在此统一引入。
+ *
+ * 真机兼容口径（各详情页经 @import 一次性生效，勿把修复下沉到页面私有 wxss）：
+ *   ① 不用 @media 断点 / position:sticky：始终单列堆叠，规避折叠屏、大屏、分屏
+ *      误触发 px 断点后布局崩坏；
+ *   ② 不用 flex gap：统一 margin 兜底。旧基础库忽略 gap 会挤成一团，新库里
+ *      gap + margin 又会叠成双份间距，故直接删 gap。WXSS 不识别 `> *` 词法
+ *      （见 styles/lh-paper.wxss 注释），所以直接子级标签显式列举，不用通配符；
+ *   ③ 代码卡 scroll-x：容器 nowrap + 子元素 inline-block + 双方 box-sizing，
+ *      复制按钮的避让走 padding-right，不依赖 gap；
+ *   ④ 长文本统一 min-width:0 / overflow-wrap:anywhere / word-break:break-all；
+ *   ⑤ 大字 / 适老档收敛示例区：强制 wrap、面板内距降档、禁止示例区横向溢出；
+ *   ⑥ 折角装饰不裁控件：.demo-panel 去掉 overflow:hidden；
+ *   ⑦ 页面底部统一留 env(safe-area-inset-bottom) 安全区。
+ */
+
+@import '../styles/lh-md.wxss';
+
+/* ==================== 页面容器 / 底部安全区 ====================
+ * 详情页私有 wxss 不再各自声明 .demo-page__inner（其源序在 @import 之后会
+ * 覆盖本规则）。constant() 兼容旧 WebView，env() 覆盖新版本。 */
+
+.demo-page__inner,
+.demo-home__inner {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  /* 降级链：极老 WebView 不认 env() 时 calc() 整条会失效，先给纯令牌保底 */
+  padding-bottom: var(--lh-space-xxxl);
+  padding-bottom: calc(var(--lh-space-xxxl) + constant(safe-area-inset-bottom));
+  padding-bottom: calc(var(--lh-space-xxxl) + env(safe-area-inset-bottom));
+}
+
+/* scroll-view / navigator 等不在 app.wxss 的「view, text」重置里，逐类补齐 */
+.demo-head,
+.demo-panel,
+.demo-code-wrap,
+.demo-code,
+.demo-code__text,
+.demo-api__card,
+.demo-back {
+  box-sizing: border-box;
+}
+
+/* ==================== 组件页头 ====================
+ * 每个详情页先回答「这是哪个组件、属于哪一类」，再进示例。
+ * 之前页面进来第一眼是「示例」标题，看不出当前组件；文档区 md 里的
+ * `# Button 按钮` 要滚很远才出现，身份信息缺失。 */
+.demo-head {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
+  padding-bottom: var(--lh-space-md);
+  margin-bottom: var(--lh-space-lg);
+  border-bottom: 2rpx solid var(--lh-border-subtle);
+}
+
+.demo-head__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-head__name {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-title1);
+  font-weight: var(--lh-weight-display);
+  letter-spacing: 2rpx;
+  line-height: 1.3;
+  color: var(--lh-ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 拉丁名：装饰性代码标识（aria-hidden），宽字距衬线小字 */
+.demo-head__en {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 6rpx;
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-minimum);
+  letter-spacing: 6rpx;
+  text-transform: uppercase;
+  color: var(--lh-ink-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 分组胶囊：弱化的分类标识，不与朱砂主按钮抢色 */
+.demo-head__badge {
+  flex-shrink: 0;
+  margin-left: var(--lh-space-md);
+  padding: 4rpx 16rpx;
+  border-radius: var(--lh-radius-pill);
+  background-color: var(--lh-accent-primary-soft);
+  color: var(--lh-accent-primary);
+  font-size: var(--lh-text-minimum);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* ==================== 页面内目录锚点 ====================
+ * 页头下方一排胶囊，跳到示例 / 文档 / Props / Events / Slots，滚动时高亮当前节。
+ *
+ * 吸附不用 position: sticky（本文件 ① 已排除：真机 page 滚动与 scroll-view 内表现
+ * 不一致，折叠屏/分屏更不可靠）。改为 JS 判断 + 内层 fixed：
+ *   .demo-toc 保持固定高度占在文档流里  →  切 fixed 时滚动位置不跳、下方内容不被顶动
+ * 外层高度与内层高度必须一致，否则吸附瞬间会抖一下。 */
+.demo-toc,
+.demo-toc__scroll {
+  height: 88rpx;
+}
+
+.demo-toc {
+  margin-bottom: var(--lh-space-md);
+}
+
+/* 横向滚动：内容用 inline-flex 排，才能超出容器宽度触发滚动 */
+.demo-toc__scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.demo-toc__row {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  height: 88rpx;
+}
+
+.demo-toc__item {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--lh-space-sm);
+  padding: 8rpx 24rpx;
+  border-radius: var(--lh-radius-pill);
+  background-color: var(--lh-bg-surface);
+  border: 2rpx solid var(--lh-border-subtle);
+}
+
+.demo-toc__text {
+  font-size: var(--lh-text-minimum);
+  line-height: 1.5;
+  color: var(--lh-ink-secondary);
+  white-space: nowrap;
+}
+
+/* 当前所在节：朱砂淡底 + 朱砂描边，比「选中态」轻，避免整条太吵 */
+.demo-toc__item--on {
+  background-color: var(--lh-accent-primary-soft);
+  border-color: var(--lh-accent-primary);
+}
+
+.demo-toc__item--on .demo-toc__text {
+  color: var(--lh-accent-primary);
+}
+
+/* 吸附态：贴内容区顶部（页面有原生导航栏，top:0 即导航栏下方），
+   左右留出与 .lh-page__inner 一致的 edge 内距，胶囊才不会贴屏幕边缘 */
+.demo-toc--fixed .demo-toc__scroll {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  padding: 0 var(--lh-space-edge);
+  background-color: var(--lh-bg-page);
+  /* 吸附后内容会从条下穿过，分隔线用深一级的 default，边界才看得清 */
+  border-bottom: 2rpx solid var(--lh-border-default);
+}
+
+/* 适老档：胶囊随字号放大，条高同步加，否则文字被裁 */
+.lh-density-elderly .demo-toc,
+.lh-density-elderly .demo-toc__scroll,
+.lh-density-elderly .demo-toc__row {
+  height: 104rpx;
+}
+
+.lh-density-elderly .demo-toc__item {
+  padding: 12rpx 28rpx;
+}
+
+/* ==================== 示例分区 ==================== */
+
+.demo-section {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: var(--lh-space-xl);
+}
+
+.demo-section__title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: var(--lh-space-md);
+}
+
+/* gap 兜底：标题并列子项之间用相邻兄弟外边距 */
+.demo-section__title-text + .demo-section__title-text {
+  margin-left: var(--lh-space-xs);
+}
+
+.demo-section__title-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--lh-ink-tertiary);
+  font-size: var(--lh-text-caption);
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.demo-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.demo-row--column {
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+
+/* gap 兜底（见文件头 ②）：显式列举直接子级标签，避开 `> *`。
+ * 每个子项自带右 / 下外边距：换行后首项不缩进、行间自动留白，column 态亦成立；
+ * min-width:0 + max-width:100% 防止大字档下子项撑破演示面板。 */
+.demo-row > view,
+.demo-row > text,
+.demo-row > image,
+.demo-row > scroll-view,
+.demo-row > lh-avatar,
+.demo-row > lh-badge,
+.demo-row > lh-button,
+.demo-row > lh-card,
+.demo-row > lh-cell,
+.demo-row > lh-checkbox,
+.demo-row > lh-chip,
+.demo-row > lh-dialog,
+.demo-row > lh-divider,
+.demo-row > lh-empty,
+.demo-row > lh-icon,
+.demo-row > lh-image,
+.demo-row > lh-input,
+.demo-row > lh-progress,
+.demo-row > lh-radio,
+.demo-row > lh-segment,
+.demo-row > lh-skeleton,
+.demo-row > lh-space,
+.demo-row > lh-switch,
+.demo-row > lh-tag {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin-right: var(--lh-space-md);
+  margin-bottom: var(--lh-space-md);
+}
+
+/* 双保险：直接子级里带 class 的节点用 class 选择器再声明一次。
+   class 选择器既不依赖 `>` 词法，也不会像标签选择器那样透传到组件内部，
+   极端老引擎下仍能保住这部分间距（flex-wrap 保证其余子项不重叠）。 */
+.demo-row .demo-echo,
+.demo-row .demo-icon-cell,
+.demo-row .demo-card-text {
+  margin-right: var(--lh-space-md);
+  margin-bottom: var(--lh-space-md);
+}
+
+/* 演示面板：衬托组件形态的面底（抬升一层） */
+.demo-panel {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--lh-space-md);
+  border-radius: var(--lh-radius-md);
+  background: var(--lh-bg-surface);
+  border: 2rpx solid var(--lh-border-subtle);
+  box-shadow: var(--lh-elevation-sm);
+  /* 面板之间留出真正的呼吸：原先 space-md 与面板内距同值，视觉上糊成一片 */
+  margin-bottom: var(--lh-space-lg);
+  /* 不设 overflow:hidden：badge 角标、弹出层等溢出控件会被裁掉（见文件头 ⑥）。
+     折角 ::after 改为自带圆角贴合，无需裁切容器。 */
+}
+
+/* 事件回显：点击/输入回调的实时值展示 */
+.demo-echo {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--lh-space-xs) var(--lh-space-sm);
+  border-radius: var(--lh-radius-sm);
+  background: var(--lh-bg-elevated);
+  color: var(--lh-ink-secondary);
+  font-size: var(--lh-text-caption);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ==================== 文档区 ==================== */
+
+.demo-doc {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  padding-top: 0;
+}
+
+/* 文档区起始的卷轴分隔线（与主业务页同语言） */
+.demo-doc::before {
+  content: "";
+  display: block;
+  height: 2rpx;
+  margin-bottom: var(--lh-space-lg);
+  background: linear-gradient(to right, transparent, var(--lh-border-default) 15%, var(--lh-border-default) 85%, transparent);
+  opacity: 0.6;
+}
+
+/* rich-text 长文本 / 行内代码 / 表格兜底：
+ * styles/lh-md.wxss 是生成物不可改，这里只在文档区作用域内加固，
+ * table-layout:fixed 让长英文表头不再把 width:100% 的表格撑出屏幕。 */
+.demo-doc .lh-md,
+.demo-doc .lh-md p,
+.demo-doc .lh-md li,
+.demo-doc .lh-md blockquote {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.demo-doc .lh-md pre,
+.demo-doc .lh-md code {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.demo-doc .lh-md table {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+}
+
+/* 文档正文的 h1 就是组件名（# Button 按钮），与页头完全重复；
+   留着会在「文档」章节里冒出第二个页面标题，且比 h2 还小会层级倒挂。
+   文档篇名由页头承担，这里隐去 h1，h2/h3 依次降档。 */
+.demo-doc .lh-md h1 {
+  display: none;
+}
+.demo-doc .lh-md h2 {
+  margin-top: var(--lh-space-lg);
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-callout);
+  font-weight: var(--lh-weight-headline);
+  letter-spacing: 2rpx;
+}
+.demo-doc .lh-md h3 {
+  font-size: var(--lh-text-body);
+  color: var(--lh-ink-secondary);
+}
+
+.demo-doc .lh-md th,
+.demo-doc .lh-md td {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* ==================== 代码卡 ====================
+ * rich-text 会折叠空白，故代码走 scroll-view + text 原生渲染。
+ * 真机三件套：容器 white-space:nowrap（行内格式化上下文横向溢出才滚得动）、
+ * 子元素 display:inline-block + white-space:pre（按最长行撑开）、双方 box-sizing。
+ * scroll-view 不在全局 view/text 的 border-box 重置里，缺 box-sizing 时
+ * padding/border 会把 max-width:100% 撑出容器、右侧被截断。
+ * 复制按钮与代码之间的避让用 padding-right，不依赖 gap。 */
+
+/* 窗口化代码卡：三圆点终端栏（朱砂/鎏金/竹青）+ 抬升阴影 */
+.demo-code-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 var(--lh-space-md);
+  border-radius: 12rpx;
+  box-shadow: var(--lh-elevation-sm);
+}
+
+.demo-code-wrap::before {
+  content: "";
+  display: block;
+  height: 28rpx;
+  border: 2rpx solid var(--lh-border-subtle);
+  border-bottom: none;
+  border-radius: 12rpx 12rpx 0 0;
+  background-color: var(--lh-bg-elevated);
+  background-image:
+    radial-gradient(circle at 30rpx 14rpx, var(--lh-accent-danger) 6rpx, transparent 7rpx),
+    radial-gradient(circle at 60rpx 14rpx, var(--lh-accent-warning) 6rpx, transparent 7rpx),
+    radial-gradient(circle at 90rpx 14rpx, var(--lh-accent-success) 6rpx, transparent 7rpx);
+  background-repeat: no-repeat;
+}
+
+.demo-code {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--lh-space-md);
+  padding-right: 72rpx;
+  border-radius: 0 0 12rpx 12rpx;
+  background: var(--lh-bg-elevated);
+  border: 2rpx solid var(--lh-border-subtle);
+  border-top: none;
+  white-space: nowrap;
+}
+
+.demo-code__copy {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: var(--lh-radius-sm, 8rpx);
+  background: var(--lh-bg-surface);
+  border: 2rpx solid var(--lh-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo-code__text {
+  display: inline-block;
+  min-width: 100%;
+  width: auto;
+  max-width: none;
+  box-sizing: border-box;
+  white-space: pre;
+  vertical-align: top;
+  font-family: var(--lh-font-mono);
+  font-size: var(--lh-text-caption);
+  line-height: 1.6;
+  color: var(--lh-ink-primary);
+}
+
+/* ==================== 页面骨架：移动端始终单列 ====================
+ * 不再用 @media (min-width: 1024px) 的 row 双栏 + position:sticky：
+ * 真机 WXSS 的 px 断点在折叠屏展开 / 大屏 / 分屏下易误触发，sticky 支持
+ * 亦不稳定，触发后示例与文档挤压崩坏。两栏均 min-width:0 防长内容撑破。
+ * 若确需大屏双栏，应由页面 JS 按 windowWidth 注入类名（本文件不用媒体查询）。 */
+
+.demo-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.demo-body__demo,
+.demo-body__doc {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ==================== API 卡片列表 ====================
+ * Props / Events / Slots 统一形态：卡片包裹的条目列表（替代 md 表格，
+ * 窄屏流式自适应无横向滚动；名称 + 类型徽标 + 说明）。 */
+
+.demo-api {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: var(--lh-space-lg);
+}
+
+.demo-api__title {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: var(--lh-space-sm);
+}
+
+.demo-api__title-text {
+  color: var(--lh-ink-tertiary);
+  font-size: var(--lh-text-caption);
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.demo-api__card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--lh-radius-md);
+  background: var(--lh-bg-surface);
+  border: 2rpx solid var(--lh-border-subtle);
+  box-shadow: var(--lh-elevation-sm);
+  /* 卡片内只有行与文本，无溢出控件，保留圆角裁切 */
+  overflow: hidden;
+}
+
+.demo-api__row {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--lh-space-sm) var(--lh-space-md);
+}
+
+.demo-api__row + .demo-api__row {
+  border-top: 2rpx solid var(--lh-border-subtle);
+}
+
+/* gap 兜底：head 与 desc 之间 */
+.demo-api__head + .demo-api__desc {
+  margin-top: var(--lh-space-xs);
+}
+
+.demo-api__head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* gap 兜底：name 与 badge 之间（wrap 换行后仍有间距，不重叠） */
+.demo-api__name + .demo-api__badge {
+  margin-left: var(--lh-space-sm);
+}
+
+.demo-api__name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--lh-accent-primary);
+  font-family: var(--lh-font-mono);
+  font-size: var(--lh-text-callout);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.demo-api__badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2rpx var(--lh-space-xs);
+  border-radius: var(--lh-radius-pill);
+  background: var(--lh-bg-elevated);
+  color: var(--lh-ink-tertiary);
+  font-family: var(--lh-font-mono);
+  font-size: var(--lh-text-caption);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.demo-api__desc {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--lh-ink-secondary);
+  font-size: var(--lh-text-caption);
+  line-height: var(--lh-leading-body);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ==================== 纸上风物皮肤 ====================
+ * 与主业务页（styles/lh-paper.wxss）同一套视觉语言。
+ * 标题分两级，避免「示例 / 类型 / 尺寸 / 文档 / Props」五处长得一模一样：
+ *   章节级 .demo-section__title（示例 / 文档）—— 朱砂竖条 + 衬线 + 主墨色
+ *   面板级 .demo-panel .demo-section__title（类型 / 尺寸 / 状态）—— 无竖条 + 小字淡墨 + 前置方点
+ * 共用本文件 → 各组件文档页一次性生效。 */
+
+.demo-section__title {
+  padding-left: var(--lh-space-sm);
+  border-left: 6rpx solid var(--lh-accent-primary);
+}
+.demo-section__title-text {
+  color: var(--lh-ink-primary);
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-title2);
+  font-weight: var(--lh-weight-headline);
+  letter-spacing: 2rpx;
+}
+/* 章节拉丁题款（DEMO / DOCS）：纯装饰 aria-hidden，与首页区块头同语言 */
+.demo-section__title-en {
+  flex-shrink: 0;
+  margin-left: var(--lh-space-sm);
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-minimum);
+  letter-spacing: 4rpx;
+  color: var(--lh-ink-tertiary);
+  white-space: nowrap;
+}
+
+/* 面板级子标题：降为次级标签，竖条交给章节级独占 */
+.demo-panel .demo-section__title {
+  padding-left: 0;
+  border-left: none;
+  margin-bottom: var(--lh-space-sm);
+}
+.demo-panel .demo-section__title-text {
+  /* 方点用背景绘制而非伪元素：text 上的 ::before + flex 在真机渲染不稳。
+     padding-left 让出点位，background-position 垂直居中于文字行。 */
+  padding-left: 16rpx;
+  color: var(--lh-ink-tertiary);
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-minimum);
+  font-weight: var(--lh-weight-body);
+  letter-spacing: 4rpx;
+  background-image: radial-gradient(circle, var(--lh-accent-primary) 4rpx, transparent 5rpx);
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: 10rpx 10rpx;
+}
+
+/* 演示面板：右下角书页折角（自带圆角贴合，不依赖容器裁切） */
+.demo-panel::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36rpx;
+  height: 36rpx;
+  background: linear-gradient(135deg, transparent 50%, var(--lh-bg-elevated) 50%);
+  border-top-left-radius: 4rpx;
+  border-bottom-right-radius: var(--lh-radius-md);
+  box-shadow: -2rpx -2rpx 0 var(--lh-border-subtle);
+  pointer-events: none;
+}
+
+/* API 区块题（Props / Events / Slots）：属于「文档」章节下的子节，
+   与面板级子标题同一口径——去掉竖条，竖条只留给章节级。 */
+.demo-api__title {
+  padding-left: 0;
+  border-left: none;
+}
+.demo-api__title-text {
+  color: var(--lh-ink-tertiary);
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-minimum);
+  letter-spacing: 4rpx;
+}
+
+/* 组件总览页：品牌题头与分组题 */
+.demo-home__title {
+  font-family: var(--lh-font-serif);
+  letter-spacing: 2rpx;
+}
+.demo-home__section-title {
+  display: block;
+  padding-left: var(--lh-space-sm);
+  border-left: 6rpx solid var(--lh-accent-primary);
+  font-family: var(--lh-font-serif);
+  letter-spacing: 2rpx;
+}
+
+/* ==================== 大字 / 适老档：收敛示例区 ====================
+ * 字号 ×1.25 / ×1.5 后示例控件易被撑破：示例行强制 wrap、面板内距降一档、
+ * 示例区与文档区禁止横向溢出，标题与 API 名强制可断行（避免逐字竖排）。 */
+
+.lh-density-large .demo-panel,
+.lh-density-elderly .demo-panel {
+  padding: var(--lh-space-sm);
+}
+
+.lh-density-large .demo-row,
+.lh-density-elderly .demo-row {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lh-density-large .demo-body__demo,
+.lh-density-elderly .demo-body__demo,
+.lh-density-large .demo-body__doc,
+.lh-density-elderly .demo-body__doc {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lh-density-large .demo-section__title,
+.lh-density-elderly .demo-section__title {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lh-density-large .demo-api__name,
+.lh-density-elderly .demo-api__name,
+.lh-density-large .demo-api__badge,
+.lh-density-elderly .demo-api__badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* 适老档：组件名放大后与胶囊同处一行底部会显拥挤，胶囊改整行垂直居中 */
+.lh-density-elderly .demo-head {
+  align-items: center;
+}
+
+/* 适老档：折角归零，竖条保留（结构性层级标识） */
+.lh-density-elderly .demo-panel::after {
+  display: none;
+}
+
+/* ==================== 相邻组件导航 ====================
+ * 由 partials/api-doc.wxml 统一 include，20 个详情页一次性生效。
+ * 排在「返回组件总览」之前：主路径是「接着看下一个同类组件」，退路才是回总览。
+ * 双栏等分，首/尾只渲染存在的一侧（单入口自然占满整行）；
+ * 栏间距走相邻兄弟选择器的 margin（本文件统一不用 flex gap，见文件头 ②）。 */
+.demo-adj {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: var(--lh-space-xxl);
+}
+
+.demo-adj__item {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--lh-space-md);
+  border-radius: var(--lh-radius-md);
+  background: var(--lh-bg-surface);
+  border: 2rpx solid var(--lh-border-subtle);
+}
+
+/* 两栏都在时才有栏间距：单入口整行铺满时不留左侧空白 */
+.demo-adj__item--prev + .demo-adj__item--next {
+  margin-left: var(--lh-space-sm);
+}
+
+/* 点按态走令牌，覆盖默认灰底 */
+.demo-adj__item--hover {
+  background: var(--lh-bg-elevated);
+  border-color: var(--lh-border-default);
+}
+
+/* 下一个：箭头与文字整体右对齐，与「上一个」左右镜像 */
+.demo-adj__item--next {
+  flex-direction: row-reverse;
+}
+
+.demo-adj__arrow {
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.demo-adj__arrow--prev {
+  margin-right: var(--lh-space-sm);
+}
+
+.demo-adj__item--next .demo-adj__arrow {
+  margin-left: var(--lh-space-sm);
+}
+
+.demo-adj__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-adj__item--next .demo-adj__body {
+  align-items: flex-end;
+}
+
+/* 方向标签：小字淡墨，与页头分组胶囊同一「辅助信息」口径 */
+.demo-adj__label {
+  max-width: 100%;
+  font-size: var(--lh-text-minimum);
+  line-height: 1.3;
+  letter-spacing: 2rpx;
+  color: var(--lh-ink-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 组件名：衬线主墨。默认单行省略——半栏宽下保证「看得出是哪个组件」这条信息不丢 */
+.demo-adj__name {
+  display: block;
+  max-width: 100%;
+  margin-top: 6rpx;
+  font-family: var(--lh-font-serif);
+  font-size: var(--lh-text-caption);
+  line-height: 1.4;
+  color: var(--lh-ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 大字档：半栏变窄而字号变大，单行会截掉太多，放宽到两行
+   （半栏仍有 10 字以上一行，不会退化成逐字竖排） */
+.lh-density-large .demo-adj__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow: hidden;
+}
+
+/* 适老档：半栏宽放不下「前のコンポーネント」这类长标签，改整行纵向堆叠 */
+.lh-density-elderly .demo-adj {
+  flex-direction: column;
+}
+
+.lh-density-elderly .demo-adj__item {
+  flex: 0 0 auto;
+  padding: var(--lh-space-lg) var(--lh-space-md);
+}
+
+.lh-density-elderly .demo-adj__item--prev + .demo-adj__item--next {
+  margin-top: var(--lh-space-sm);
+  margin-left: 0;
+}
+
+.lh-density-elderly .demo-adj__arrow {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 纵向堆叠后不再是左右镜像：两块统一为「箭头在左、文字在右」的列表行，
+   左右边缘才能对齐（并排时的镜像排布若照搬，上面一块文字会被箭头推右、
+   下面一块贴内边距，两块左边缘参差）。方向交给箭头本身表达。 */
+.lh-density-elderly .demo-adj__item--next {
+  flex-direction: row;
+}
+
+.lh-density-elderly .demo-adj__item--next .demo-adj__arrow {
+  margin-right: var(--lh-space-sm);
+  margin-left: 0;
+}
+
+.lh-density-elderly .demo-adj__item--next .demo-adj__body {
+  align-items: flex-start;
+}
+
+/* ==================== 返回组件总览 ====================
+ * 由 partials/api-doc.wxml 末尾统一 include，各详情页一次性生效；
+ * 内置 navigator 无需注册组件、无需页面事件，switchTab 直达主包 tabBar
+ * 总览页并清空深层页面栈；与系统导航栏返回箭头不重叠。 */
+
+.demo-back {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: var(--lh-space-xl);
+  margin-bottom: var(--lh-space-md);
+  padding: var(--lh-space-sm) var(--lh-space-md);
+  border-radius: var(--lh-radius-md);
+  background: var(--lh-bg-surface);
+  border: 2rpx solid var(--lh-border-subtle);
+  color: var(--lh-ink-secondary);
+  font-size: var(--lh-text-caption);
+  line-height: var(--lh-leading-caption);
+}
+
+.demo-back__arrow {
+  margin-right: var(--lh-space-sm);
+  /* 容器与 lh-icon md 档同尺寸，箭头不因容器偏小而显弱 */
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.demo-back__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 点击态走令牌，覆盖 navigator 默认的灰底（真机反馈但不出戏） */
+.demo-back--hover {
+  background: var(--lh-bg-elevated);
+  border-color: var(--lh-border-default);
+}

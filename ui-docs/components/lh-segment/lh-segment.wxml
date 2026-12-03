@@ -1,0 +1,24 @@
+<!--
+  lh-ui · Segment 分段器
+  无障碍：aria-role=tablist，每项 aria-role=tab + aria-selected
+  激活项：朱砂实底 + 反白字（设计稿 .seg button.on 口径）
+-->
+<view
+  class="lh-segment lh-segment--{{size}} {{disabled ? 'lh-segment--disabled' : ''}}"
+  aria-role="tablist"
+  aria-disabled="{{disabled}}"
+>
+  <view
+    wx:for="{{items}}"
+    wx:key="value"
+    class="lh-segment__item lh-touchable--inline {{item.value === active ? 'lh-segment__item--on' : ''}}"
+    aria-role="tab"
+    aria-selected="{{item.value === active}}"
+    aria-label="{{item.label}}"
+    aria-disabled="{{disabled}}"
+    data-value="{{item.value}}"
+    bindtap="onTap"
+  >
+    <text class="lh-segment__item-text">{{item.label}}</text>
+  </view>
+</view>

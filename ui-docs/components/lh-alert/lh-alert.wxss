@@ -1,0 +1,97 @@
+/**
+ * lh-ui · 警告提示
+ *
+ * 墨韵口径：纸面卡片（--lh-bg-surface + 描边）+ 左侧语义朱砂条（8rpx 竖条，
+ * 与 lh-p-sec 区块头朱砂条同母题），标题/描述双行结构。plain 款去底色留描边。
+ * 明暗与密度经令牌自动级联；语义色 info/success/warning/error 走
+ * --lh-accent-info/success/warning/danger。
+ */
+
+.lh-alert {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: var(--lh-space-md);
+  padding: var(--lh-space-sm) var(--lh-space-md) var(--lh-space-sm) var(--lh-space-lg);
+  border-radius: var(--lh-radius-md);
+  border: 2rpx solid var(--lh-border-subtle);
+  background-color: var(--lh-bg-surface);
+}
+
+/* 左侧语义朱砂条（贴左缘，随语义色切换） */
+.lh-alert::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+  border-radius: var(--lh-radius-md) 0 0 var(--lh-radius-md);
+  background: var(--lh-accent-info);
+}
+
+.lh-alert--success::before {
+  background: var(--lh-accent-success);
+}
+
+.lh-alert--warning::before {
+  background: var(--lh-accent-warning);
+}
+
+.lh-alert--error::before {
+  background: var(--lh-accent-danger);
+}
+
+/* 朴素款：去底色、朱砂条换成同色深浅 */
+.lh-alert--plain {
+  background-color: transparent;
+}
+
+/* 语义图标：与朱砂条同色，绞盘左缘对齐 */
+.lh-alert__icon {
+  flex-shrink: 0;
+  margin-right: var(--lh-space-sm);
+  margin-top: 2rpx;
+}
+
+.lh-alert__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.lh-alert__title {
+  font-size: var(--lh-text-body);
+  font-weight: var(--lh-weight-headline);
+  line-height: 1.5;
+  color: var(--lh-ink-primary);
+}
+
+.lh-alert__description {
+  font-size: var(--lh-text-caption);
+  line-height: 1.6;
+  color: var(--lh-ink-secondary);
+}
+
+.lh-alert__title + .lh-alert__description {
+  margin-top: var(--lh-space-micro);
+}
+
+/* 关闭按钮：右侧贴缘触控区 */
+.lh-alert__close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  margin-top: calc(-1 * var(--lh-space-xs));
+  margin-right: calc(-1 * var(--lh-space-sm));
+  border-radius: var(--lh-radius-sm);
+}
+
+.lh-alert__close:active {
+  background-color: var(--lh-accent-primary-soft);
+}

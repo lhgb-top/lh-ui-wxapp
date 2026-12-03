@@ -1,0 +1,13 @@
+/**
+ * lh-ui · demo：Badge 徽标
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-badge-host {
+  padding: var(--lh-space-xs) var(--lh-space-sm);
+  border-radius: var(--lh-radius-sm);
+  background: var(--lh-bg-elevated);
+  color: var(--lh-ink-secondary);
+  font-size: var(--lh-text-caption);
+}

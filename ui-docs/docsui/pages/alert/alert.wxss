@@ -1,0 +1,23 @@
+/**
+ * lh-ui · docsui 文档页：Alert 警告提示
+ * 示例区纵向堆叠多放一排 alert（demo-row--column 由 ui-demo.wxss 提供）
+ */
+
+@import '../../ui-demo.wxss';
+
+.demo-page__inner {
+  padding-bottom: var(--lh-space-xxxl);
+}
+
+/* 描述插槽演示内容 */
+.demo-alert-desc {
+  font-size: var(--lh-text-caption);
+  color: var(--lh-ink-secondary);
+}
+
+/* closable 事件回显 */
+.demo-alert-echo {
+  margin-top: var(--lh-space-sm);
+  font-size: var(--lh-text-caption);
+  color: var(--lh-ink-tertiary);
+}

@@ -1,0 +1,88 @@
+/**
+ * ui-docs 核心模块 · 词典（English）
+ *
+ * 模块自包含 i18n：uiDemo 段（文档库框架文案）+ common 段（通用文案子集）。
+ * 初版由宿主 i18n/en-US.ts 的 uiDemo / common 段剥离而来
+ *（ui-docs/scripts/bootstrap-core-i18n.cjs）；此后本文件是模块真源。
+ */
+
+export default {
+  uiDemo: {
+    title: 'UI Component Library',
+    subtitle: 'Self-maintained native components · demos & docs',
+    intro: 'About the library',
+    introDesc: 'A self-maintained native UI library of {count} components (basic / form / feedback groups). Pure UI, zero backend dependencies — embeddable whole into other mini-program projects.',
+    quickStart: 'Quick start',
+    quickStartSteps: [
+      'Declare components in the page .json: register the ones you need in usingComponents',
+      'No extra styles to import: global tokens come from app.wxss; the theme follows the root container automatically',
+      'Use the component tags directly in templates; events are raised via triggerEvent',
+      'Light/dark themes, elderly density and nine languages cascade automatically — zero config',
+    ],
+    hostIntegration: 'Host integration',
+    hostIntegrationSteps: [
+      'A pure UI module (constrained by the lh-ui/manifest.json contract) with no backend dependencies — copy it whole into other mini-program projects',
+      'After the host imports the global tokens per manifest.json appStyles, call openLhDocs() to open the docs library',
+    ],
+    groupBasic: 'Basic',
+    groupForm: 'Form',
+    groupFeedback: 'Feedback',
+    demoSection: 'Demo',
+    docSection: 'Docs',
+    compButton: 'Button',
+    compIcon: 'Icon',
+    compTag: 'Tag',
+    compCard: 'Card',
+    compInput: 'Input',
+    compCheckbox: 'Checkbox',
+    compEmpty: 'Empty',
+    compSkeleton: 'Skeleton',
+    compDialog: 'Dialog',
+    compRadio: 'Radio',
+    compSwitch: 'Switch',
+    compBadge: 'Badge',
+    compDivider: 'Divider',
+    compAvatar: 'Avatar',
+    compImage: 'Image',
+    compSpace: 'Space',
+    /** Group header count: {count} components */
+    compChip: 'Chip',
+    compCell: 'Cell',
+    compProgress: 'Progress',
+    compSegment: 'Segment',
+    compAlert: 'Alert',
+    compSlider: 'Slider',
+    compStatistic: 'Statistic',
+    compCount: '{count} components',
+    prevComp: 'Previous',
+    nextComp: 'Next',
+    expandHint: 'Expand',
+    collapseHint: 'Collapse',
+  },
+  common: {
+    confirm: 'OK',
+    cancel: 'Cancel',
+    loading: 'Loading',
+    loadMore: 'Load more',
+    noMore: 'No more',
+    retry: 'Retry',
+    empty: 'Nothing here yet',
+    networkError: 'Network unavailable',
+    save: 'Save',
+    saved: 'Saved',
+    copy: 'Copy',
+    copyCode: 'Copy code',
+    copyDone: 'Copied',
+    back: 'Back',
+    delete: 'Delete',
+    externalLinkTitle: 'Open in browser',
+    externalLinkHint: "Mini programs can't open external pages directly. The link has been copied — paste it into your browser's address bar:",
+    close: 'Close',
+    clear: 'Clear',
+    justNow: 'just now',
+    minAgo: '{n} min ago',
+    hourAgo: '{n} h ago',
+    dayAgo: '{n} d ago',
+    countWan: '{n}k',
+  },
+} as const

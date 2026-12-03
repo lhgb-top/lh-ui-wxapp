@@ -1,0 +1,9 @@
+/**
+ * lh-ui · demo：Switch 开关
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-switch-toggle {
+  margin-top: var(--lh-space-sm);
+}

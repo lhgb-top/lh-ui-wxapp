@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Dialog 对话框",
+  "usingComponents": {
+    "lh-dialog": "/lh-ui/components/lh-dialog/lh-dialog",
+    "lh-button": "/lh-ui/components/lh-button/lh-button"
+  }
+}

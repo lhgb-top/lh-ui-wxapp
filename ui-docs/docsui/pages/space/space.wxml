@@ -1,0 +1,105 @@
+<!--
+  lh-ui · demo：Space 间距容器
+  水平 / 垂直 / 数字与二元组 / 对齐
+  示例区文案走 data.dl（docs/space-doc.ts 的 demo 映射，随语言切换）
+-->
+<view class="{{lhClass}} {{lhLangClass}} {{lhThemeClass}} lh-page">
+  <view class="lh-page__inner demo-page__inner">
+    <!-- 组件页头：中文名 + 拉丁名 + 分组胶囊（先回答「这是哪个组件、属于哪一类」，再进示例） -->
+    <view class="demo-head">
+      <view class="demo-head__main">
+        <text class="demo-head__name">{{t.name}}</text>
+        <text class="demo-head__en" aria-hidden="true">Space</text>
+      </view>
+      <view class="demo-head__badge" aria-hidden="true">{{t.groupLabel}}</view>
+    </view>
+
+    <!-- 页面内目录：跳到示例 / 文档 / Props / Events / Slots（吸附与高亮由 docs/anchors.ts 维护） -->
+    <include src="../../partials/toc.wxml" />
+
+    <view class="demo-body">
+    <view class="demo-body__demo">
+    <view id="sec-demo" class="demo-section">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.demo}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DEMO</text>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.horizontal}}</text>
+        </view>
+        <lh-space>
+          <text class="demo-chip">{{dl.chipLiterature}}</text>
+          <text class="demo-chip">{{dl.chipBlog}}</text>
+          <text class="demo-chip">{{dl.chipOpensource}}</text>
+        </lh-space>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.vertical}}</text>
+        </view>
+        <lh-space direction="vertical" size="sm">
+          <text class="demo-chip">{{dl.rowFirst}}</text>
+          <text class="demo-chip">{{dl.rowSecond}}</text>
+          <text class="demo-chip">{{dl.rowThird}}</text>
+        </lh-space>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.customSize}}</text>
+        </view>
+        <lh-space size="{{32}}" class="demo-space-block">
+          <text class="demo-chip">32rpx</text>
+          <text class="demo-chip">{{dl.chipGap}}</text>
+        </lh-space>
+        <lh-space size="{{[8, 40]}}" class="demo-space-block">
+          <text class="demo-chip">{{dl.chipHoriz}}</text>
+          <text class="demo-chip">{{dl.chipVert}}</text>
+          <text class="demo-chip">{{dl.chipWrapNote}}</text>
+          <text class="demo-chip">{{dl.rowSecond}}</text>
+        </lh-space>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.alignment}}</text>
+        </view>
+        <lh-space alignment="center">
+          <lh-icon name="bell" size="md"></lh-icon>
+          <text class="demo-chip">{{dl.centerAlign}}</text>
+        </lh-space>
+      </view>
+    </view>
+    </view>
+
+    <view id="sec-doc" class="demo-body__doc demo-doc">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.doc}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DOCS</text>
+      </view>
+      <block wx:for="{{docBlocks}}" wx:key="idx">
+        <rich-text wx:if="{{item.kind === 'md'}}" class="lh-md" nodes="{{item.value}}"></rich-text>
+        <!-- 代码卡：右上角复制（aria-label 走 common.copyCode，随语言切换） -->
+        <view wx:else class="demo-code-wrap">
+          <view
+            class="demo-code__copy lh-touchable"
+            aria-role="button"
+            aria-label="{{t.copyCode}}"
+            data-code="{{item.value}}"
+            catchtap="onCopyCode"
+          >
+            <lh-icon name="copy" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+          </view>
+          <scroll-view scroll-x class="demo-code">
+            <text class="demo-code__text">{{item.value}}</text>
+          </scroll-view>
+        </view>
+      </block>
+      <include src="../../partials/api-doc.wxml" />
+    </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+/**
+ * lh-ui · demo：Space 间距容器
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-chip {
+  padding: var(--lh-space-xs) var(--lh-space-md);
+  border-radius: var(--lh-radius-sm);
+  background: var(--lh-bg-elevated);
+  color: var(--lh-ink-secondary);
+  font-size: var(--lh-text-caption);
+}
+
+.demo-space-block {
+  margin-bottom: var(--lh-space-md);
+}

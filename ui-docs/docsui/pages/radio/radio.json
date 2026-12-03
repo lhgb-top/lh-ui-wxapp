@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Radio 单选框",
+  "usingComponents": {
+    "lh-radio": "/lh-ui/components/lh-radio/lh-radio"
+  }
+}

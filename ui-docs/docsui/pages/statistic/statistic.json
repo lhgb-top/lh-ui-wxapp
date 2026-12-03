@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Statistic",
+  "usingComponents": {
+    "lh-statistic": "/lh-ui/components/lh-statistic/lh-statistic"
+  }
+}

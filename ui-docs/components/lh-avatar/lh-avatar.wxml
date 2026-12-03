@@ -1,0 +1,27 @@
+<!--
+  风默文学 · 头像
+  三级回退：图片 → lh-icon 图标 → 文字首字
+  无障碍：aria-role=img，名称取 alt / text / icon
+-->
+<view
+  class="lh-avatar lh-avatar--{{shape}} lh-avatar--{{size}}"
+  aria-role="img"
+  aria-label="{{alt || text || icon}}"
+>
+  <image
+    wx:if="{{showImage && !loadError}}"
+    class="lh-avatar__img"
+    src="{{src}}"
+    mode="{{mode}}"
+    bind:error="onImgError"
+  />
+  <lh-icon
+    wx:elif="{{icon}}"
+    class="lh-avatar__icon"
+    name="{{icon}}"
+    tone="subtle"
+    size="lg"
+    aria-hidden="true"
+  ></lh-icon>
+  <text wx:else class="lh-avatar__text">{{displayText}}</text>
+</view>

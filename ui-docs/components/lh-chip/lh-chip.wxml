@@ -1,0 +1,16 @@
+<!--
+  lh-ui · Chip 筛选芯片
+  横滚筛选行的胶囊选项；无障碍：aria-role=button + aria-pressed
+  选中态朱砂实底，未选态宣纸描边（与 lh-tag 的弱对比展示区分——芯片承载交互）
+-->
+<view
+  class="lh-chip lh-touchable--inline {{checked ? 'lh-chip--on' : ''}} {{disabled ? 'lh-chip--disabled' : ''}} lh-chip--{{size}}"
+  aria-role="button"
+  aria-pressed="{{checked}}"
+  aria-label="{{text}}"
+  aria-disabled="{{disabled}}"
+  aria-hidden="{{decorative}}"
+  bindtap="onTap"
+>
+  <text class="lh-chip__text">{{text}}</text>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Progress",
+  "usingComponents": {
+    "lh-progress": "/lh-ui/components/lh-progress/lh-progress",
+    "lh-button": "/lh-ui/components/lh-button/lh-button"
+  }
+}

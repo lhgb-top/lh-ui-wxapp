@@ -1,0 +1,21 @@
+<!--
+  风默文学 · 按钮
+  无障碍：aria-role=button；禁用态 aria-disabled；loading 时 aria-busy
+  适老：lh-touchable 类触发令牌里的最小触控目标（56pt）
+  事件：根节点用 catchtap 吞掉原生 tap 冒泡，只保留 triggerEvent('tap') 单通道——
+  原生 tap 与 triggerEvent('tap') 同名，若用 bindtap，页面 bind:tap 会被命中两次
+  （自定义事件 + 穿越组件边界的原生冒泡），且原生冒泡通道会绕过组件内 disabled 判定
+-->
+<view
+  class="lh-btn lh-touchable lh-btn--{{type}} {{block ? 'lh-btn--block' : ''}} {{size === 'lg' ? 'lh-btn--lg' : ''}} {{disabled || loading ? 'lh-btn--disabled' : ''}}"
+  aria-role="button"
+  aria-label="{{ariaLabel || text}}"
+  aria-disabled="{{disabled || loading}}"
+  aria-busy="{{loading}}"
+  catchtap="onTap"
+  catch:touchmove="noop"
+>
+  <view wx:if="{{loading}}" class="lh-btn__spinner lh-decorative" aria-hidden="true"></view>
+  <text class="lh-btn__text">{{text}}</text>
+  <slot></slot>
+</view>

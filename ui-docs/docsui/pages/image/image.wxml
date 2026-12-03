@@ -1,0 +1,94 @@
+<!--
+  lh-ui · demo：Image 图片
+  基础 / 裁剪 / 预览与懒加载 / 失败占位
+  示例区文案走 data.dl（docs/image-doc.ts 的 demo 映射，随语言切换）
+-->
+<view class="{{lhClass}} {{lhLangClass}} {{lhThemeClass}} lh-page">
+  <view class="lh-page__inner demo-page__inner">
+    <!-- 组件页头：中文名 + 拉丁名 + 分组胶囊（先回答「这是哪个组件、属于哪一类」，再进示例） -->
+    <view class="demo-head">
+      <view class="demo-head__main">
+        <text class="demo-head__name">{{t.name}}</text>
+        <text class="demo-head__en" aria-hidden="true">Image</text>
+      </view>
+      <view class="demo-head__badge" aria-hidden="true">{{t.groupLabel}}</view>
+    </view>
+
+    <!-- 页面内目录：跳到示例 / 文档 / Props / Events / Slots（吸附与高亮由 docs/anchors.ts 维护） -->
+    <include src="../../partials/toc.wxml" />
+
+    <view class="demo-body">
+    <view class="demo-body__demo">
+    <view id="sec-demo" class="demo-section">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.demo}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DEMO</text>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.basic}}</text>
+        </view>
+        <lh-image src="{{cover}}" alt="{{dl.altCover}}" style="height: 240rpx; border-radius: 12rpx;"></lh-image>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.containPanel}}</text>
+        </view>
+        <lh-image src="{{cover}}" alt="{{dl.altCover}}" fit="contain" style="height: 240rpx; background: var(--lh-bg-elevated);"></lh-image>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.previewLazy}}</text>
+        </view>
+        <lh-image
+          src="{{cover}}"
+          alt="{{dl.altPreview}}"
+          preview="{{true}}"
+          previewSrcList="{{gallery}}"
+          lazy="{{true}}"
+          style="height: 240rpx; border-radius: 12rpx;"
+          bind:click="onClick"
+        ></lh-image>
+        <view class="demo-echo">{{dl.echoClickPre}}{{clickCount}}{{dl.echoClickPost}}</view>
+      </view>
+
+      <view class="demo-panel">
+        <view class="demo-section__title">
+          <text class="demo-section__title-text">{{dl.failPlaceholder}}</text>
+        </view>
+        <lh-image src="{{badSrc}}" alt="{{dl.altFailed}}" style="height: 200rpx;" bind:error="onError"></lh-image>
+      </view>
+    </view>
+    </view>
+
+    <view id="sec-doc" class="demo-body__doc demo-doc">
+      <view class="demo-section__title">
+        <text class="demo-section__title-text">{{t.doc}}</text>
+        <text class="demo-section__title-en" aria-hidden="true">DOCS</text>
+      </view>
+      <block wx:for="{{docBlocks}}" wx:key="idx">
+        <rich-text wx:if="{{item.kind === 'md'}}" class="lh-md" nodes="{{item.value}}"></rich-text>
+        <!-- 代码卡：右上角复制（aria-label 走 common.copyCode，随语言切换） -->
+        <view wx:else class="demo-code-wrap">
+          <view
+            class="demo-code__copy lh-touchable"
+            aria-role="button"
+            aria-label="{{t.copyCode}}"
+            data-code="{{item.value}}"
+            catchtap="onCopyCode"
+          >
+            <lh-icon name="copy" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+          </view>
+          <scroll-view scroll-x class="demo-code">
+            <text class="demo-code__text">{{item.value}}</text>
+          </scroll-view>
+        </view>
+      </block>
+      <include src="../../partials/api-doc.wxml" />
+    </view>
+    </view>
+  </view>
+</view>

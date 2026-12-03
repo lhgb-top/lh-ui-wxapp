@@ -1,0 +1,88 @@
+/**
+ * ui-docs 核心模块 · 词典（العربية）
+ *
+ * 模块自包含 i18n：uiDemo 段（文档库框架文案）+ common 段（通用文案子集）。
+ * 初版由宿主 i18n/ar.ts 的 uiDemo / common 段剥离而来
+ *（ui-docs/scripts/bootstrap-core-i18n.cjs）；此后本文件是模块真源。
+ */
+
+export default {
+  uiDemo: {
+    title: 'مكتبة مكونات الواجهة',
+    subtitle: 'مكونات أصلية ذاتية الصيانة · أمثلة ووثائق',
+    intro: 'حول المكتبة',
+    introDesc: 'مكتبة واجهات أصلية نصونها بأنفسنا، {count} مكوّنًا (مجموعات أساسي / نماذج / تغذية راجعة). واجهات نقية صفرية الاعتماد على الخادم، قابلة للدمج كاملة في مشاريع البرامج المصغّرة الأخرى.',
+    quickStart: 'البداية السريعة',
+    quickStartSteps: [
+      'أعلِن المكوّنات في ملف الصفحة .json: سجّل ما تحتاجه في usingComponents',
+      'لا حاجة لاستيراد أنماط: الرموز العامة تأتي من app.wxss، والسمة تتبع الحاوية الجذر تلقائيًا',
+      'استخدم وسوم المكوّنات مباشرةً في القوالب؛ تُرفع الأحداث عبر triggerEvent',
+      'السمات الفاتحة/الداكنة وكثافة المسنين وتسع لغات تتدرّج تلقائيًا دون إعداد',
+    ],
+    hostIntegration: 'التكامل مع التطبيق المضيف',
+    hostIntegrationSteps: [
+      'وحدة واجهات نقية (مقيّدة بعقد lh-ui/manifest.json) دون أي اعتماد على الخادم، قابلة للنسخ كاملة إلى مشاريع برامج مصغّرة أخرى',
+      'بعد أن يُدمج التطبيق المضيف الرموز العامة وفق appStyles في manifest.json، يكفي استدعاء openLhDocs() لفتح مكتبة التوثيق',
+    ],
+    groupBasic: 'الأساسيات',
+    groupForm: 'النماذج',
+    groupFeedback: 'التنبيهات',
+    demoSection: 'مثال',
+    docSection: 'الوثائق',
+    compButton: 'زر Button',
+    compIcon: 'أيقونة Icon',
+    compTag: 'وسم Tag',
+    compCard: 'بطاقة Card',
+    compInput: 'حقل إدخال Input',
+    compCheckbox: 'مربع اختيار Checkbox',
+    compEmpty: 'حالة فارغة Empty',
+    compSkeleton: 'هيكل Skeleton',
+    compDialog: 'حوار Dialog',
+    compRadio: 'زر اختيار Radio',
+    compSwitch: 'مفتاح Switch',
+    compBadge: 'شارة Badge',
+    compDivider: 'فاصل Divider',
+    compAvatar: 'صورة رمزية Avatar',
+    compImage: 'صورة Image',
+    compSpace: 'تباعد Space',
+    /** عدّاد رأس المجموعة: {count} مكونًا */
+    compChip: 'شريحة Chip',
+    compCell: 'خلية Cell',
+    compProgress: 'شريط التقدم Progress',
+    compSegment: 'مقطع Segment',
+    compAlert: 'تنبيه Alert',
+    compSlider: 'شريط التمرير Slider',
+    compStatistic: 'إحصاء Statistic',
+    compCount: '{count} مكونًا',
+    prevComp: 'السابق',
+    nextComp: 'التالي',
+    expandHint: 'توسيع',
+    collapseHint: 'طي',
+  },
+  common: {
+    confirm: 'تأكيد',
+    cancel: 'إلغاء',
+    loading: 'جارٍ التحميل',
+    loadMore: 'تحميل المزيد',
+    noMore: 'لا يوجد المزيد',
+    retry: 'إعادة المحاولة',
+    empty: 'لا يوجد محتوى بعد',
+    networkError: 'الشبكة غير متاحة',
+    save: 'حفظ',
+    saved: 'تم الحفظ',
+    copy: 'نسخ',
+    copyCode: 'نسخ الكود',
+    copyDone: 'تم النسخ',
+    back: 'رجوع',
+    delete: 'حذف',
+    externalLinkTitle: 'فتح في المتصفح',
+    externalLinkHint: 'لا يمكن للبرامج المصغرة فتح صفحات خارجية مباشرةً. تم نسخ الرابط — الصقه في شريط عناوين المتصفح:',
+    close: 'إغلاق',
+    clear: 'مسح',
+    justNow: 'الآن',
+    minAgo: 'قبل {n} دقيقة',
+    hourAgo: 'قبل {n} ساعة',
+    dayAgo: 'قبل {n} يوم',
+    countWan: '{n}k',
+  },
+} as const

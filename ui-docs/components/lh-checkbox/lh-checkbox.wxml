@@ -1,0 +1,18 @@
+<!--
+  风默文学 · 勾选框
+  无障碍：aria-role=checkbox + aria-checked，整行为触控目标
+-->
+<view
+  class="lh-checkbox lh-touchable"
+  aria-role="checkbox"
+  aria-checked="{{checked}}"
+  aria-label="{{ariaLabel}}"
+  catchtap="onToggle"
+>
+  <view class="lh-checkbox__box {{checked ? 'lh-checkbox__box--on' : ''}}" aria-hidden="true">
+    <lh-icon wx:if="{{checked}}" name="check" tone="onPrimary" size="sm"></lh-icon>
+  </view>
+  <view class="lh-checkbox__content">
+    <slot></slot>
+  </view>
+</view>

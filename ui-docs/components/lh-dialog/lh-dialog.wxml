@@ -1,0 +1,32 @@
+<!--
+  风默文学 · 对话框
+  遮罩 + 弹层 catchtouchmove 拦截滚动穿透；slot 分 footer（操作区）与默认（内容区）
+  无障碍：遮罩层 aria-modal，标题头带关闭按钮
+-->
+<view
+  wx:if="{{visible}}"
+  class="lh-dialog__mask {{visible ? 'lh-dialog__mask--show' : ''}}"
+  catchtap="onModalClick"
+  catchtouchmove="noop"
+  aria-modal="true"
+>
+  <view
+    class="lh-dialog lh-dialog--{{position}} {{visible ? 'lh-dialog--show' : ''}}"
+    style="{{popperStyle}}"
+    catchtap="noop"
+    catchtouchmove="noop"
+  >
+    <view wx:if="{{title}}" class="lh-dialog__header">
+      <text class="lh-dialog__title">{{title}}</text>
+      <view class="lh-dialog__close lh-touchable" aria-role="button" aria-label="关闭" catchtap="onClose">
+        <lh-icon name="x" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+      </view>
+    </view>
+    <view class="lh-dialog__body">
+      <slot></slot>
+    </view>
+    <view class="lh-dialog__footer">
+      <slot name="footer"></slot>
+    </view>
+  </view>
+</view>

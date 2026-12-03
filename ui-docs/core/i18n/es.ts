@@ -1,0 +1,88 @@
+/**
+ * ui-docs 核心模块 · 词典（Español）
+ *
+ * 模块自包含 i18n：uiDemo 段（文档库框架文案）+ common 段（通用文案子集）。
+ * 初版由宿主 i18n/es.ts 的 uiDemo / common 段剥离而来
+ *（ui-docs/scripts/bootstrap-core-i18n.cjs）；此后本文件是模块真源。
+ */
+
+export default {
+  uiDemo: {
+    title: 'Biblioteca de componentes UI',
+    subtitle: 'Componentes nativos propios · demos y documentación',
+    intro: 'Acerca de la biblioteca',
+    introDesc: 'Biblioteca de UI nativa mantenida por nosotros: {count} componentes (grupos básico / formulario / feedback). UI pura sin dependencias de backend, incluida entera en otros proyectos de mini-programs.',
+    quickStart: 'Inicio rápido',
+    quickStartSteps: [
+      'Declara los componentes en el .json de la página: registra los que necesites en usingComponents',
+      'No hace falta importar estilos: los tokens globales vienen de app.wxss; el tema cambia con el contenedor raíz',
+      'Usa las etiquetas de componente directamente en las plantillas; los eventos se emiten vía triggerEvent',
+      'Temas claro/oscuro, densidad para mayores y nueve idiomas se aplican en cascada, sin configuración',
+    ],
+    hostIntegration: 'Integración en el anfitrión',
+    hostIntegrationSteps: [
+      'Un módulo de UI puro (limitado por el contrato lh-ui/manifest.json), sin dependencias de backend: cópialo entero a otros proyectos de mini-programs',
+      'Tras importar los tokens globales según appStyles del manifest.json, basta llamar a openLhDocs() para abrir la documentación',
+    ],
+    groupBasic: 'Básicos',
+    groupForm: 'Formularios',
+    groupFeedback: 'Retroalimentación',
+    demoSection: 'Demo',
+    docSection: 'Documentación',
+    compButton: 'Botón Button',
+    compIcon: 'Icono Icon',
+    compTag: 'Etiqueta Tag',
+    compCard: 'Tarjeta Card',
+    compInput: 'Entrada Input',
+    compCheckbox: 'Casilla Checkbox',
+    compEmpty: 'Vacío Empty',
+    compSkeleton: 'Esqueleto Skeleton',
+    compDialog: 'Diálogo Dialog',
+    compRadio: 'Radio Radio',
+    compSwitch: 'Interruptor Switch',
+    compBadge: 'Insignia Badge',
+    compDivider: 'Divisor Divider',
+    compAvatar: 'Avatar Avatar',
+    compImage: 'Imagen Image',
+    compSpace: 'Espacio Space',
+    /** Conteo del encabezado de grupo: {count} componentes */
+    compChip: 'Chip',
+    compCell: 'Celda Cell',
+    compProgress: 'Progreso Progress',
+    compSegment: 'Segmento Segment',
+    compAlert: 'Aviso Alert',
+    compSlider: 'Deslizador Slider',
+    compStatistic: 'Estadística Statistic',
+    compCount: '{count} componentes',
+    prevComp: 'Anterior',
+    nextComp: 'Siguiente',
+    expandHint: 'Expandir',
+    collapseHint: 'Contraer',
+  },
+  common: {
+    confirm: 'Aceptar',
+    cancel: 'Cancelar',
+    loading: 'Cargando',
+    loadMore: 'Cargar más',
+    noMore: 'No hay más',
+    retry: 'Reintentar',
+    empty: 'Aún no hay contenido',
+    networkError: 'La red no está disponible',
+    save: 'Guardar',
+    saved: 'Guardado',
+    copy: 'Copiar',
+    copyCode: 'Copiar código',
+    copyDone: 'Copiado',
+    back: 'Volver',
+    delete: 'Eliminar',
+    externalLinkTitle: 'Abrir en el navegador',
+    externalLinkHint: 'Los mini programas no pueden abrir páginas externas directamente. Se ha copiado el enlace: pégalo en la barra de direcciones de tu navegador:',
+    close: 'Cerrar',
+    clear: 'Borrar',
+    justNow: 'ahora mismo',
+    minAgo: 'hace {n} min',
+    hourAgo: 'hace {n} h',
+    dayAgo: 'hace {n} d',
+    countWan: '{n}k',
+  },
+} as const

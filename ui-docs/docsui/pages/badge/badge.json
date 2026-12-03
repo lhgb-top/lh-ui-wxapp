@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Badge 徽标",
+  "usingComponents": {
+    "lh-badge": "/lh-ui/components/lh-badge/lh-badge",
+    "lh-icon": "/lh-ui/components/lh-icon/lh-icon"
+  }
+}

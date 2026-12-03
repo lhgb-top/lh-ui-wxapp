@@ -1,0 +1,22 @@
+.lh-card {
+  background-color: var(--lh-bg-surface);
+  border-radius: var(--lh-radius-xxl);
+  border: 2rpx solid var(--lh-border-subtle);
+  padding: var(--lh-space-lg);
+  margin-bottom: var(--lh-space-md);
+}
+
+.lh-card--elevated {
+  background-color: var(--lh-bg-elevated);
+}
+
+.lh-card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 抬升阴影档位（elevation 令牌）：从纯描边体系进入层级体系，
+   默认不开启以保持既有调用方的扁平观感 */
+.lh-card--shadow-sm { box-shadow: var(--lh-elevation-sm); }
+.lh-card--shadow-md { box-shadow: var(--lh-elevation-md); }
+.lh-card--shadow-lg { box-shadow: var(--lh-elevation-lg); }

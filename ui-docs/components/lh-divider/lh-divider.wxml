@@ -1,0 +1,19 @@
+<!--
+  风默文学 · 分割线
+  垂直形态由父容器高度撑开；无障碍：纯装饰，aria-hidden
+-->
+<view
+  wx:if="{{direction === 'vertical'}}"
+  class="lh-divider lh-divider--vertical {{dashed ? 'lh-divider--dashed' : ''}}"
+  aria-hidden="true"
+></view>
+<view
+  wx:else
+  class="lh-divider lh-divider--horizontal {{dashed ? 'lh-divider--dashed' : ''}} {{text ? 'lh-divider--with-text lh-divider--with-text-' + labelPosition : ''}}"
+  aria-hidden="true"
+>
+  <view wx:if="{{text}}" class="lh-divider__label">
+    <text class="lh-divider__label-text">{{text}}</text>
+    <slot></slot>
+  </view>
+</view>

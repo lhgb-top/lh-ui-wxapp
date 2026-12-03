@@ -1,0 +1,24 @@
+.lh-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lh-icon__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 尺寸档：sm 32 / md 40 / lg 48 / xl 64 rpx */
+.lh-icon--sm { width: 32rpx; height: 32rpx; }
+.lh-icon--md { width: 40rpx; height: 40rpx; }
+.lh-icon--lg { width: 48rpx; height: 48rpx; }
+.lh-icon--xl { width: 64rpx; height: 64rpx; }
+
+/* 适老档：图标随触控目标同档放大 */
+.lh-density-elderly .lh-icon--sm { width: 40rpx; height: 40rpx; }
+.lh-density-elderly .lh-icon--md { width: 48rpx; height: 48rpx; }
+.lh-density-elderly .lh-icon--lg { width: 56rpx; height: 56rpx; }
+.lh-density-elderly .lh-icon--xl { width: 72rpx; height: 72rpx; }

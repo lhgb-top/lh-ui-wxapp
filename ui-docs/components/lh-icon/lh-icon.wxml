@@ -1,0 +1,13 @@
+<!--
+  风默文学 · 通用图标
+  src 由 ts 层按 tone × 主题解析（base64 svg data URI）；容器定尺寸，image 撑满
+  无障碍：ariaLabel 为空时整枚图标 aria-hidden 作装饰
+-->
+<view
+  class="lh-icon lh-icon--{{size}}"
+  aria-hidden="{{!ariaLabel}}"
+  aria-label="{{ariaLabel}}"
+  aria-role="{{ariaLabel ? 'img' : ''}}"
+>
+  <image class="lh-icon__img" src="{{src}}" mode="aspectFit"></image>
+</view>

@@ -1,0 +1,97 @@
+/**
+ * 风默文学 · 对话框
+ * 遮罩 + 居中弹层（position(top/bottom) 走 flex 对齐）；进出动画 0.2s
+ */
+
+.lh-dialog__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--lh-bg-overlay);
+  opacity: 0;
+  transition: opacity var(--lh-duration-base);
+}
+
+.lh-dialog__mask--show {
+  opacity: 1;
+}
+
+.lh-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  border-radius: var(--lh-radius-xl);
+  background: var(--lh-bg-surface);
+  /* 抬升阴影走 elevation 令牌（明暗双值自动切换，替代原硬编码 rgba） */
+  box-shadow: var(--lh-elevation-lg);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity var(--lh-duration-base), transform var(--lh-duration-base);
+}
+
+.lh-dialog--show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lh-dialog--top {
+  border-radius: 0 0 var(--lh-radius-xl) var(--lh-radius-xl);
+}
+
+.lh-dialog--bottom {
+  border-radius: var(--lh-radius-xl) var(--lh-radius-xl) 0 0;
+}
+
+.lh-dialog__header {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lh-space-lg) var(--lh-space-xl) var(--lh-space-sm);
+}
+
+.lh-dialog__title {
+  color: var(--lh-ink-primary);
+  font-size: var(--lh-text-title2);
+  font-weight: var(--lh-weight-title2);
+}
+
+.lh-dialog__close {
+  position: absolute;
+  top: var(--lh-space-sm);
+  right: var(--lh-space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+}
+
+.lh-dialog__body {
+  flex: 1 1 auto;
+  padding: var(--lh-space-md) var(--lh-space-xl);
+  overflow-y: auto;
+}
+
+.lh-dialog__body:first-child {
+  /* 无标题头时 body 额外上间距 */
+  padding-top: var(--lh-space-xl);
+}
+
+.lh-dialog__footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: var(--lh-space-md);
+  padding: var(--lh-space-sm) var(--lh-space-xl) var(--lh-space-lg);
+}

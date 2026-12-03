@@ -1,0 +1,48 @@
+/**
+ * lh-ui · Progress 进度条
+ * 只允许 var(--lh-*) 令牌（经宿主 app.wxss 注入 styles/lh-tokens.wxss）
+ * 填充色：gradient = 朱砂→鎏金（设计稿 .progress>i 口径），accent = 纯朱砂
+ */
+
+.lh-progress {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lh-space-md);
+  width: 100%;
+}
+
+.lh-progress__track {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--lh-radius-pill);
+  background-color: var(--lh-bg-elevated);
+  overflow: hidden;
+}
+
+.lh-progress--sm .lh-progress__track {
+  height: 6rpx;
+}
+
+.lh-progress--md .lh-progress__track {
+  height: 10rpx;
+}
+
+.lh-progress__fill {
+  height: 100%;
+  border-radius: var(--lh-radius-pill);
+  /* 过渡仅用于百分比变化时的平滑跟进，适老档动效令牌自动归零 */
+  transition: width var(--lh-duration-base) var(--lh-ease-standard);
+}
+
+.lh-progress__fill--gradient {
+  background: linear-gradient(90deg, var(--lh-accent-primary), var(--lh-accent-warning));
+}
+
+.lh-progress__fill--accent {
+  background-color: var(--lh-accent-primary);
+}
+
+.lh-progress__text {
+  flex-shrink: 0;
+}

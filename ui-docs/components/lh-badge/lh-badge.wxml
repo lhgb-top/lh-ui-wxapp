@@ -1,0 +1,10 @@
+<!--
+  风默文学 · 徽标
+  无障碍：角标为补充信息，aria-hidden 避免 slot 内容被重复朗读
+-->
+<view class="lh-badge lh-badge--{{type}}">
+  <slot></slot>
+  <view wx:if="{{!isHidden}}" class="lh-badge__content {{isDot ? 'lh-badge__content--dot' : ''}}" aria-hidden="true">
+    <text wx:if="{{!isDot}}" class="lh-badge__text">{{displayValue}}</text>
+  </view>
+</view>

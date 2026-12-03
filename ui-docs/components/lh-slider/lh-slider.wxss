@@ -1,0 +1,97 @@
+/**
+ * lh-ui · 滑动条
+ *
+ * 墨韵口径：竹青轨道（4rpx 细线，如一笔横描），朱砂填充段与 thumb；
+ * 刻度点为印章圆点。thumb 触控目标固定 56rpx（适老最小触控目标），
+ * 视觉 thumb 为其中较小的圆点——触控区贴边最大最易点中（同 reader 返回键口径）。
+ * 明暗与密度经令牌自动级联；适老档令牌放大 thumb 视觉尺寸。
+ */
+
+.lh-slider {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--lh-space-md) 0;
+}
+
+/* 轨道：细线一条，触控区上下留白 24rpx（贴边大目标） */
+.lh-slider__track {
+  position: relative;
+  height: 4rpx;
+  margin: 24rpx 0;
+  border-radius: var(--lh-radius-pill);
+  background-color: var(--lh-ink-disabled);
+}
+
+/* 填充段：朱砂 */
+.lh-slider__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--lh-radius-pill);
+  background-color: var(--lh-accent-primary);
+}
+
+/* thumb：触控圆站，视觉为内嵌的小圆点 */
+.lh-slider__thumb {
+  position: absolute;
+  top: 50%;
+  width: 56rpx;
+  height: 56rpx;
+  margin-left: -28rpx;
+  margin-top: -28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lh-slider__thumb-inner {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background-color: var(--lh-accent-primary);
+  box-shadow: var(--lh-elevation-sm);
+  transition: transform 0.12s ease;
+}
+
+.lh-slider--dragging .lh-slider__thumb-inner {
+  transform: scale(1.25);
+}
+
+/* 刻度层 */
+.lh-slider__marks {
+  position: relative;
+  height: 32rpx;
+  margin-top: var(--lh-space-micro);
+}
+
+.lh-slider__mark {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lh-slider__mark-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background-color: var(--lh-ink-disabled);
+}
+
+.lh-slider__mark-label {
+  margin-top: 4rpx;
+  font-size: var(--lh-text-minimum);
+  line-height: 1.4;
+  color: var(--lh-ink-tertiary);
+  white-space: nowrap;
+}
+
+/* 禁用：轨道与 thumb 全部退到 tertiary 色 */
+.lh-slider--disabled .lh-slider__fill,
+.lh-slider--disabled .lh-slider__thumb-inner {
+  background-color: var(--lh-ink-tertiary);
+}

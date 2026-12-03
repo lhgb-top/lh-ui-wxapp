@@ -1,0 +1,21 @@
+<!--
+  风默文学 · 开关
+  无障碍：aria-role=switch + aria-checked；lh-touchable 最小触控目标
+  适老：lh-touchable 通道放大触控区域
+-->
+<view
+  class="lh-switch lh-touchable {{checked ? 'lh-switch--on' : ''}} {{disabled || loading ? 'lh-switch--disabled' : ''}} lh-switch--{{size}}"
+  aria-role="switch"
+  aria-checked="{{checked}}"
+  aria-label="{{activeText || inactiveText}}"
+  aria-disabled="{{disabled || loading}}"
+  bindtap="onToggle"
+  catch:touchmove="noop"
+>
+  <text wx:if="{{activeText || inactiveText}}" class="lh-switch__label">{{checked ? activeText : inactiveText}}</text>
+  <view class="lh-switch__track">
+    <view class="lh-switch__thumb">
+      <view wx:if="{{loading}}" class="lh-switch__loading lh-decorative" aria-hidden="true"></view>
+    </view>
+  </view>
+</view>

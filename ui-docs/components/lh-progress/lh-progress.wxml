@@ -1,0 +1,18 @@
+<!--
+  lh-ui · Progress 进度条
+  无障碍：aria-role=progressbar + aria-valuenow/min/max（纯展示，不响应交互）
+-->
+<view
+  class="lh-progress lh-progress--{{size}}"
+  aria-role="progressbar"
+  aria-valuenow="{{clamped}}"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-label="{{clamped}}%"
+  aria-hidden="{{decorative}}"
+>
+  <view class="lh-progress__track">
+    <view class="lh-progress__fill lh-progress__fill--{{tone}}" style="width: {{clamped}}%;"></view>
+  </view>
+  <text wx:if="{{showText}}" class="lh-progress__text lh-p-data">{{clamped}}%</text>
+</view>

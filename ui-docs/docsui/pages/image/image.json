@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Image 图片",
+  "usingComponents": {
+    "lh-image": "/lh-ui/components/lh-image/lh-image"
+  }
+}

@@ -92,6 +92,37 @@
     "pages/notice-bar/notice-bar",
     "pages/barcode/barcode"
   ],
+  "subPackages": [
+    {
+      "root": "lh-ui/docsui",
+      "pages": [
+        "pages/index/index",
+        "pages/button/button",
+        "pages/icon/icon",
+        "pages/tag/tag",
+        "pages/card/card",
+        "pages/divider/divider",
+        "pages/badge/badge",
+        "pages/space/space",
+        "pages/avatar/avatar",
+        "pages/image/image",
+        "pages/cell/cell",
+        "pages/statistic/statistic",
+        "pages/input/input",
+        "pages/checkbox/checkbox",
+        "pages/radio/radio",
+        "pages/switch/switch",
+        "pages/chip/chip",
+        "pages/segment/segment",
+        "pages/slider/slider",
+        "pages/empty/empty",
+        "pages/skeleton/skeleton",
+        "pages/dialog/dialog",
+        "pages/progress/progress",
+        "pages/alert/alert"
+      ]
+    }
+  ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#ffffff",

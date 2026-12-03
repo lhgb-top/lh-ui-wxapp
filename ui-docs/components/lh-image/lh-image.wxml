@@ -1,0 +1,23 @@
+<!--
+  风默文学 · 图片
+  尺寸由使用方给定（width/height 或外部布局）；失败显示 alt 占位
+  无障碍：aria-role=img，名称取 alt
+-->
+<view
+  class="lh-image {{loadError ? 'lh-image--error' : ''}}"
+  aria-role="img"
+  aria-label="{{alt}}"
+  bindtap="onImgClick"
+>
+  <image
+    wx:if="{{!loadError}}"
+    class="lh-image__inner"
+    src="{{src}}"
+    mode="{{mode}}"
+    lazy-load="{{lazy}}"
+    bind:error="onImgError"
+  ></image>
+  <view wx:else class="lh-image__placeholder">
+    <text class="lh-image__placeholder-text">{{alt}}</text>
+  </view>
+</view>

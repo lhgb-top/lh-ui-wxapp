@@ -1,0 +1,88 @@
+/**
+ * ui-docs 核心模块 · 词典（繁體中文）
+ *
+ * 模块自包含 i18n：uiDemo 段（文档库框架文案）+ common 段（通用文案子集）。
+ * 初版由宿主 i18n/zh-TW.ts 的 uiDemo / common 段剥离而来
+ *（ui-docs/scripts/bootstrap-core-i18n.cjs）；此后本文件是模块真源。
+ */
+
+export default {
+  uiDemo: {
+    title: 'UI 元件庫',
+    subtitle: '自行維護原生元件 · 範例與文檔',
+    intro: '庫簡介',
+    introDesc: '自維護原生 UI 元件庫，共 {count} 個元件（基礎 / 表單 / 回饋三組）。純 UI、零後端依賴，可整體嵌入其他小程式工程。',
+    quickStart: '快速上手',
+    quickStartSteps: [
+      '頁面 json 宣告元件：在頁面 .json 的 usingComponents 中註冊要用的元件',
+      '無需額外引入樣式：全域權杖由 app.wxss 注入，主題隨根容器自動切換',
+      '在範本中直接使用元件標籤，事件經 triggerEvent 上拋',
+      '明暗主題 / 適老檔位 / 九種語言自動級聯，元件零設定',
+    ],
+    hostIntegration: '宿主整合',
+    hostIntegrationSteps: [
+      '本庫是純 UI 模組（lh-ui/manifest.json 契約約束），無後端依賴，可整體拷貝到其他小程式工程',
+      '宿主工程按 manifest.json 的 appStyles 引入全域權杖後，呼叫 openLhDocs() 即可開啟文件庫',
+    ],
+    groupBasic: '基礎元件',
+    groupForm: '表單元件',
+    groupFeedback: '回饋元件',
+    demoSection: '範例',
+    docSection: '文檔',
+    compButton: '按鈕 Button',
+    compIcon: '圖示 Icon',
+    compTag: '標籤 Tag',
+    compCard: '卡片 Card',
+    compInput: '輸入框 Input',
+    compCheckbox: '勾選框 Checkbox',
+    compEmpty: '空狀態 Empty',
+    compSkeleton: '骨架屏 Skeleton',
+    compDialog: '對話框 Dialog',
+    compRadio: '單選框 Radio',
+    compSwitch: '開關 Switch',
+    compBadge: '徽標 Badge',
+    compDivider: '分割線 Divider',
+    compAvatar: '頭像 Avatar',
+    compImage: '圖片 Image',
+    compSpace: '間距 Space',
+    /** 組頭計數：{count} 個組件 */
+    compChip: '篩選晶片 Chip',
+    compCell: '列表行 Cell',
+    compProgress: '進度條 Progress',
+    compSegment: '分段器 Segment',
+    compAlert: '警告提示 Alert',
+    compSlider: '滑動條 Slider',
+    compStatistic: '統計數值 Statistic',
+    compCount: '{count} 個組件',
+    prevComp: '上一個組件',
+    nextComp: '下一個組件',
+    expandHint: '展開',
+    collapseHint: '收起',
+  },
+  common: {
+    confirm: '確定',
+    cancel: '取消',
+    loading: '載入中',
+    loadMore: '載入更多',
+    noMore: '沒有更多了',
+    retry: '重試',
+    empty: '暫無內容',
+    networkError: '網路開小差了',
+    save: '儲存',
+    saved: '已儲存',
+    copy: '複製',
+    copyCode: '複製程式碼',
+    copyDone: '已複製',
+    back: '返回',
+    delete: '刪除',
+    externalLinkTitle: '在瀏覽器中開啟',
+    externalLinkHint: '小程式無法直接開啟外部網頁，連結已複製，請貼到手機瀏覽器的網址列開啟：',
+    close: '關閉',
+    clear: '清除',
+    justNow: '剛剛',
+    minAgo: '{n} 分鐘前',
+    hourAgo: '{n} 小時前',
+    dayAgo: '{n} 天前',
+    countWan: '{n}萬',
+  },
+} as const

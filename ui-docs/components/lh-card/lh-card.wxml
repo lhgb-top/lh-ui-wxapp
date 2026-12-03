@@ -1,0 +1,11 @@
+<!--
+  风默文学 · 卡片
+  宣纸色面 + 印章式圆角，文学列表的主承载容器
+  无障碍：整卡可点时由页面单独给 aria-role，这里保持中性语义
+  事件：根节点用 catchtap 吞掉原生 tap 冒泡，只保留 triggerEvent('tap') 单通道——
+  原生 tap 与 triggerEvent('tap') 同名，若用 bindtap，页面 bind:tap 会被命中两次
+  （自定义事件 + 穿越组件边界的原生冒泡），导致 wx.navigateTo 双跳入栈
+-->
+<view class="lh-card {{elevated ? 'lh-card--elevated' : ''}} {{padding === 'none' ? 'lh-card--flush' : ''}} {{shadow === 'sm' ? 'lh-card--shadow-sm' : ''}} {{shadow === 'md' ? 'lh-card--shadow-md' : ''}} {{shadow === 'lg' ? 'lh-card--shadow-lg' : ''}}" catchtap="onTap">
+  <slot></slot>
+</view>

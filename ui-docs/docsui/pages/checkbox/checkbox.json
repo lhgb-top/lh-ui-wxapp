@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Checkbox 勾选框",
+  "usingComponents": {
+    "lh-checkbox": "/lh-ui/components/lh-checkbox/lh-checkbox"
+  }
+}

@@ -1,0 +1,88 @@
+/**
+ * ui-docs 核心模块 · 词典（Русский）
+ *
+ * 模块自包含 i18n：uiDemo 段（文档库框架文案）+ common 段（通用文案子集）。
+ * 初版由宿主 i18n/ru.ts 的 uiDemo / common 段剥离而来
+ *（ui-docs/scripts/bootstrap-core-i18n.cjs）；此后本文件是模块真源。
+ */
+
+export default {
+  uiDemo: {
+    title: 'Библиотека UI-компонентов',
+    subtitle: 'Собственные нативные компоненты · демо и документация',
+    intro: 'О библиотеке',
+    introDesc: 'Библиотека нативных UI-компонентов собственной поддержки: {count} компонентов (группы базовые / формы / обратная связь). Чистый UI без backend-зависимостей, встраивается целиком в другие проекты мини-программ.',
+    quickStart: 'Быстрый старт',
+    quickStartSteps: [
+      'Объявите компоненты в .json страницы: зарегистрируйте нужные в usingComponents',
+      'Стили подключать не нужно: глобальные токены инжектируются из app.wxss, тема переключается вместе с корневым контейнером',
+      'Используйте теги компонентов прямо в шаблонах; события всплывают через triggerEvent',
+      'Светлая/тёмная темы, плотность для пожилых и девять языков применяются каскадом без настройки',
+    ],
+    hostIntegration: 'Интеграция в хост-приложение',
+    hostIntegrationSteps: [
+      'Чистый UI-модуль (ограничен контрактом lh-ui/manifest.json) без backend-зависимостей — копируется целиком в другие проекты мини-программ',
+      'Подключив глобальные токены согласно appStyles из manifest.json, хост вызывает openLhDocs(), чтобы открыть библиотеку документации',
+    ],
+    groupBasic: 'Базовые',
+    groupForm: 'Формы',
+    groupFeedback: 'Обратная связь',
+    demoSection: 'Демо',
+    docSection: 'Документация',
+    compButton: 'Кнопка Button',
+    compIcon: 'Иконка Icon',
+    compTag: 'Метка Tag',
+    compCard: 'Карточка Card',
+    compInput: 'Поле ввода Input',
+    compCheckbox: 'Чекбокс Checkbox',
+    compEmpty: 'Пустое состояние Empty',
+    compSkeleton: 'Скелетон Skeleton',
+    compDialog: 'Диалог Dialog',
+    compRadio: 'Переключатель Radio',
+    compSwitch: 'Переключатель Switch',
+    compBadge: 'Значок Badge',
+    compDivider: 'Разделитель Divider',
+    compAvatar: 'Аватар Avatar',
+    compImage: 'Изображение Image',
+    compSpace: 'Интервал Space',
+    /** Счётчик заголовка группы: {count} компонентов */
+    compChip: 'Чип Chip',
+    compCell: 'Ячейка Cell',
+    compProgress: 'Индикатор Progress',
+    compSegment: 'Сегмент Segment',
+    compAlert: 'Уведомление Alert',
+    compSlider: 'Ползунок Slider',
+    compStatistic: 'Статистика Statistic',
+    compCount: '{count} компонентов',
+    prevComp: 'Предыдущий',
+    nextComp: 'Следующий',
+    expandHint: 'Развернуть',
+    collapseHint: 'Свернуть',
+  },
+  common: {
+    confirm: 'ОК',
+    cancel: 'Отмена',
+    loading: 'Загрузка',
+    loadMore: 'Загрузить ещё',
+    noMore: 'Больше нет',
+    retry: 'Повторить',
+    empty: 'Пока нет содержимого',
+    networkError: 'Сеть недоступна',
+    save: 'Сохранить',
+    saved: 'Сохранено',
+    copy: 'Копировать',
+    copyCode: 'Копировать код',
+    copyDone: 'Скопировано',
+    back: 'Назад',
+    delete: 'Удалить',
+    externalLinkTitle: 'Открыть в браузере',
+    externalLinkHint: 'Мини-программы не могут открывать внешние страницы напрямую. Ссылка скопирована — вставьте её в адресную строку браузера:',
+    close: 'Закрыть',
+    clear: 'Очистить',
+    justNow: 'только что',
+    minAgo: '{n} мин. назад',
+    hourAgo: '{n} ч. назад',
+    dayAgo: '{n} дн. назад',
+    countWan: '{n}k',
+  },
+} as const

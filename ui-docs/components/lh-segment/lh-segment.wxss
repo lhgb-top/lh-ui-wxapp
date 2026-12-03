@@ -1,0 +1,52 @@
+/**
+ * lh-ui · Segment 分段器
+ * 只允许 var(--lh-*) 令牌（经宿主 app.wxss 注入 styles/lh-tokens.wxss）
+ * 轨道：宣纸凹陷底（bg-elevated），激活项朱砂实底反白
+ */
+
+.lh-segment {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lh-space-xs);
+  border-radius: var(--lh-radius-md);
+  padding: var(--lh-space-xs);
+  background-color: var(--lh-bg-elevated);
+}
+
+.lh-segment__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--lh-radius-sm);
+}
+
+.lh-segment--sm .lh-segment__item {
+  padding: var(--lh-space-xs) var(--lh-space-md);
+}
+
+.lh-segment--md .lh-segment__item {
+  padding: var(--lh-space-xs) var(--lh-space-lg);
+}
+
+.lh-segment__item-text {
+  font-size: var(--lh-text-caption);
+  color: var(--lh-ink-secondary);
+  white-space: nowrap;
+}
+
+/* 激活：朱砂实底 + 反白字 + 轻投影（设计稿 .seg button.on 口径） */
+.lh-segment__item--on {
+  background-color: var(--lh-accent-primary);
+  box-shadow: var(--lh-elevation-sm);
+}
+
+.lh-segment__item--on .lh-segment__item-text {
+  color: var(--lh-accent-on-primary);
+  font-weight: var(--lh-weight-headline);
+}
+
+.lh-segment--disabled {
+  opacity: 0.45;
+}

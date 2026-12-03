@@ -1,0 +1,31 @@
+.lh-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--lh-space-micro) var(--lh-space-sm);
+  border-radius: var(--lh-radius-seal);
+  background-color: var(--lh-bg-elevated);
+}
+
+.lh-tag__text {
+  /* 多词标签保持单行胶囊，不在标签内部折行；
+     超长标签（服务端下发的英文分类名等）上限 100% 省略号，不撑破容器 */
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--lh-text-caption);
+  color: var(--lh-ink-secondary);
+}
+
+/* 印章式标签：朱砂底白字，用于原创声明等点睛位置（一页一处） */
+.lh-tag--seal {
+  background-color: var(--lh-accent-primary);
+  border-radius: var(--lh-radius-sm);
+}
+
+.lh-tag--seal .lh-tag__text {
+  color: var(--lh-accent-on-primary);
+  font-weight: var(--lh-weight-headline);
+}

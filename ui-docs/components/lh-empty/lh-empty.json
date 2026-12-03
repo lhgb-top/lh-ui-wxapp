@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "lh-button": "/lh-ui/components/lh-button/lh-button"
+  }
+}

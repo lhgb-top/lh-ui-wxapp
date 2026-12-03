@@ -1,0 +1,90 @@
+.lh-input {
+  display: flex;
+  align-items: center;
+  gap: var(--lh-space-sm);
+  padding: var(--lh-space-sm) var(--lh-space-md);
+  background-color: var(--lh-bg-surface);
+  border-radius: var(--lh-radius-md);
+  border: 2rpx solid var(--lh-border-subtle);
+}
+
+.lh-input__label {
+  font-size: var(--lh-text-callout);
+  color: var(--lh-ink-secondary);
+  flex: 0 1 auto;
+  min-width: 0;
+  /* i18n 长 label（'Código de verificación' 等）最多两行截断，
+     不再用 40% 硬限宽截断丢信息；输入域 flex:1 保证可用宽度 */
+  max-width: 60%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: break-word;
+}
+
+.lh-input__field {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--lh-text-body);
+  color: var(--lh-ink-primary);
+}
+
+.lh-input__placeholder {
+  color: var(--lh-ink-tertiary);
+}
+
+.lh-input__clear {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--lh-bg-elevated);
+  flex-shrink: 0;
+}
+
+/* 适老档：清除钮随图标放大（caption 39rpx 会撑爆 40rpx 圆），保持触控可用 */
+.lh-density-elderly .lh-input__clear {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.lh-input__suffix {
+  flex-shrink: 0;
+  padding: var(--lh-space-xs) var(--lh-space-sm);
+  border-radius: var(--lh-radius-sm);
+  background-color: var(--lh-bg-elevated);
+}
+
+.lh-input__suffix-text {
+  font-size: var(--lh-text-caption);
+  color: var(--lh-accent-primary);
+  white-space: nowrap;
+}
+
+/* 窄屏纵向布局（stackNarrow 开启时）：长 label（「邮箱或手机号」等）独立一行可换行，
+ * 输入区独立一行占满——窄屏输入内容有完整预览宽度；
+ * ≥768px（平板/桌面）自动回行内左置布局。默认关闭，不影响既有调用方 */
+@media (max-width: 767px) {
+  .lh-input--stack-narrow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--lh-space-xs);
+  }
+
+  .lh-input--stack-narrow .lh-input__label {
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+
+  .lh-input--stack-narrow .lh-input__field {
+    flex: none;
+    width: 100%;
+  }
+}

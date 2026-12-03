@@ -1,0 +1,7 @@
+<!--
+  风默文学 · 标签
+  体裁/主题标记，弱对比的辅助信息，不承载交互
+-->
+<view class="lh-tag {{type === 'seal' ? 'lh-tag--seal' : ''}}" aria-hidden="{{decorative}}">
+  <text class="lh-tag__text">{{text}}</text>
+</view>

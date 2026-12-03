@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Cell",
+  "usingComponents": {
+    "lh-cell": "/lh-ui/components/lh-cell/lh-cell",
+    "lh-switch": "/lh-ui/components/lh-switch/lh-switch"
+  }
+}

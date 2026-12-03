@@ -1,0 +1,10 @@
+/**
+ * lh-ui · demo：Radio 单选框
+ */
+@import '../../ui-demo.wxss';
+
+
+.demo-radio-note {
+  color: var(--lh-ink-tertiary);
+  font-size: var(--lh-text-caption);
+}

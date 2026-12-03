@@ -1,0 +1,88 @@
+/**
+ * ui-docs 核心模块 · 词典（日本語）
+ *
+ * 模块自包含 i18n：uiDemo 段（文档库框架文案）+ common 段（通用文案子集）。
+ * 初版由宿主 i18n/ja-JP.ts 的 uiDemo / common 段剥离而来
+ *（ui-docs/scripts/bootstrap-core-i18n.cjs）；此后本文件是模块真源。
+ */
+
+export default {
+  uiDemo: {
+    title: 'UI コンポーネント',
+    subtitle: '自前のネイティブコンポーネント · デモとドキュメント',
+    intro: 'ライブラリ概要',
+    introDesc: '自前メンテのネイティブ UI ライブラリ、全 {count} コンポーネント（基本 / フォーム / フィードバックの 3 グループ）。純 UI・バックエンド依存なし、他のミニプログラムプロジェクトへそのまま組み込み可能です。',
+    quickStart: 'クイックスタート',
+    quickStartSteps: [
+      'ページ json でコンポーネントを宣言:使用するコンポーネントを .json の usingComponents に登録します',
+      'スタイルの追加インポート不要:グローバルトークンは app.wxss から注入され、テーマはルートコンテナに従って自動切替します',
+      'テンプレートでコンポーネントタグをそのまま使用。イベントは triggerEvent で送出されます',
+      'ライト / ダークテーマ・シニア密度・9 言語は自動的に連動し、コンポーネントの設定は不要です',
+    ],
+    hostIntegration: 'ホスト統合',
+    hostIntegrationSteps: [
+      'このライブラリは純 UI モジュール（lh-ui/manifest.json の契約による制約）で、バックエンド依存がなく、他のミニプログラムプロジェクトへそのままコピーできます',
+      'ホストは manifest.json の appStyles に従ってグローバルトークンを導入した後、openLhDocs() を呼ぶだけでドキュメントライブラリを開けます',
+    ],
+    groupBasic: '基本',
+    groupForm: 'フォーム',
+    groupFeedback: 'フィードバック',
+    demoSection: 'デモ',
+    docSection: 'ドキュメント',
+    compButton: 'ボタン Button',
+    compIcon: 'アイコン Icon',
+    compTag: 'タグ Tag',
+    compCard: 'カード Card',
+    compInput: '入力欄 Input',
+    compCheckbox: 'チェックボックス Checkbox',
+    compEmpty: '空状態 Empty',
+    compSkeleton: 'スケルトン Skeleton',
+    compDialog: 'ダイアログ Dialog',
+    compRadio: 'ラジオ Radio',
+    compSwitch: 'スイッチ Switch',
+    compBadge: 'バッジ Badge',
+    compDivider: '区切り線 Divider',
+    compAvatar: 'アバター Avatar',
+    compImage: '画像 Image',
+    compSpace: 'スペース Space',
+    /** グループ見出しの件数：{count} 個のコンポーネント */
+    compChip: 'チップ Chip',
+    compCell: 'セル Cell',
+    compProgress: 'プログレス Progress',
+    compSegment: 'セグメント Segment',
+    compAlert: '警告 Alert',
+    compSlider: 'スライダー Slider',
+    compStatistic: '統計 Statistic',
+    compCount: '{count} 個',
+    prevComp: '前のコンポーネント',
+    nextComp: '次のコンポーネント',
+    expandHint: '展開',
+    collapseHint: '折りたたむ',
+  },
+  common: {
+    confirm: 'OK',
+    cancel: 'キャンセル',
+    loading: '読み込み中',
+    loadMore: 'もっと読み込む',
+    noMore: 'これ以上ありません',
+    retry: '再試行',
+    empty: 'まだ内容がありません',
+    networkError: 'ネットワークが不安定です',
+    save: '保存',
+    saved: '保存しました',
+    copy: 'コピー',
+    copyCode: 'コードをコピー',
+    copyDone: 'コピーしました',
+    back: '戻る',
+    delete: '削除',
+    externalLinkTitle: 'ブラウザで開く',
+    externalLinkHint: 'ミニプログラムは外部ページを直接開けません。リンクをコピーしました。ブラウザのアドレスバーに貼り付けて開いてください：',
+    close: '閉じる',
+    clear: 'クリア',
+    justNow: 'たった今',
+    minAgo: '{n}分前',
+    hourAgo: '{n}時間前',
+    dayAgo: '{n}日前',
+    countWan: '{n}万',
+  },
+} as const

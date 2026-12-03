@@ -1,0 +1,8 @@
+/**
+ * lh-ui · docsui 文档页：Statistic（由 gen-component 脚手架生成）
+ */
+@import '../../ui-demo.wxss';
+
+.demo-page__inner {
+  padding-bottom: var(--lh-space-xxxl);
+}

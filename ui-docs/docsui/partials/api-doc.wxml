@@ -1,0 +1,109 @@
+<!--
+  lh-ui · docsui：API 卡片列表（include 进各组件页，数据取页面 data.doc）
+  Props/Events/Slots 统一为「卡片包裹的条目列表」：窄屏流式自适应无横向滚动，
+  替代原 md 表格在移动端的拥挤体验。meta 为右侧类型/参数小徽标，空则不渲染。
+-->
+<view wx:if="{{doc.props.length}}" id="sec-props" class="demo-api">
+  <view class="demo-api__title">
+    <text class="demo-api__title-text">Props</text>
+  </view>
+  <view class="demo-api__card">
+    <view wx:for="{{doc.props}}" wx:key="name" class="demo-api__row">
+      <view class="demo-api__head">
+        <text class="demo-api__name">{{item.name}}</text>
+        <text class="demo-api__badge">{{item.meta}}</text>
+      </view>
+      <text class="demo-api__desc">{{item.desc}}</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{doc.events.length}}" id="sec-events" class="demo-api">
+  <view class="demo-api__title">
+    <text class="demo-api__title-text">Events</text>
+  </view>
+  <view class="demo-api__card">
+    <view wx:for="{{doc.events}}" wx:key="name" class="demo-api__row">
+      <view class="demo-api__head">
+        <text class="demo-api__name">{{item.name}}</text>
+        <text class="demo-api__badge">{{item.meta}}</text>
+      </view>
+      <text class="demo-api__desc">{{item.desc}}</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{doc.slots.length}}" id="sec-slots" class="demo-api">
+  <view class="demo-api__title">
+    <text class="demo-api__title-text">Slots</text>
+  </view>
+  <view class="demo-api__card">
+    <view wx:for="{{doc.slots}}" wx:key="name" class="demo-api__row">
+      <view class="demo-api__head">
+        <text class="demo-api__name">{{item.name}}</text>
+      </view>
+      <text class="demo-api__desc">{{item.desc}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 相邻组件导航：顺序取 lh-ui/manifest.json 派生的组件清单（与总览页同序），
+     首/尾只渲染存在的一侧，单个入口自然占满整行。
+     点击走页面 onAdjTap（docs/adjacent.ts 的 adjacentNav 展开进 Page），
+     用 redirectTo 替换当前页——连翻不会把页面栈堆到 10 层上限，
+     系统返回键仍回到进入详情前的页面。 -->
+<view wx:if="{{prevComp || nextComp}}" class="demo-adj">
+  <view
+    wx:if="{{prevComp}}"
+    class="demo-adj__item demo-adj__item--prev"
+    hover-class="demo-adj__item--hover"
+    aria-role="button"
+    aria-label="{{t.prevComp}} {{prevComp.label}}"
+    data-path="{{prevComp.path}}"
+    bindtap="onAdjTap"
+  >
+    <view class="demo-adj__arrow demo-adj__arrow--prev lh-chev lh-chev--back" aria-hidden="true">
+      <lh-icon name="chevron-right" tone="subtle" size="sm"></lh-icon>
+    </view>
+    <view class="demo-adj__body">
+      <text class="demo-adj__label">{{t.prevComp}}</text>
+      <text class="demo-adj__name">{{prevComp.label}}</text>
+    </view>
+  </view>
+  <view
+    wx:if="{{nextComp}}"
+    class="demo-adj__item demo-adj__item--next"
+    hover-class="demo-adj__item--hover"
+    aria-role="button"
+    aria-label="{{t.nextComp}} {{nextComp.label}}"
+    data-path="{{nextComp.path}}"
+    bindtap="onAdjTap"
+  >
+    <view class="demo-adj__arrow lh-chev" aria-hidden="true">
+      <lh-icon name="chevron-right" tone="subtle" size="sm"></lh-icon>
+    </view>
+    <view class="demo-adj__body">
+      <text class="demo-adj__label">{{t.nextComp}}</text>
+      <text class="demo-adj__name">{{nextComp.label}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 返回组件总览：本 partial 被各详情页统一引用（include）共用，故只在此处声明一次。
+     内置 navigator 无需注册组件、无需页面事件；switchTab 直达主包 tabBar 总览页
+     并清空深层页面栈，与系统导航栏返回箭头不重叠。
+     文案复用已有 i18n 键 common.back / uiDemo.title（页面 lhPageBind 注入 t.back / t.backTitle），
+     箭头为纯装饰文本、对读屏隐藏。 -->
+<navigator
+  class="demo-back"
+  url="/pages/docs/docs"
+  open-type="switchTab"
+  hover-class="demo-back--hover"
+  aria-role="button"
+  aria-label="{{t.back}} {{t.backTitle}}"
+>
+  <view class="demo-back__arrow lh-chev lh-chev--back" aria-hidden="true">
+    <lh-icon name="chevron-right" tone="accent" size="md"></lh-icon>
+  </view>
+  <text class="demo-back__text">{{t.back}} {{t.backTitle}}</text>
+</navigator>

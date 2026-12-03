@@ -1,0 +1,64 @@
+/**
+ * 风默文学 · 单选框
+ * 圆圈外框 40rpx，选中填朱砂实心点（16rpx）
+ */
+
+.lh-radio {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--lh-space-sm);
+}
+
+.lh-radio__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid var(--lh-border-strong);
+  border-radius: 50%;
+  background: var(--lh-bg-surface);
+  transition: border-color var(--lh-duration-base);
+}
+
+.lh-radio__mark {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: var(--lh-accent-primary);
+  transform: scale(0.6);
+  transition: transform var(--lh-duration-base);
+}
+
+.lh-radio--on .lh-radio__box {
+  border-color: var(--lh-accent-primary);
+}
+
+.lh-radio--on .lh-radio__mark {
+  transform: scale(1);
+}
+
+.lh-radio__label {
+  color: var(--lh-ink-primary);
+  font-size: var(--lh-text-body);
+}
+
+.lh-radio--disabled {
+  opacity: 0.5;
+}
+
+.lh-radio--disabled .lh-radio__box {
+  background: var(--lh-bg-elevated);
+}
+
+/* 适老档：圆圈放大 */
+.lh-density-elderly .lh-radio__box {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.lh-density-elderly .lh-radio__mark {
+  width: 28rpx;
+  height: 28rpx;
+}

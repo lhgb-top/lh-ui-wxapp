@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Empty 空态",
+  "usingComponents": {
+    "lh-empty": "/lh-ui/components/lh-empty/lh-empty"
+  }
+}

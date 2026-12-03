@@ -1,0 +1,89 @@
+<!--
+  lh-ui · 演示分包首页
+  库说明（简介 / 快速上手 / 宿主集成，?group= 直达时隐藏）
+  + 组件清单分组导航（目录态手风琴）：组头点按展开/收起，条目点按进详情
+-->
+<view class="{{lhClass}} {{lhLangClass}} {{lhThemeClass}} lh-page">
+  <view class="lh-page__inner demo-home__inner">
+    <view class="demo-home__head">
+      <text class="demo-home__title lh-text-title1">{{t.title}}</text>
+      <text class="demo-home__subtitle lh-text-caption">{{t.subtitle}}</text>
+    </view>
+
+    <!-- 库说明（简介 / 快速上手 / 宿主集成）：与 pages/docs 缓冲页同源，
+         走 uiDemo.* 段；?group= 分区直达时整体隐藏 -->
+    <view wx:if="{{showIntro}}" class="demo-home__intro lh-anim-enter">
+      <view class="demo-home__section">
+        <text class="demo-home__section-title lh-text-title2">{{t.intro}}</text>
+        <text class="demo-home__intro-desc lh-text-body">{{introDesc}}</text>
+      </view>
+
+      <view class="demo-home__section">
+        <text class="demo-home__section-title lh-text-title2">{{t.quickStart}}</text>
+        <view class="demo-home__steps">
+          <view
+            wx:for="{{steps}}"
+            wx:key="index"
+            class="demo-home__step"
+          >
+            <text class="demo-home__step-index lh-text-caption" aria-hidden="true">{{index + 1}}</text>
+            <text class="demo-home__step-text lh-text-body">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="demo-home__section">
+        <text class="demo-home__section-title lh-text-title2">{{t.hostIntegration}}</text>
+        <view class="demo-home__hosts">
+          <text
+            wx:for="{{hostSteps}}"
+            wx:key="index"
+            class="demo-home__host-text lh-text-body"
+          >{{item}}</text>
+        </view>
+      </view>
+
+      <view class="lh-scroll-divider lh-decorative" aria-hidden="true"></view>
+    </view>
+
+    <view
+      wx:for="{{groups}}"
+      wx:key="key"
+      wx:for-item="group"
+      class="demo-home__group"
+      aria-role="group"
+      aria-label="{{group.label}}"
+    >
+      <view
+        class="demo-home__group-head lh-touchable"
+        aria-role="button"
+        aria-label="{{group.headLabel}}，{{openGroup === group.key ? t.collapseHint : t.expandHint}}"
+        data-key="{{group.key}}"
+        bindtap="onToggleGroup"
+      >
+        <!-- 分组印章（品牌母题，脉冲循环挂 .lh-decorative 适老闸门） -->
+        <view class="demo-home__group-seal lh-decorative" aria-hidden="true">
+          <text class="demo-home__group-seal-char">{{group.sealChar}}</text>
+        </view>
+        <text class="demo-home__group-head-text lh-text-callout">{{group.headLabel}}</text>
+        <view class="{{openGroup === group.key ? 'demo-home__chevron demo-home__chevron--open' : 'demo-home__chevron'}}" aria-hidden="true">
+          <lh-icon name="chevron-right" tone="subtle" size="sm"></lh-icon>
+        </view>
+      </view>
+      <view wx:if="{{openGroup === group.key}}" class="demo-home__list">
+        <view
+          wx:for="{{group.items}}"
+          wx:key="name"
+          class="demo-home__item lh-touchable"
+          aria-role="button"
+          aria-label="{{item.label}}"
+          data-path="{{item.path}}"
+          bindtap="onEntry"
+        >
+          <text class="demo-home__item-label lh-text-body">{{item.label}}</text>
+          <lh-icon name="chevron-right" tone="subtle" size="sm" aria-hidden="true"></lh-icon>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

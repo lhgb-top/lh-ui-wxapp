@@ -1,0 +1,16 @@
+/**
+ * 风默文学 · 间距容器
+ * gap 与对齐走内联样式（组件 ts 计算），本文件只提供 flex 骨架
+ */
+
+.lh-space {
+  display: flex;
+}
+
+.lh-space--horizontal {
+  flex-direction: row;
+}
+
+.lh-space--vertical {
+  flex-direction: column;
+}
